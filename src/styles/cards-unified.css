@@ -1,0 +1,1176 @@
+/* ============================================
+   Unified Card Component System
+   统一卡片组件系统 - 设计规范 v2.1
+   
+   优化内容:
+   - 统一间距系统，使用CSS变量
+   - 增强颜色对比度，提升可读性
+   - 优化响应式布局，支持多设备
+   - 统一各页面卡片样式
+   - 改进移动端体验
+   ============================================ */
+
+/* ============================================
+   Base Card Component - 基础卡片组件
+   ============================================ */
+
+.card {
+  position: relative;
+  background: var(--card-bg-default);
+  border: 1px solid var(--card-border-default);
+  border-radius: var(--card-radius-lg);
+  padding: var(--card-padding-lg);
+  transition: 
+    background var(--card-transition-slow),
+    border-color var(--card-transition-normal),
+    box-shadow var(--card-transition-slow),
+    transform var(--card-transition-spring);
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.12) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity var(--card-transition-slow);
+  pointer-events: none;
+}
+
+.card:hover {
+  background: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--shadow-card-hover);
+  transform: var(--card-hover-transform);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   Card Glow Effect - 卡片发光效果
+   ============================================ */
+
+.card-glow {
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, 
+    rgba(6, 182, 212, 0.4) 0%, 
+    transparent 50%,
+    rgba(0, 229, 255, 0.25) 100%);
+  border-radius: inherit;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity var(--card-transition-slow);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.card:hover .card-glow {
+  opacity: 0.35;
+}
+
+/* ============================================
+   Card Icon Component - 卡片图标组件
+   ============================================ */
+
+.card-icon {
+  width: var(--icon-container-md);
+  height: var(--icon-container-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, 
+    rgba(6, 182, 212, 0.2) 0%, 
+    rgba(6, 182, 212, 0.08) 100%);
+  border: 1px solid rgba(6, 182, 212, 0.25);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--spacing-5);
+  transition: all var(--card-transition-normal);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.card-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.3) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--card-transition-fast);
+}
+
+.card:hover .card-icon {
+  background: linear-gradient(135deg, 
+    rgba(6, 182, 212, 0.3) 0%, 
+    rgba(6, 182, 212, 0.12) 100%);
+  border-color: rgba(6, 182, 212, 0.4);
+  box-shadow: var(--shadow-glow-sm);
+}
+
+.card:hover .card-icon::before {
+  opacity: 1;
+}
+
+.card-icon svg {
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  stroke: var(--color-primary-400);
+  stroke-width: 1.5;
+  position: relative;
+  z-index: 1;
+  transition: all var(--card-transition-fast);
+}
+
+.card:hover .card-icon svg {
+  stroke: var(--color-accent-400);
+}
+
+/* Icon Sizes */
+.card-icon-sm {
+  width: var(--icon-container-sm);
+  height: var(--icon-container-sm);
+  margin-bottom: var(--spacing-4);
+}
+
+.card-icon-sm svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.card-icon-lg {
+  width: var(--icon-container-lg);
+  height: var(--icon-container-lg);
+  margin-bottom: var(--spacing-6);
+}
+
+.card-icon-lg svg {
+  width: var(--icon-size-xl);
+  height: var(--icon-size-xl);
+}
+
+/* ============================================
+   Card Title Component - 卡片标题组件
+   ============================================ */
+
+.card-title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-2);
+  transition: color var(--card-transition-fast);
+  line-height: var(--line-height-snug);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.card:hover .card-title {
+  color: var(--color-primary-400);
+}
+
+.card-title-sm {
+  font-size: var(--font-size-base);
+  margin-bottom: var(--spacing-1);
+}
+
+.card-title-lg {
+  font-size: var(--font-size-h3);
+  margin-bottom: var(--spacing-3);
+}
+
+/* ============================================
+   Card Subtitle Component - 卡片副标题组件
+   ============================================ */
+
+.card-subtitle {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary-400);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-2);
+  line-height: var(--line-height-normal);
+}
+
+.card-subtitle-secondary {
+  color: var(--color-text-secondary);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* ============================================
+   Card Description Component - 卡片描述组件
+   优化: 增强颜色对比度，提升可读性
+   ============================================ */
+
+.card-desc {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--spacing-5);
+}
+
+.card-desc-sm {
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-normal);
+  margin-bottom: var(--spacing-4);
+}
+
+.card-desc-lg {
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-loose);
+  margin-bottom: var(--spacing-6);
+}
+
+/* ============================================
+   Card Specs Component - 卡片规格组件
+   优化: 统一间距和对齐
+   ============================================ */
+
+.card-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-3);
+  margin-bottom: var(--spacing-5);
+}
+
+.card-spec {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  padding: var(--spacing-3);
+  background: rgba(6, 182, 212, 0.05);
+  border: 1px solid rgba(6, 182, 212, 0.1);
+  border-radius: var(--radius-lg);
+  transition: all var(--card-transition-fast);
+}
+
+.card:hover .card-spec {
+  background: rgba(6, 182, 212, 0.08);
+  border-color: rgba(6, 182, 212, 0.18);
+}
+
+.card-spec-label {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-normal);
+}
+
+.card-spec-value {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  line-height: var(--line-height-normal);
+}
+
+.card-specs-single {
+  grid-template-columns: 1fr;
+}
+
+.card-specs-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* ============================================
+   Card Tags Component - 卡片标签组件
+   优化: 统一间距和交互效果
+   ============================================ */
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-5);
+}
+
+.card-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-1) var(--spacing-3);
+  background: rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(6, 182, 212, 0.15);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary-400);
+  transition: all var(--card-transition-fast);
+  cursor: default;
+  white-space: nowrap;
+}
+
+.card-tag:hover {
+  background: rgba(6, 182, 212, 0.15);
+  border-color: rgba(6, 182, 212, 0.25);
+}
+
+.card-tag svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+.card-tag-success {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.2);
+  color: var(--color-emerald-400);
+}
+
+.card-tag-warning {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.2);
+  color: var(--color-amber-400);
+}
+
+.card-tag-info {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.2);
+  color: var(--color-blue-400);
+}
+
+/* ============================================
+   Card Link Component - 卡片链接组件
+   ============================================ */
+
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-400);
+  text-decoration: none;
+  transition: all var(--card-transition-normal);
+}
+
+.card-link svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform var(--card-transition-normal);
+  flex-shrink: 0;
+}
+
+.card-link:hover {
+  gap: var(--spacing-3);
+  color: var(--color-accent-400);
+}
+
+.card-link:hover svg {
+  transform: translateX(4px);
+}
+
+/* ============================================
+   Card Actions Component - 卡片操作组件
+   优化: 统一间距和布局
+   ============================================ */
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-5);
+}
+
+.card-actions .btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.card-actions-right {
+  justify-content: flex-end;
+}
+
+.card-actions-center {
+  justify-content: center;
+}
+
+/* ============================================
+   Card Footer Component - 卡片底部组件
+   ============================================ */
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: var(--spacing-5);
+  margin-top: var(--spacing-5);
+  border-top: 1px solid rgba(6, 182, 212, 0.1);
+}
+
+.card-footer-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+}
+
+.card-footer-meta svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   Card Badge Component - 卡片徽章组件
+   ============================================ */
+
+.card-badge {
+  position: absolute;
+  top: var(--spacing-5);
+  right: var(--spacing-5);
+  padding: var(--spacing-1) var(--spacing-3);
+  background: linear-gradient(135deg, 
+    rgba(6, 182, 212, 0.25) 0%, 
+    rgba(0, 229, 255, 0.2) 100%);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-400);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card-badge-new {
+  background: linear-gradient(135deg, 
+    rgba(16, 185, 129, 0.25) 0%, 
+    rgba(52, 211, 153, 0.2) 100%);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: var(--color-emerald-400);
+}
+
+.card-badge-hot {
+  background: linear-gradient(135deg, 
+    rgba(239, 68, 68, 0.25) 0%, 
+    rgba(248, 113, 113, 0.2) 100%);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: #f87171;
+}
+
+/* ============================================
+   Card Variants - 卡片变体
+   ============================================ */
+
+.card-featured {
+  background: var(--card-bg-featured);
+  border-color: var(--card-border-featured);
+}
+
+.card-featured::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.3) 0%, transparent 70%);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.card-interactive {
+  cursor: pointer;
+}
+
+.card-interactive:active {
+  transform: scale(0.99);
+}
+
+.card-flat {
+  background: rgba(6, 182, 212, 0.03);
+  border-color: transparent;
+}
+
+.card-flat:hover {
+  background: rgba(6, 182, 212, 0.06);
+  border-color: rgba(6, 182, 212, 0.1);
+}
+
+.card-bordered {
+  background: transparent;
+  border-width: 2px;
+}
+
+.card-bordered:hover {
+  background: rgba(6, 182, 212, 0.05);
+}
+
+/* ============================================
+   Card Size Variants - 卡片尺寸变体
+   ============================================ */
+
+.card-sm {
+  padding: var(--card-padding-sm);
+}
+
+.card-sm .card-icon {
+  width: var(--icon-container-sm);
+  height: var(--icon-container-sm);
+  margin-bottom: var(--spacing-4);
+}
+
+.card-sm .card-icon svg {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+.card-sm .card-title {
+  font-size: var(--font-size-base);
+  margin-bottom: var(--spacing-1);
+}
+
+.card-sm .card-desc {
+  font-size: var(--font-size-caption);
+  margin-bottom: var(--spacing-4);
+}
+
+.card-lg {
+  padding: var(--card-padding-xl);
+}
+
+.card-lg .card-icon {
+  width: var(--icon-container-lg);
+  height: var(--icon-container-lg);
+  margin-bottom: var(--spacing-6);
+}
+
+.card-lg .card-icon svg {
+  width: var(--icon-size-xl);
+  height: var(--icon-size-xl);
+}
+
+.card-lg .card-title {
+  font-size: var(--font-size-h3);
+  margin-bottom: var(--spacing-3);
+}
+
+.card-lg .card-desc {
+  font-size: var(--font-size-base);
+  margin-bottom: var(--spacing-6);
+}
+
+/* ============================================
+   Card Layout Variants - 卡片布局变体
+   ============================================ */
+
+.card-horizontal {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-6);
+}
+
+.card-horizontal .card-icon {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.card-horizontal .card-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-8);
+  align-items: center;
+}
+
+.card-visual {
+  position: relative;
+  height: 100%;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.05) 0%, transparent 100%);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+/* ============================================
+   Card Animation States - 卡片动画状态
+   ============================================ */
+
+.card-animate {
+  animation: cardFadeIn 0.6s var(--ease-out) backwards;
+  animation-delay: calc(var(--stagger, 0) * 0.1s);
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-animate-scale {
+  animation: cardScaleIn 0.5s var(--ease-out) backwards;
+  animation-delay: calc(var(--stagger, 0) * 0.1s);
+}
+
+@keyframes cardScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ============================================
+   Card Grid Layouts - 卡片网格布局
+   优化: 响应式断点优化
+   ============================================ */
+
+.card-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-6);
+}
+
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-6);
+}
+
+.card-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-6);
+}
+
+.card-grid-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--spacing-6);
+}
+
+/* ============================================
+   Semantic Card Types - 语义化卡片类型
+   ============================================ */
+
+.card-product {
+  padding: var(--card-padding-lg);
+}
+
+.card-product .card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-4);
+}
+
+.card-product .card-icon {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.card-product .card-title-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-product .card-subtitle {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-secondary);
+  margin-top: var(--spacing-1);
+}
+
+.card-product .card-specs {
+  margin-bottom: var(--spacing-4);
+}
+
+.card-product .card-delivery {
+  padding: var(--spacing-3) var(--spacing-4);
+  background: rgba(6, 182, 212, 0.05);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-4);
+  font-size: var(--font-size-caption);
+  color: var(--color-text-secondary);
+}
+
+.card-solution {
+  padding: var(--card-padding-lg);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card-solution .card-header {
+  margin-bottom: var(--spacing-3);
+}
+
+.card-solution .card-title {
+  margin-bottom: var(--spacing-1);
+}
+
+.card-solution .card-subtitle {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-secondary);
+  letter-spacing: 0.03em;
+}
+
+.card-solution .card-desc {
+  flex: 1;
+}
+
+.card-solution .card-tags {
+  margin-bottom: var(--spacing-4);
+}
+
+.card-solution .card-link-wrapper {
+  margin-top: auto;
+  padding-top: var(--spacing-4);
+}
+
+.card-feature {
+  padding: var(--card-padding-lg);
+  text-align: center;
+}
+
+.card-feature .card-icon {
+  margin: 0 auto var(--spacing-5);
+}
+
+.card-feature .card-title {
+  margin-bottom: var(--spacing-2);
+}
+
+.card-feature .card-desc {
+  text-align: center;
+}
+
+.card-news {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card-news .card-image {
+  aspect-ratio: 16/10;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(0, 229, 255, 0.05) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-news .card-image svg {
+  width: 48px;
+  height: 48px;
+  stroke: var(--color-primary-400);
+  opacity: 0.4;
+}
+
+.card-news .card-category {
+  position: absolute;
+  top: var(--spacing-4);
+  left: var(--spacing-4);
+  padding: var(--spacing-1) var(--spacing-3);
+  background: rgba(6, 182, 212, 0.2);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary-400);
+}
+
+.card-news .card-content {
+  padding: var(--card-padding-lg);
+}
+
+.card-news .card-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-3);
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+}
+
+.card-news .card-title {
+  margin-bottom: var(--spacing-2);
+}
+
+.card-news .card-excerpt {
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--spacing-4);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-team {
+  padding: var(--card-padding-lg);
+  text-align: center;
+}
+
+.card-team .card-avatar {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--spacing-5);
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.2) 0%, rgba(6, 182, 212, 0.08) 100%);
+  border: 2px solid rgba(6, 182, 212, 0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.card-team .card-avatar svg {
+  width: 36px;
+  height: 36px;
+  stroke: var(--color-primary-400);
+}
+
+.card-team .card-title {
+  margin-bottom: var(--spacing-1);
+}
+
+.card-team .card-role {
+  font-size: var(--font-size-small);
+  color: var(--color-primary-400);
+  margin-bottom: var(--spacing-1);
+}
+
+.card-team .card-region {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-3);
+}
+
+.card-team .card-desc {
+  font-size: var(--font-size-small);
+  margin-bottom: var(--spacing-4);
+}
+
+.card-team .card-email {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  font-size: var(--font-size-caption);
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition: color var(--card-transition-fast);
+}
+
+.card-team .card-email:hover {
+  color: var(--color-primary-400);
+}
+
+.card-team .card-email svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+.card-process {
+  padding: var(--card-padding-lg);
+  text-align: center;
+  position: relative;
+}
+
+.card-process .card-number {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto var(--spacing-4);
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: white;
+  box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+}
+
+.card-process .card-title {
+  margin-bottom: var(--spacing-2);
+}
+
+.card-process .card-desc {
+  font-size: var(--font-size-small);
+}
+
+.card-process .card-arrow {
+  position: absolute;
+  right: -1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  background: rgba(6, 182, 212, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary-400);
+  z-index: 1;
+}
+
+.card-process .card-arrow svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+}
+
+.card-stat {
+  padding: var(--card-padding-lg);
+  text-align: center;
+}
+
+.card-stat .card-icon {
+  margin: 0 auto var(--spacing-4);
+  width: var(--icon-container-sm);
+  height: var(--icon-container-sm);
+}
+
+.card-stat .card-icon svg {
+  width: var(--icon-size-md);
+  height: var(--icon-size-md);
+}
+
+.card-stat .card-value {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: var(--spacing-1);
+}
+
+.card-stat .card-label {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+/* ============================================
+   Responsive Card Styles - 响应式卡片样式
+   优化: 完善多设备适配
+   ============================================ */
+
+@media (max-width: 1280px) {
+  .card-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .card-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .card-split {
+    grid-template-columns: 1fr;
+  }
+  
+  .card-visual {
+    min-height: 180px;
+  }
+  
+  .card-specs-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .card-grid-2,
+  .card-grid-3,
+  .card-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  
+  .card-horizontal {
+    flex-direction: column;
+  }
+  
+  .card-horizontal .card-icon {
+    margin-bottom: var(--spacing-4);
+  }
+  
+  .card-specs {
+    grid-template-columns: 1fr;
+  }
+  
+  .card-specs-3 {
+    grid-template-columns: 1fr;
+  }
+  
+  .card {
+    padding: var(--card-padding-md);
+  }
+  
+  .card-lg {
+    padding: var(--card-padding-lg);
+  }
+  
+  .card-actions {
+    flex-direction: column;
+  }
+  
+  .card-actions .btn {
+    width: 100%;
+  }
+  
+  .card-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+  }
+  
+  .card-badge {
+    top: var(--spacing-4);
+    right: var(--spacing-4);
+  }
+  
+  .card-process .card-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: var(--card-padding-sm);
+  }
+  
+  .card-lg {
+    padding: var(--card-padding-md);
+  }
+  
+  .card-title {
+    font-size: var(--font-size-base);
+  }
+  
+  .card-title-lg {
+    font-size: var(--font-size-h4);
+  }
+  
+  .card-desc {
+    font-size: var(--font-size-caption);
+  }
+  
+  .card-icon {
+    width: var(--icon-container-sm);
+    height: var(--icon-container-sm);
+  }
+  
+  .card-icon svg {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+  }
+  
+  .card-tags {
+    gap: var(--spacing-1);
+  }
+  
+  .card-tag {
+    padding: var(--spacing-1) var(--spacing-2);
+    font-size: 0.6875rem;
+  }
+  
+  .card-grid-auto {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================
+   Accessibility Improvements - 无障碍改进
+   ============================================ */
+
+.card:focus-visible {
+  outline: 2px solid var(--color-primary-400);
+  outline-offset: 2px;
+}
+
+.card-link:focus-visible,
+.card-tag:focus-visible {
+  outline: 2px solid var(--color-primary-400);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   Reduced Motion - 减少动画偏好
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card::before,
+  .card-icon,
+  .card-icon::before,
+  .card-icon svg,
+  .card-title,
+  .card-tag,
+  .card-link,
+  .card-link svg {
+    transition: none;
+  }
+  
+  .card-animate,
+  .card-animate-scale {
+    animation: none;
+  }
+  
+  .card:hover {
+    transform: none;
+  }
+  
+  .card:hover .card-icon {
+    transform: none;
+  }
+}
+
+/* ============================================
+   Print Styles - 打印样式
+   ============================================ */
+
+@media print {
+  .card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+  
+  .card::before,
+  .card-glow {
+    display: none;
+  }
+  
+  .card-title {
+    color: #000;
+  }
+  
+  .card-desc,
+  .card-spec-label {
+    color: #333;
+  }
+}

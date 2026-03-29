@@ -1,0 +1,806 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SuperNavbar from '../../components/SuperNavbar.tsx';
+import Footer from '../../components/Footer.tsx';
+import CustomerService from '../../components/CustomerService.tsx';
+import { useTranslations, languages, defaultLang, getAlternateLocales } from '../../i18n';
+
+const lang = 'zh';
+const t = useTranslations(lang);
+const currentPath = '/news';
+
+export function getStaticPaths() {
+  const newsArticles = [
+    {
+      slug: 'ic-substrate-production-line-launch',
+      title: '公司IC载板产线正式投产，年产值预计可达10亿元',
+      excerpt: '投资5亿元建设的IC载板生产线正式投产，标志着我司正式进入高端IC载板市场。',
+      content: `
+        <p>2024年12月15日，HDIPCB投资5亿元建设的IC载板生产线正式投产，标志着我司正式进入高端IC载板市场。该产线采用国际先进设备，可生产高精度FC-BGA、CSP等封装基板，产品将广泛应用于智能手机、服务器、AI芯片等领域。</p>
+        
+        <h2>产线概况</h2>
+        <p>新建IC载板产线位于深圳宝安生产基地，占地面积约10000平方米，引进了日本、德国等国际先进生产设备，包括：</p>
+        <ul>
+          <li>高精度曝光机（线宽线距可达8/8μm）</li>
+          <li>全自动贴膜机</li>
+          <li>高精度钻孔机（最小孔径50μm）</li>
+          <li>全自动电镀线</li>
+          <li>AOI检测设备</li>
+        </ul>
+        
+        <h2>产品应用</h2>
+        <p>IC载板产品将主要应用于以下领域：</p>
+        <ul>
+          <li><strong>智能手机</strong>：AP处理器、基带芯片、存储芯片封装</li>
+          <li><strong>服务器</strong>：CPU、GPU、AI加速芯片封装</li>
+          <li><strong>汽车电子</strong>：ADAS芯片、车载处理器封装</li>
+          <li><strong>通信设备</strong>：5G射频芯片、交换芯片封装</li>
+        </ul>
+        
+        <h2>产能规划</h2>
+        <p>产线满产后，预计年产能可达：</p>
+        <ul>
+          <li>FC-BGA载板：50万片/月</li>
+          <li>CSP载板：100万片/月</li>
+          <li>年产值：约10亿元</li>
+        </ul>
+        
+        <h2>技术优势</h2>
+        <p>HDIPCB在IC载板领域具备以下技术优势：</p>
+        <ul>
+          <li>线宽线距：最小8/8μm</li>
+          <li>层数范围：2-20层</li>
+          <li>表面处理：ENIG、ENEPIG、OSP等</li>
+          <li>可靠性：通过车规级AEC-Q100认证</li>
+        </ul>
+        
+        <p>公司总经理表示："IC载板产线的投产是公司战略发展的重要里程碑，我们将以先进的技术、可靠的质量、优质的服务，为客户提供高性价比的IC载板解决方案。"</p>
+      `,
+      date: '2024-12-15',
+      category: '公司动态',
+      views: 2856,
+      author: '市场部',
+      tags: ['IC载板', '产线投产', 'FC-BGA', 'CSP']
+    },
+    {
+      slug: 'national-high-tech-enterprise-certification',
+      title: '荣获国家级高新技术企业认定',
+      excerpt: '经过严格评审，HDIPCB荣获国家级高新技术企业认定，这是对公司技术创新能力的充分肯定。',
+      content: `
+        <p>2024年10月20日，经过国家科技部、财政部、国家税务总局联合评审，HDIPCB正式获得国家级高新技术企业认定。这是对公司多年来在PCB技术研发和创新方面取得成绩的充分肯定。</p>
+        
+        <h2>认定背景</h2>
+        <p>国家级高新技术企业认定是国家为扶持和鼓励高新技术企业发展，调整产业结构和提升国家经济竞争力而设立的专项资质认定。认定标准严格，需要满足以下条件：</p>
+        <ul>
+          <li>核心自主知识产权</li>
+          <li>科技成果转化能力</li>
+          <li>研究开发组织管理水平</li>
+          <li>成长性指标</li>
+        </ul>
+        
+        <h2>技术创新成果</h2>
+        <p>近年来，公司在技术创新方面取得了丰硕成果：</p>
+        <ul>
+          <li>获得专利授权50余项，其中发明专利15项</li>
+          <li>主持或参与制定行业标准3项</li>
+          <li>承担省部级科技项目2项</li>
+          <li>研发投入占营业收入比例超过5%</li>
+        </ul>
+        
+        <h2>研发平台建设</h2>
+        <p>公司建立了完善的研发平台：</p>
+        <ul>
+          <li>省级工程技术研究中心</li>
+          <li>博士后工作站</li>
+          <li>产学研合作基地</li>
+        </ul>
+        
+        <h2>未来展望</h2>
+        <p>获得高新技术企业认定后，公司将继续加大研发投入，重点发展以下技术方向：</p>
+        <ul>
+          <li>任意阶HDI技术</li>
+          <li>mSAP/SAP精细线路技术</li>
+          <li>高频高速材料应用</li>
+          <li>IC载板技术</li>
+        </ul>
+        
+        <p>公司CTO表示："高新技术企业认定是对我们过去努力的认可，更是对未来发展的鞭策。我们将继续坚持创新驱动，为客户提供更优质的产品和服务。"</p>
+      `,
+      date: '2024-10-20',
+      category: '荣誉资质',
+      views: 1523,
+      author: '研发部',
+      tags: ['高新技术企业', '技术创新', '专利', '研发']
+    },
+    {
+      slug: 'pcb-exhibition-2024',
+      title: '参加2024国际PCB展览会',
+      excerpt: 'HDIPCB携最新产品和技术参加2024国际电子电路展览会，展示公司在高密度PCB领域的最新成果。',
+      content: `
+        <p>2024年8月15-17日，HDIPCB携最新产品和技术参加在上海举办的2024国际电子电路展览会（CPCA Show）。展会期间，公司展台吸引了众多国内外客户和行业专家的关注。</p>
+        <h2>展会概况</h2>
+        <p>2024年8月15-17日，HDIPCB参加了在上海国际会展中心举办的2024国际电子电路展览会（CPCA Show）。这是PCB行业最具影响力的专业展会之一，汇聚了全球领先的PCB制造商、设备供应商和材料厂商。</p>
+        
+        <h2>展品亮点</h2>
+        <p>本次展会，公司重点展示了以下产品和技术：</p>
+        <ul>
+          <li><strong>任意阶HDI板</strong>：展示12层任意阶HDI样品，最小线宽线距2.5/2.5mil</li>
+          <li><strong>SLP类载板</strong>：展示采用mSAP工艺的SLP产品，线宽线距20/20μm</li>
+          <li><strong>IC载板</strong>：展示FC-BGA、CSP等IC载板样品</li>
+          <li><strong>高频高速板</strong>：展示应用于5G通信的高频高速PCB</li>
+        </ul>
+        
+        <h2>技术交流</h2>
+        <p>展会期间，公司技术团队与众多客户和行业专家进行了深入交流：</p>
+        <ul>
+          <li>举办技术研讨会，分享HDI技术发展趋势</li>
+          <li>与多家知名企业达成合作意向</li>
+          <li>与行业专家探讨PCB技术发展方向</li>
+        </ul>
+        
+        <h2>展会成果</h2>
+        <p>通过本次展会，公司取得了丰硕成果：</p>
+        <ul>
+          <li>接待专业观众超过500人次</li>
+          <li>获得意向客户50余家</li>
+          <li>签订合作意向书10份</li>
+        </ul>
+        
+        <p>公司市场总监表示："展会是展示公司实力、拓展客户资源的重要平台。我们将继续参加国内外重要展会，提升品牌影响力。"</p>
+      `,
+      date: '2024-08-15',
+      category: '展会活动',
+      views: 986,
+      author: '市场部',
+      tags: ['展会', 'CPCA', 'HDI', 'SLP', 'IC载板']
+    },
+    {
+      slug: 'strategic-partnership-smartphone-brand',
+      title: '与某知名手机品牌签订战略合作协议',
+      excerpt: 'HDIPCB与国内知名手机品牌签订战略合作协议，成为其核心PCB供应商。',
+      content: `
+        <p>2024年6月10日，HDIPCB与国内知名手机品牌正式签订战略合作协议，成为其核心PCB供应商。这是公司在消费电子领域取得的重大突破。</p>
+        
+        <h2>合作内容</h2>
+        <p>根据协议，公司将为该品牌提供以下PCB产品：</p>
+        <ul>
+          <li>旗舰手机主板HDI板</li>
+          <li>SLP类载板</li>
+          <li>射频板</li>
+          <li>电源管理板</li>
+        </ul>
+        
+        <h2>合作规模</h2>
+        <p>战略合作协议期限为3年，预计年供应金额超过2亿元。公司将为其提供：</p>
+        <ul>
+          <li>专属生产线</li>
+          <li>优先产能保障</li>
+          <li>24小时技术支持</li>
+          <li>联合研发服务</li>
+        </ul>
+        
+        <h2>技术要求</h2>
+        <p>为满足高端手机产品需求，公司将在以下方面持续优化：</p>
+        <ul>
+          <li>任意阶HDI技术，支持更高密度设计</li>
+          <li>阻抗控制精度±5%</li>
+          <li>快速打样，48小时交付</li>
+          <li>可靠性测试，满足手机全生命周期要求</li>
+        </ul>
+        
+        <h2>战略意义</h2>
+        <p>此次战略合作对公司具有重要意义：</p>
+        <ul>
+          <li>提升公司在消费电子领域的市场份额</li>
+          <li>增强高端HDI、SLP产品的生产能力</li>
+          <li>扩大品牌影响力</li>
+          <li>带动整体技术水平的提升</li>
+        </ul>
+        
+        <p>公司CEO表示："与知名手机品牌的合作是对我们技术实力和服务能力的认可。我们将全力以赴，为客户提供最优质的产品和服务。"</p>
+      `,
+      date: '2024-06-10',
+      category: '合作动态',
+      views: 2156,
+      author: '销售部',
+      tags: ['战略合作', '智能手机', 'HDI', 'SLP']
+    },
+    {
+      slug: 'hdi-production-capacity-expansion',
+      title: '新增10条HDI生产线，产能提升30%',
+      excerpt: '为满足市场需求，公司新增10条HDI生产线，整体产能提升30%。',
+      content: `
+        <p>2024年4月5日，HDIPCB宣布新增10条HDI生产线正式投产，整体产能提升30%。这是公司继去年扩产后的又一次重大产能升级。</p>
+        
+        <h2>扩产背景</h2>
+        <p>随着智能手机、可穿戴设备、汽车电子等市场的快速发展，HDI PCB需求持续增长。为满足客户需求，公司决定进行产能扩张。</p>
+        
+        <h2>新增产线</h2>
+        <p>本次新增的10条生产线包括：</p>
+        <ul>
+          <li>任意阶HDI生产线：4条</li>
+          <li>高阶HDI生产线：4条</li>
+          <li>SLP生产线：2条</li>
+        </ul>
+        
+        <h2>设备投资</h2>
+        <p>本次扩产投资约3亿元，引进设备包括：</p>
+        <ul>
+          <li>激光钻机：20台</li>
+          <li>高精度曝光机：15台</li>
+          <li>电镀线：5条</li>
+          <li>AOI检测设备：30台</li>
+        </ul>
+        
+        <h2>产能提升</h2>
+        <p>扩产后，公司产能将达到：</p>
+        <ul>
+          <li>HDI板月产能：50万平方米</li>
+          <li>SLP月产能：10万平方米</li>
+          <li>整体产能提升30%</li>
+        </ul>
+        
+        <h2>就业机会</h2>
+        <p>本次扩产将新增就业岗位：</p>
+        <ul>
+          <li>一线生产人员：200人</li>
+          <li>工程技术人员：50人</li>
+          <li>质量管理人员：30人</li>
+        </ul>
+        
+        <p>公司生产总监表示："产能扩张是公司发展战略的重要组成部分。我们将继续投资先进设备，提升产能，为客户提供更优质的服务。"</p>
+      `,
+      date: '2024-04-05',
+      category: '产能扩张',
+      views: 1234,
+      author: '生产部',
+      tags: ['产能扩张', 'HDI', '生产线', '投资']
+    }
+  ];
+  
+  return newsArticles.map(article => ({
+    params: { slug: article.slug },
+    props: { article }
+  }));
+}
+
+const { article } = Astro.props;
+
+const relatedArticles = [
+  { title: '新增10条HDI生产线，产能提升30%', date: '2024-04-05', href: '/news/hdi-production-capacity-expansion' },
+  { title: '荣获国家级高新技术企业认定', date: '2024-10-20', href: '/news/national-high-tech-enterprise-certification' },
+  { title: '参加2024国际PCB展览会', date: '2024-08-15', href: '/news/pcb-exhibition-2024' }
+];
+---
+
+<Layout title={`${article.title} - 新闻资讯 | 高密度PCB制造商`} description={article.excerpt} lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <article class="article-page">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-meta" data-animate>
+            <span class="article-category">{article.category}</span>
+            <span class="article-date">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              {article.date}
+            </span>
+            <span class="article-views">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              {article.views} 阅读
+            </span>
+            <span class="article-author">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              {article.author}
+            </span>
+          </div>
+          <h1 class="article-title" data-animate>{article.title}</h1>
+          <p class="article-excerpt" data-animate>{article.excerpt}</p>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="container">
+          <div class="article-layout">
+            <div class="article-content" data-animate>
+              <div class="article-text" set:html={article.content} />
+              
+              <div class="article-tags">
+                <span class="tags-label">标签：</span>
+                {article.tags.map(tag => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+              
+              <div class="article-share">
+                <span class="share-label">分享：</span>
+                <div class="share-buttons">
+                  <button class="share-btn wechat" title="微信分享">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M8.5 10a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z" fill="currentColor"/>
+                      <path d="M12.5 10a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z" fill="currentColor"/>
+                      <path d="M15.5 14a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z" fill="currentColor"/>
+                      <path d="M19.5 14a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z" fill="currentColor"/>
+                      <path d="M9 18c-3.866 0-7-2.686-7-6s3.134-6 7-6c.94 0 1.838.162 2.667.458C12.536 4.366 15.014 3 18 3c3.866 0 7 2.686 7 6s-3.134 6-7 6c-.94 0-1.838-.162-2.667-.458C14.464 16.634 11.986 18 9 18z" stroke="currentColor"/>
+                    </svg>
+                  </button>
+                  <button class="share-btn weibo" title="微博分享">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                      <line x1="9" y1="9" x2="9.01" y2="9"/>
+                      <line x1="15" y1="9" x2="15.01" y2="9"/>
+                    </svg>
+                  </button>
+                  <button class="share-btn link" title="复制链接" data-url={Astro.url.href}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <aside class="article-sidebar" data-animate>
+              <div class="sidebar-card">
+                <h3>相关文章</h3>
+                <div class="related-list">
+                  {relatedArticles.map(related => (
+                    <a href={related.href} class="related-item">
+                      <span class="related-title">{related.title}</span>
+                      <span class="related-date">{related.date}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+              
+              <div class="sidebar-card">
+                <h3>快速入口</h3>
+                <div class="quick-links">
+                  <a href="/quote" class="quick-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                      <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                    <span>在线报价</span>
+                  </a>
+                  <a href="/contact" class="quick-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    <span>联系我们</span>
+                  </a>
+                  <a href="/products" class="quick-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="7" height="7"/>
+                      <rect x="14" y="3" width="7" height="7"/>
+                      <rect x="14" y="14" width="7" height="7"/>
+                      <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    <span>产品中心</span>
+                  </a>
+                </div>
+              </div>
+              
+              <div class="sidebar-card contact-card">
+                <h3>需要帮助？</h3>
+                <p>如有任何问题，请联系我们</p>
+                <a href="tel:400-888-8888" class="contact-phone">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/>
+                  </svg>
+                  400-888-8888
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <nav class="article-nav">
+        <div class="container">
+          <a href="/news" class="back-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            返回新闻列表
+          </a>
+        </div>
+      </nav>
+    </article>
+  </main>
+  
+  <Footer lang={lang} />
+  <CustomerService lang={lang} />
+</Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const linkBtn = document.querySelector('.share-btn.link') as HTMLElement | null;
+    if (linkBtn) {
+      linkBtn.addEventListener('click', async () => {
+        const url = linkBtn.dataset.url;
+        try {
+          await navigator.clipboard.writeText(url || '');
+          linkBtn.classList.add('copied');
+          setTimeout(() => linkBtn.classList.remove('copied'), 2000);
+        } catch {
+          linkBtn.classList.add('copy-failed');
+          setTimeout(() => linkBtn.classList.remove('copy-failed'), 2000);
+        }
+      });
+    }
+  });
+</script>
+
+<style>
+  .article-page {
+    padding-top: 80px;
+  }
+  
+  .article-header {
+    padding: 4rem 0 3rem;
+    background: linear-gradient(180deg, rgba(0, 184, 212, 0.05) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .article-category {
+    padding: 0.25rem 0.75rem;
+    background: var(--gradient-primary);
+    border-radius: var(--border-radius-full);
+    color: var(--color-bg-primary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+  }
+  
+  .article-date,
+  .article-views,
+  .article-author {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .article-date svg,
+  .article-views svg,
+  .article-author svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .article-title {
+    font-size: var(--font-size-display);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+  }
+  
+  .article-excerpt {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+  
+  .article-body {
+    padding: 3rem 0;
+  }
+  
+  .article-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 3rem;
+  }
+  
+  .article-content {
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    padding: 2.5rem;
+  }
+  
+  .article-text {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+  }
+  
+  .article-text :global(h2) {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-primary);
+    display: inline-block;
+  }
+  
+  .article-text :global(h3) {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin: 1.5rem 0 0.75rem;
+  }
+  
+  .article-text :global(p) {
+    margin-bottom: 1rem;
+  }
+  
+  .article-text :global(ul),
+  .article-text :global(ol) {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+  }
+  
+  .article-text :global(li) {
+    margin-bottom: 0.5rem;
+  }
+  
+  .article-text :global(strong) {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+  
+  .article-tags {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+  }
+  
+  .tags-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .tag {
+    padding: 0.25rem 0.75rem;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: var(--border-radius-full);
+    color: var(--color-primary);
+    font-size: var(--font-size-xs);
+  }
+  
+  .article-share {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+  }
+  
+  .share-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .share-buttons {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .share-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 184, 212, 0.1);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .share-btn:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+  
+  .share-btn:hover svg {
+    stroke: var(--color-bg-primary);
+  }
+  
+  .share-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--color-primary);
+  }
+  
+  .share-btn.copied {
+    background: var(--color-success);
+    border-color: var(--color-success);
+  }
+  
+  .share-btn.copied svg {
+    stroke: white;
+  }
+  
+  .article-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .sidebar-card {
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    padding: 1.5rem;
+  }
+  
+  .sidebar-card h3 {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .related-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .related-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    background: rgba(0, 184, 212, 0.03);
+    border-radius: var(--border-radius-medium);
+    text-decoration: none;
+    transition: all var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .related-item:hover {
+    background: rgba(0, 184, 212, 0.1);
+  }
+  
+  .related-title {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+    line-height: 1.4;
+  }
+  
+  .related-date {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+  }
+  
+  .quick-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .quick-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: rgba(0, 184, 212, 0.03);
+    border-radius: var(--border-radius-medium);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .quick-link:hover {
+    background: rgba(0, 184, 212, 0.1);
+    color: var(--color-primary);
+  }
+  
+  .quick-link svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .contact-card {
+    text-align: center;
+  }
+  
+  .contact-card p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: 1rem;
+  }
+  
+  .contact-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--gradient-primary);
+    border-radius: var(--border-radius-full);
+    color: var(--color-bg-primary);
+    text-decoration: none;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+  }
+  
+  .contact-phone svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .article-nav {
+    padding: 2rem 0;
+    border-top: 1px solid var(--border-color);
+  }
+  
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    transition: color var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .back-link:hover {
+    color: var(--color-primary);
+  }
+  
+  .back-link svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  @media (max-width: 1024px) {
+    .article-layout {
+      grid-template-columns: 1fr;
+    }
+    
+    .article-sidebar {
+      order: -1;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .article-header {
+      padding: 3rem 0 2rem;
+    }
+    
+    .article-title {
+      font-size: var(--font-size-3xl);
+    }
+    
+    .article-content {
+      padding: 1.5rem;
+    }
+    
+    .article-meta {
+      gap: 1rem;
+    }
+  }
+</style>

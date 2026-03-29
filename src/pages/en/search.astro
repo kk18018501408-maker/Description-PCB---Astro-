@@ -1,0 +1,743 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SuperNavbar from '../../components/SuperNavbar.tsx';
+import Footer from '../../components/Footer.tsx';
+import CustomerService from '../../components/CustomerService.tsx';
+import { useTranslations, languages, defaultLang, getAlternateLocales } from '../../i18n';
+
+const lang = 'en';
+const t = useTranslations(lang);
+const currentPath = '/search';
+const alternateLocales = getAlternateLocales(currentPath, lang);
+
+const allPages = [
+  { title: 'HDI High-Density Interconnect', desc: 'Micro-blind via technology for higher wiring density, ideal for smartphones and wearables', href: '/en/products/hdi', category: 'Products', keywords: ['hdi', 'high-density', 'interconnect', 'micro-blind via', 'smartphone'] },
+  { title: 'Any-Layer HDI', desc: 'Any-layer interconnection, breaking traditional HDI limits for ultra-high density needs', href: '/en/products/any-layer-hdi', category: 'Products', keywords: ['any-layer', 'hdi', 'interconnect', 'high-density'] },
+  { title: 'SLP Substrate-Like PCB', desc: 'mSAP/SAP process with 20/20μm trace/space, for premium smartphones and wearables', href: '/en/products/slp', category: 'Products', keywords: ['slp', 'substrate', 'msap', 'sap', 'smartphone'] },
+  { title: 'IC Substrate', desc: 'High-precision, high-reliability interconnect substrates for chip packaging', href: '/en/products/ic-substrate', category: 'Products', keywords: ['ic', 'substrate', 'chip', 'packaging', 'fc-bga', 'csp'] },
+  { title: 'High Multi-Layer PCB', desc: '4-32 layer PCB manufacturing for communication, industrial, and medical applications', href: '/en/products/multilayer', category: 'Products', keywords: ['multilayer', 'pcb', 'high-density', 'communication', 'industrial', 'medical'] },
+  { title: 'AI Server Solutions', desc: 'High-performance PCB solutions for AI servers, supporting GPU, TPU and other high-compute chips', href: '/en/solutions/ai-server', category: 'Solutions', keywords: ['ai', 'server', 'gpu', 'tpu', 'high-performance', 'compute'] },
+  { title: 'Data Center Solutions', desc: 'Cloud infrastructure PCB solutions for large-scale data processing', href: '/en/solutions/data-center', category: 'Solutions', keywords: ['data center', 'cloud', 'server', 'data processing'] },
+  { title: 'Automotive Electronics', desc: 'Autonomous driving system PCB solutions meeting automotive-grade reliability requirements', href: '/en/solutions/automotive', category: 'Solutions', keywords: ['automotive', 'electronics', 'autonomous driving', 'automotive-grade', 'adas'] },
+  { title: 'EV-BMS Solutions', desc: 'Battery management system PCB solutions supporting high voltage and high current applications', href: '/en/solutions/ev-bms', category: 'Solutions', keywords: ['ev', 'bms', 'battery', 'electric vehicle'] },
+  { title: '5G Communication', desc: 'Next-generation communication technology PCB solutions for high-frequency high-speed signal transmission', href: '/en/solutions/5g-communication', category: 'Solutions', keywords: ['5g', 'communication', 'base station', 'high-frequency', 'high-speed'] },
+  { title: 'Base Station Solutions', desc: 'Telecom base station PCB solutions meeting outdoor harsh environment reliability requirements', href: '/en/solutions/base-station', category: 'Solutions', keywords: ['base station', 'telecom', 'antenna', 'rf'] },
+  { title: 'Medical Equipment', desc: 'Medical electronics PCB solutions meeting medical-grade reliability and safety requirements', href: '/en/solutions/medical', category: 'Solutions', keywords: ['medical', 'medical equipment', 'medical electronics', 'safety'] },
+  { title: 'Wearable Devices', desc: 'Smart wearable electronics PCB solutions supporting miniaturization and flexible design', href: '/en/solutions/wearable', category: 'Solutions', keywords: ['wearable', 'smartwatch', 'fitness tracker', 'flexible', 'miniaturization'] },
+  { title: 'Technology Capabilities', desc: 'Advanced process technology capabilities including HDI, mSAP/SAP, impedance control', href: '/en/technology', category: 'Technology', keywords: ['technology', 'process', 'hdi', 'msap', 'impedance', 'surface finish'] },
+  { title: 'Factory Tour', desc: 'Modern production facilities with advanced equipment and quality control systems', href: '/en/factory', category: 'Company', keywords: ['factory', 'production', 'equipment', 'quality', 'facility'] },
+  { title: 'DFM Service', desc: 'Professional DFM design for manufacturability review services to help optimize PCB designs', href: '/en/dfm-service', category: 'Services', keywords: ['dfm', 'manufacturability', 'design', 'review', 'optimization'] },
+  { title: 'Quality Assurance', desc: 'ISO9001/14001/IATF16949 certified, full process quality control', href: '/en/quality-assurance', category: 'Company', keywords: ['quality', 'iso', 'iatf', 'certification', 'quality control'] },
+  { title: 'Get Quote', desc: 'Get online quotes for PCB products with fast response', href: '/en/quote', category: 'Services', keywords: ['quote', 'price', 'pricing', 'cost'] },
+  { title: 'Contact Us', desc: 'Contact HDIPCB for product consultation and technical support', href: '/en/contact', category: 'Company', keywords: ['contact', 'phone', 'email', 'address', 'support'] },
+  { title: 'About Us', desc: 'HDIPCB company profile, 18 years of high-density PCB manufacturing experience', href: '/en/about', category: 'Company', keywords: ['about', 'company', 'profile', 'history', 'team'] },
+  { title: 'News & Updates', desc: 'Latest company news, industry trends, and technical articles', href: '/en/news', category: 'News', keywords: ['news', 'updates', 'trends', 'industry', 'technical articles'] },
+  { title: 'Careers', desc: 'Join HDIPCB team, competitive compensation and growth opportunities', href: '/en/careers', category: 'Company', keywords: ['careers', 'jobs', 'positions', 'work', 'employment'] },
+  { title: 'Download Center', desc: 'Product brochures, technical documents, and certification downloads', href: '/en/downloads', category: 'Services', keywords: ['download', 'brochure', 'document', 'certificate', 'resource'] },
+];
+
+const popularSearches = ['HDI', 'IC Substrate', 'Automotive', '5G Communication', 'DFM Service', 'Get Quote'];
+---
+
+<Layout title="Search - High-Density PCB Manufacturer | HDIPCB" description="Search HDIPCB website content, find products, solutions, technical resources and more." lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="search-hero">
+      <div class="container">
+        <div class="search-hero-content">
+          <h1 data-animate>Site <span>Search</span></h1>
+          <p class="search-hero-subtitle" data-animate>
+            Search products, solutions, technical resources and more
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section search-section">
+      <div class="container">
+        <div class="search-main" data-animate>
+          <form class="search-form" id="searchForm">
+            <div class="search-input-wrapper">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+              <input 
+                type="text" 
+                id="searchInput" 
+                class="search-input" 
+                placeholder="Enter keywords to search..."
+                autocomplete="off"
+              />
+              <button type="submit" class="search-btn">
+                <span>Search</span>
+              </button>
+            </div>
+          </form>
+          
+          <div class="popular-searches">
+            <span class="popular-label">Popular:</span>
+            <div class="popular-tags">
+              {popularSearches.map(term => (
+                <button class="popular-tag" data-search={term}>{term}</button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="search-results" id="searchResults" data-animate>
+          <div class="results-header">
+            <span class="results-count" id="resultsCount"><strong>0</strong> results found</span>
+            <div class="results-filter">
+              <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option value="Products">Products</option>
+                <option value="Solutions">Solutions</option>
+                <option value="Technology">Technology</option>
+                <option value="Services">Services</option>
+                <option value="Company">Company</option>
+                <option value="News">News</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="results-list" id="resultsList">
+            <div class="no-results" id="noResults">
+              <div class="no-results-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <circle cx="11" cy="11" r="8"/>
+                  <path d="M21 21l-4.35-4.35"/>
+                  <path d="M8 8l6 6M14 8l-6 6"/>
+                </svg>
+              </div>
+              <h3>Enter keywords to start searching</h3>
+              <p>Search products, solutions, technical resources and more</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="all-pages-section" data-animate>
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">All Pages</h2>
+          <p class="section-subtitle">Browse all pages on the website</p>
+          <div class="all-pages-grid">
+            {allPages.map(page => (
+              <a href={page.href} class="page-card">
+                <span class="page-category">{page.category}</span>
+                <h3 class="page-title">{page.title}</h3>
+                <p class="page-desc">{page.desc}</p>
+                <span class="page-link">
+                  View Details
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                  </svg>
+                </span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section help-section">
+      <div class="container">
+        <div class="help-box" data-animate>
+          <div class="help-content">
+            <h3>Can't find what you're looking for?</h3>
+            <p>Contact our support team for more help</p>
+          </div>
+          <div class="help-actions">
+            <a href="/en/contact" class="btn btn-primary">Contact Us</a>
+            <a href="tel:+86-400-888-8888" class="btn btn-secondary">+86-400-888-8888</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer lang={lang} />
+  <CustomerService lang={lang} />
+</Layout>
+
+<script define:vars={{ allPages }}>
+  const pages = allPages;
+  
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+  
+  function escapeRegExp(string) {
+    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+  
+  function searchPages(query, category = 'all') {
+    if (!query.trim()) {
+      return [];
+    }
+    
+    const lowerQuery = query.toLowerCase();
+    
+    return pages.filter(page => {
+      const matchesCategory = category === 'all' || page.category === category;
+      const matchesQuery = 
+        page.title.toLowerCase().includes(lowerQuery) ||
+        page.desc.toLowerCase().includes(lowerQuery) ||
+        page.keywords.some(kw => kw.toLowerCase().includes(lowerQuery));
+      
+      return matchesCategory && matchesQuery;
+    });
+  }
+  
+  function renderResults(results, query) {
+    const resultsList = document.getElementById('resultsList');
+    const resultsCount = document.getElementById('resultsCount');
+    
+    if (results.length === 0) {
+      resultsList.innerHTML = `
+        <div class="no-results">
+          <div class="no-results-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="M21 21l-4.35-4.35"/>
+            </svg>
+          </div>
+          <h3>No results found</h3>
+          <p>Try searching with different keywords</p>
+        </div>
+      `;
+      resultsCount.innerHTML = '<strong>0</strong> results found';
+      return;
+    }
+    
+    resultsCount.innerHTML = `<strong>${results.length}</strong> results found`;
+    
+    resultsList.innerHTML = results.map(page => `
+      <a href="${escapeHtml(page.href)}" class="result-card">
+        <div class="result-category">${escapeHtml(page.category)}</div>
+        <div class="result-content">
+          <h3 class="result-title">${highlightText(page.title, query)}</h3>
+          <p class="result-desc">${highlightText(page.desc, query)}</p>
+        </div>
+        <div class="result-arrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </div>
+      </a>
+    `).join('');
+  }
+  
+  function highlightText(text, query) {
+    const escapedText = escapeHtml(text);
+    if (!query.trim()) return escapedText;
+    const escapedQuery = escapeRegExp(escapeHtml(query));
+    const regex = new RegExp(`(${escapedQuery})`, 'gi');
+    return escapedText.replace(regex, '<mark>$1</mark>');
+  }
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('searchForm');
+    const input = document.getElementById('searchInput');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const popularTags = document.querySelectorAll('.popular-tag');
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialQuery = urlParams.get('q') || '';
+    if (initialQuery) {
+      input.value = initialQuery;
+      const results = searchPages(initialQuery, categoryFilter.value);
+      renderResults(results, initialQuery);
+    }
+    
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const query = input.value;
+      const results = searchPages(query, categoryFilter.value);
+      renderResults(results, query);
+      
+      if (query) {
+        const newUrl = new URL(window.location);
+        newUrl.searchParams.set('q', query);
+        window.history.pushState({}, '', newUrl);
+      }
+    });
+    
+    input.addEventListener('input', () => {
+      const query = input.value;
+      const results = searchPages(query, categoryFilter.value);
+      renderResults(results, query);
+    });
+    
+    categoryFilter.addEventListener('change', () => {
+      const query = input.value;
+      const results = searchPages(query, categoryFilter.value);
+      renderResults(results, query);
+    });
+    
+    popularTags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        const searchTerm = tag.dataset.search;
+        input.value = searchTerm;
+        const results = searchPages(searchTerm, categoryFilter.value);
+        renderResults(results, searchTerm);
+      });
+    });
+  });
+</script>
+
+<style>
+  .search-hero {
+    padding: 120px 0 60px;
+    text-align: center;
+  }
+  
+  .search-hero-content h1 {
+    font-size: var(--font-size-display);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+  }
+  
+  .search-hero-content h1 span {
+    color: var(--color-primary);
+  }
+  
+  .search-hero-subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+  }
+  
+  .search-main {
+    max-width: 800px;
+    margin: 0 auto 3rem;
+  }
+  
+  .search-form {
+    margin-bottom: 1.5rem;
+  }
+  
+  .search-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem;
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-full);
+    transition: all var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .search-input-wrapper:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(0, 184, 212, 0.1);
+  }
+  
+  .search-icon {
+    width: 24px;
+    height: 24px;
+    margin-left: 1rem;
+    stroke: var(--color-text-secondary);
+  }
+  
+  .search-input {
+    flex: 1;
+    padding: 1rem;
+    background: transparent;
+    border: none;
+    color: var(--color-text-primary);
+    font-size: var(--font-size-lg);
+  }
+  
+  .search-input:focus {
+    outline: none;
+  }
+  
+  .search-input::placeholder {
+    color: var(--color-text-secondary);
+  }
+  
+  .search-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--border-radius-full);
+    color: var(--color-bg-primary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: all var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .search-btn:hover {
+    transform: translateY(-2px);
+  }
+  
+  .popular-searches {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .popular-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .popular-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .popular-tag {
+    padding: 0.5rem 1rem;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-full);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .popular-tag:hover {
+    background: rgba(0, 184, 212, 0.1);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+  }
+  
+  .search-results {
+    margin-bottom: 4rem;
+  }
+  
+  .results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .results-count {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .results-count strong {
+    color: var(--color-primary);
+  }
+  
+  .results-filter select {
+    padding: 0.5rem 1rem;
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-medium);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+  }
+  
+  .results-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .result-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    text-decoration: none;
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .result-card:hover {
+    border-color: var(--color-primary);
+    transform: translateX(5px);
+  }
+  
+  .result-category {
+    padding: 0.25rem 0.75rem;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: var(--border-radius-full);
+    color: var(--color-primary);
+    font-size: var(--font-size-xs);
+    white-space: nowrap;
+  }
+  
+  .result-content {
+    flex: 1;
+  }
+  
+  .result-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .result-title mark {
+    background: rgba(0, 184, 212, 0.3);
+    color: var(--color-primary);
+    padding: 0 0.25rem;
+    border-radius: 2px;
+  }
+  
+  .result-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+  
+  .result-desc mark {
+    background: rgba(0, 184, 212, 0.3);
+    color: var(--color-primary);
+    padding: 0 0.25rem;
+    border-radius: 2px;
+  }
+  
+  .result-arrow {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: 50%;
+    transition: all var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .result-arrow svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--color-primary);
+  }
+  
+  .result-card:hover .result-arrow {
+    background: var(--color-primary);
+  }
+  
+  .result-card:hover .result-arrow svg {
+    stroke: var(--color-bg-primary);
+  }
+  
+  .no-results {
+    text-align: center;
+    padding: 4rem 2rem;
+  }
+  
+  .no-results-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 1.5rem;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .no-results-icon svg {
+    width: 40px;
+    height: 40px;
+    stroke: var(--color-primary);
+  }
+  
+  .no-results h3 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .no-results p {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+  }
+  
+  .all-pages-section {
+    margin-bottom: 3rem;
+  }
+  
+  .section-title {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+  
+  .section-subtitle {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  
+  .all-pages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .page-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    text-decoration: none;
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .page-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-5px);
+  }
+  
+  .page-category {
+    font-size: var(--font-size-xs);
+    color: var(--color-primary);
+    margin-bottom: 0.75rem;
+  }
+  
+  .page-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .page-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+    flex: 1;
+    margin-bottom: 1rem;
+  }
+  
+  .page-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-sm);
+    color: var(--color-primary);
+  }
+  
+  .page-link svg {
+    width: 16px;
+    height: 16px;
+    transition: transform var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .page-card:hover .page-link svg {
+    transform: translateX(4px);
+  }
+  
+  .help-section {
+    text-align: center;
+  }
+  
+  .help-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 3rem;
+    background: linear-gradient(135deg, rgba(0, 184, 212, 0.1) 0%, rgba(0, 229, 255, 0.05) 100%);
+    border: 1px solid rgba(0, 184, 212, 0.2);
+    border-radius: var(--border-radius-large);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .help-content h3 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .help-content p {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+  }
+  
+  .help-actions {
+    display: flex;
+    gap: 1rem;
+  }
+  
+  @media (max-width: 1024px) {
+    .all-pages-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .search-input-wrapper {
+      flex-direction: column;
+      padding: 1rem;
+      border-radius: var(--border-radius-large);
+    }
+    
+    .search-icon {
+      display: none;
+    }
+    
+    .search-input {
+      width: 100%;
+      text-align: center;
+    }
+    
+    .search-btn {
+      width: 100%;
+      justify-content: center;
+    }
+    
+    .popular-searches {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    
+    .result-card {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    
+    .result-arrow {
+      display: none;
+    }
+    
+    .all-pages-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .help-box {
+      flex-direction: column;
+      text-align: center;
+      gap: 1.5rem;
+    }
+    
+    .help-actions {
+      flex-direction: column;
+      width: 100%;
+    }
+    
+    .help-actions .btn {
+      width: 100%;
+    }
+  }
+</style>

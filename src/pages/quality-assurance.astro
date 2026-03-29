@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SuperNavbar from '../components/SuperNavbar.tsx';
+import Footer from '../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const certifications = [
+  { title: 'ISO 9001:2015', desc: '质量管理体系认证' },
+  { title: 'ISO 14001:2015', desc: '环境管理体系认证' },
+  { title: 'IATF 16949:2016', desc: '汽车行业质量管理体系认证' },
+  { title: 'ISO 13485:2016', desc: '医疗器械质量管理体系认证' },
+];
+
+const processes = [
+  { title: '来料检验', desc: '严格的原材料质量把控' },
+  { title: '过程控制', desc: '生产全过程质量监控' },
+  { title: '成品测试', desc: '100%功能测试和外观检查' },
+  { title: '出货检验', desc: '最终质量把关，确保客户满意' },
+];
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title="质量保障体系 - 高密度PCB制造商 | HDIPCB" description="HDIPCB质量保障体系介绍，从来料检验到成品出货的全流程质量控制，ISO9001/14001/IATF16949认证，99.5%产品良率保障。" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">质量保障体系</h1>
+        <p class="hero-subtitle">严格的质量控制，确保每一块PCB都符合最高标准</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">认证资质</h2>
+          <p class="section-subtitle">国际权威认证</p>
+        </div>
+        <div class="certifications-grid">
+          {certifications.map((cert) => (
+            <div class="certification-card">
+              <h3 class="certification-title">{cert.title}</h3>
+              <p class="certification-desc">{cert.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">质量控制流程</h2>
+          <p class="section-subtitle">全程质量把控</p>
+        </div>
+        <div class="processes-grid">
+          {processes.map((process) => (
+            <div class="process-card">
+              <h3 class="process-title">{process.title}</h3>
+              <p class="process-desc">{process.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+</Layout>
+
+<style>
+  .hero { padding: 120px 0 80px; text-align: center; background: linear-gradient(180deg, rgba(5, 10, 18, 0.8) 0%, rgba(5, 10, 18, 0.4) 100%); }
+  .hero-title { font-size: var(--font-size-display); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 1.5rem; }
+  .hero-subtitle { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto; }
+  .certifications-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .certifications-grid { grid-template-columns: repeat(2, 1fr); } }
+  .certification-card { padding: 32px 24px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; text-align: center; }
+  .certification-title { font-size: var(--font-size-feature-title); font-weight: var(--font-weight-feature-title); color: #10b981; margin: 0 0 8px; }
+  .certification-desc { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); margin: 0; }
+  .processes-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .processes-grid { grid-template-columns: repeat(2, 1fr); } }
+  .process-card { padding: 32px 24px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; text-align: center; }
+  .process-title { font-size: var(--font-size-feature-title); font-weight: var(--font-weight-feature-title); color: #fff; margin: 0 0 8px; }
+  .process-desc { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); margin: 0; }
+</style>

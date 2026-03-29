@@ -1,0 +1,267 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import SuperNavbar from '../../../components/SuperNavbar.tsx';
+import Footer from '../../../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../../../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const specs = [
+  { label: 'Layer Count', value: '12-24L' },
+  { label: 'Min Line/Space', value: '3/3mil' },
+  { label: 'Impedance Control', value: '±5%' },
+  { label: 'Max Size', value: '600×600mm' },
+  { label: 'Material', value: 'High-Tg/ROGERS' },
+  { label: 'Copper Weight', value: '1oz-3oz' },
+  { label: 'Surface Finish', value: 'ENIG/OSP' },
+  { label: 'Special Process', value: 'Back Drill' },
+];
+
+const applications = [
+  {
+    title: 'Macro Base Station',
+    desc: 'High-power macro base station mainboard',
+    specs: ['16-24L', 'High Power', 'Large Format'],
+  },
+  {
+    title: 'Small Cell',
+    desc: 'Compact small cell base station',
+    specs: ['12-16L', 'Compact', 'Low Power'],
+  },
+  {
+    title: 'Massive MIMO',
+    desc: 'Massive MIMO antenna system',
+    specs: ['20-24L', 'Multi-channel', 'High Density'],
+  },
+];
+
+const features = [
+  {
+    title: 'High Frequency',
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>`,
+    desc: 'Support Sub-6GHz and mmWave frequency bands',
+  },
+  {
+    title: 'Multi-channel',
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`,
+    desc: 'Support 64T64R and other multi-channel designs',
+  },
+  {
+    title: 'Phase Array',
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`,
+    desc: 'Support beamforming phase array antenna',
+  },
+  {
+    title: 'Environmental Adapt',
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    desc: 'IP65 protection, adapt to harsh outdoor environment',
+  },
+];
+
+const cases = [
+  {
+    title: 'Major Telecom Base Station Project',
+    client: 'Domestic Telecom Operator',
+    product: '24L High Frequency PCB',
+    specs: ['24L Design', 'Sub-6GHz', '64T64R'],
+    result: 'Successfully delivered 3000 units, supporting customer 5G network deployment',
+  },
+  {
+    title: 'Equipment Vendor Small Cell Project',
+    client: 'International Equipment Vendor',
+    product: '16L HDI Board',
+    specs: ['16L HDI', 'Compact Design', 'Low Power'],
+    result: 'Achieved miniaturized design, supporting customer small cell mass production',
+  },
+];
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title="Base Station PCB Solution - High-Density PCB Manufacturer" description="High-reliability PCB products for 5G macro and small cell base stations" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/>
+          </svg>
+          <span>Communication Equipment</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-title-highlight">Base Station</span> PCB Solution
+        </h1>
+        <p class="hero-subtitle">
+          High-reliability PCB products for 5G macro and small cell base stations<br>
+          Supporting massive MIMO and beamforming technologies
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Technical Specifications</h2>
+          <p class="section-subtitle">Industry standard technical parameters for base station applications</p>
+        </div>
+        <div class="specs-grid">
+          {specs.map((spec) => (
+            <div class="spec-item">
+              <span class="spec-label">{spec.label}</span>
+              <span class="spec-value">{spec.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Applications</h2>
+          <p class="section-subtitle">Covering full scenario base station application requirements</p>
+        </div>
+        <div class="applications-grid">
+          {applications.map((app) => (
+            <div class="application-card">
+              <h3 class="application-title">{app.title}</h3>
+              <p class="application-desc">{app.desc}</p>
+              <div class="application-specs">
+                {app.specs.map((s) => (
+                  <span class="spec-tag">{s}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Key Advantages</h2>
+          <p class="section-subtitle">Professional technical team providing reliable PCB solutions for base stations</p>
+        </div>
+        <div class="features-grid">
+          {features.map((feature) => (
+            <div class="feature-card">
+              <div class="feature-icon" set:html={feature.icon} />
+              <h3 class="feature-title">{feature.title}</h3>
+              <p class="feature-desc">{feature.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Success Cases</h2>
+          <p class="section-subtitle">Providing base station PCB solutions for well-known enterprises</p>
+        </div>
+        <div class="cases-grid">
+          {cases.map((c) => (
+            <div class="case-card">
+              <div class="case-header">
+                <h3 class="case-title">{c.title}</h3>
+                <span class="case-client">{c.client}</span>
+              </div>
+              <div class="case-body">
+                <div class="case-item">
+                  <span class="case-label">Product</span>
+                  <span class="case-value">{c.product}</span>
+                </div>
+                <div class="case-specs">
+                  {c.specs.map((s) => (
+                    <span class="spec-tag">{s}</span>
+                  ))}
+                </div>
+                <p class="case-result">{c.result}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="cta-title">Need Base Station PCB Solution?</h2>
+          <p class="cta-desc">Our technical team is ready to provide professional support</p>
+          <div class="cta-buttons">
+            <a href="/en/contact" class="btn btn-primary btn-lg">Contact Us</a>
+            <a href="/en/quote" class="btn btn-secondary btn-lg">Get Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+</Layout>
+
+<style>
+  .hero { padding: 120px 0 80px; text-align: center; background: linear-gradient(180deg, rgba(5, 10, 18, 0.8) 0%, rgba(5, 10, 18, 0.4) 100%); }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; color: rgba(255, 255, 255, 0.7); font-size: var(--font-size-sm); margin-bottom: 24px; }
+  .hero-title { font-size: var(--font-size-display); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 1.5rem; line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-tight); }
+  .hero-title-highlight { color: #06b6d4; }
+  .hero-subtitle { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto; line-height: 1.8; }
+  .specs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 768px) { .specs-grid { grid-template-columns: repeat(2, 1fr); } }
+  .spec-item { display: flex; flex-direction: column; padding: 20px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px; }
+  .spec-label { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.5); margin-bottom: 8px; }
+  .spec-value { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: #fff; }
+  .applications-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .applications-grid { grid-template-columns: 1fr; } }
+  .application-card { padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; transition: all 0.3s ease; }
+  .application-card:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); }
+  .application-title { font-size: var(--font-size-card-title); font-weight: var(--font-weight-card-title); color: #fff; margin: 0 0 12px; }
+  .application-desc { font-size: var(--font-size-body); color: rgba(255, 255, 255, 0.6); margin: 0 0 16px; }
+  .application-specs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .spec-tag { display: inline-flex; padding: 4px 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 4px; font-size: var(--font-size-xs); color: rgba(255, 255, 255, 0.6); }
+  .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+  .feature-card { padding: 32px 24px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; text-align: center; transition: all 0.3s ease; }
+  .feature-card:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); transform: translateY(-4px); }
+  .feature-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: #06b6d4; }
+  .feature-title { font-size: var(--font-size-feature-title); font-weight: var(--font-weight-feature-title); color: #fff; margin: 0 0 8px; }
+  .feature-desc { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); margin: 0; line-height: 1.6; }
+  .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .cases-grid { grid-template-columns: 1fr; } }
+  .case-card { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; overflow: hidden; }
+  .case-header { padding: 24px; background: rgba(255, 255, 255, 0.03); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+  .case-title { font-size: var(--font-size-card-title); font-weight: var(--font-weight-card-title); color: #fff; margin: 0 0 8px; }
+  .case-client { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.5); }
+  .case-body { padding: 24px; }
+  .case-item { display: flex; justify-content: space-between; margin-bottom: 16px; }
+  .case-label { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.5); }
+  .case-value { font-size: var(--font-size-sm); color: #fff; font-weight: var(--font-weight-medium); }
+  .case-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .case-result { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.7); margin: 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+  .cta-section { padding: 80px 0; background: rgba(5, 10, 18, 0.5); }
+  .cta-content { text-align: center; }
+  .cta-title { font-size: var(--font-size-h2); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 12px; }
+  .cta-desc { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); margin-bottom: 32px; }
+  .cta-buttons { display: flex; justify-content: center; gap: 16px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px; border-radius: 8px; font-weight: var(--font-weight-medium); text-decoration: none; transition: all 0.3s ease; }
+  .btn-lg { padding: 16px 36px; font-size: var(--font-size-lg); }
+  .btn-primary { background: #06b6d4; color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(6, 182, 212, 0.3); }
+  .btn-secondary { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); }
+  .section-header { text-align: center; margin-bottom: 48px; }
+  .section-title { font-size: var(--font-size-h2); font-weight: var(--font-weight-medium); color: #fff; margin: 0 0 12px; }
+  .section-subtitle { font-size: var(--font-size-body); color: rgba(255, 255, 255, 0.6); margin: 0; text-align: center; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 80px 0; }
+</style>

@@ -1,0 +1,781 @@
+/* ============================================
+   Solutions Page Optimized Styles
+   解决方案页面优化样式 - 基于设计系统
+   ============================================ */
+
+/* ============================================
+   Solutions Hero Section - 解决方案英雄区
+   ============================================ */
+
+.solution-hero {
+  position: relative;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 140px 0 80px;
+  overflow: hidden;
+  background: var(--color-bg-primary);
+}
+
+.solution-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, 
+    rgba(6, 182, 212, 0.05) 0%, 
+    transparent 50%,
+    rgba(6, 182, 212, 0.02) 100%);
+  pointer-events: none;
+}
+
+.solution-hero::after {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.15) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.solution-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  text-align: center;
+  padding: 0 var(--container-padding);
+}
+
+.solution-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 1.25rem;
+  background: rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary-400);
+  margin-bottom: 1.5rem;
+  animation: solutionsFadeInDown 0.8s var(--ease-out) 0.2s backwards;
+}
+
+.solution-hero-badge svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--color-primary-400);
+}
+
+.solution-hero-title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-display-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+  animation: solutionsFadeInUp 0.8s var(--ease-out) 0.4s backwards;
+}
+
+.solution-hero-title-highlight {
+  background: var(--gradient-hero);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: solutionsGradientShift 4s ease infinite;
+}
+
+@keyframes solutionsGradientShift {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+.solution-hero-subtitle {
+  font-size: var(--font-size-subtitle);
+  color: var(--color-text-tertiary);
+  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto;
+  animation: solutionsFadeInUp 0.8s var(--ease-out) 0.6s backwards;
+}
+
+@keyframes solutionsFadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes solutionsFadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   Solutions Section - 解决方案区
+   ============================================ */
+
+.solutions-section {
+  padding: var(--section-padding-y) 0;
+  position: relative;
+  background: var(--color-bg-secondary);
+}
+
+.solution-category {
+  margin-bottom: 5rem;
+}
+
+.solution-category:last-child {
+  margin-bottom: 0;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(6, 182, 212, 0.15);
+}
+
+.category-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xl);
+  flex-shrink: 0;
+  transition: all 0.4s var(--ease-spring);
+}
+
+.category-icon svg {
+  width: 32px;
+  height: 32px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.category-header:hover .category-icon {
+  box-shadow: var(--shadow-glow-sm);
+}
+
+.category-info {
+  flex: 1;
+}
+
+.category-title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.category-subtitle {
+  font-size: var(--font-size-body);
+  color: var(--color-text-tertiary);
+  letter-spacing: 0.02em;
+}
+
+.solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+/* Solution Card - Enhanced */
+.solution-card {
+  position: relative;
+  background: var(--gradient-card);
+  border: 1px solid rgba(6, 182, 212, 0.1);
+  border-radius: var(--radius-2xl);
+  padding: 2rem;
+  text-decoration: none;
+  transition: all 0.5s var(--ease-spring);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.solution-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.12) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.solution-card:hover {
+  background: var(--gradient-card-hover);
+  border-color: rgba(6, 182, 212, 0.25);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.solution-card:hover::before {
+  opacity: 1;
+}
+
+.solution-card:focus-visible {
+  outline: 2px solid var(--color-primary-400);
+  outline-offset: 2px;
+  border-color: rgba(6, 182, 212, 0.3);
+}
+
+.solution-card-header {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1rem;
+}
+
+.solution-card-title {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin-bottom: 0.375rem;
+  transition: color 0.3s ease;
+}
+
+.solution-card:hover .solution-card-title {
+  color: var(--color-primary-400);
+}
+
+.solution-card-subtitle {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
+.solution-card-desc {
+  position: relative;
+  z-index: 1;
+  font-size: var(--font-size-small);
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  margin-bottom: var(--spacing-6);
+  flex: 1;
+}
+
+.solution-card-features {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.feature-tag {
+  padding: 0.375rem 0.875rem;
+  background: rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(6, 182, 212, 0.15);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary-400);
+  transition: all 0.2s ease;
+}
+
+.feature-tag:hover {
+  background: rgba(6, 182, 212, 0.15);
+}
+
+.solution-card-link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-400);
+  transition: all 0.3s ease;
+}
+
+.solution-card:hover .solution-card-link {
+  gap: 0.75rem;
+}
+
+.solution-card-link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.3s ease;
+}
+
+.solution-card:hover .solution-card-link svg {
+  transform: translateX(4px);
+}
+
+/* ============================================
+   Advantages Section - 核心优势区
+   ============================================ */
+
+.advantages-section {
+  padding: var(--section-padding-y) 0;
+  position: relative;
+  background: var(--color-bg-primary);
+}
+
+.advantages-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 182, 212, 0.02) 0%, transparent 50%, rgba(6, 182, 212, 0.02) 100%);
+  pointer-events: none;
+}
+
+.advantages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.advantage-card {
+  position: relative;
+  background: var(--gradient-card);
+  border: 1px solid rgba(6, 182, 212, 0.1);
+  border-radius: var(--radius-2xl);
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.4s var(--ease-spring);
+  overflow: hidden;
+}
+
+.advantage-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.advantage-card:hover {
+  background: var(--gradient-card-hover);
+  border-color: rgba(6, 182, 212, 0.25);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.advantage-card:hover::before {
+  opacity: 1;
+}
+
+.advantage-value {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 1rem;
+}
+
+.advantage-number {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.advantage-unit {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-primary-400);
+  margin-left: 0.25rem;
+}
+
+.advantage-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.advantage-desc {
+  position: relative;
+  z-index: 1;
+  font-size: var(--font-size-small);
+  color: var(--color-text-tertiary);
+}
+
+/* ============================================
+   Process Section - 服务流程区
+   ============================================ */
+
+.process-section {
+  padding: var(--section-padding-y) 0;
+  position: relative;
+  background: var(--color-bg-secondary);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+}
+
+.process-card {
+  position: relative;
+  background: var(--gradient-card);
+  border: 1px solid rgba(6, 182, 212, 0.1);
+  border-radius: var(--radius-2xl);
+  padding: 1.5rem;
+  text-align: center;
+  transition: all 0.4s var(--ease-spring);
+  overflow: hidden;
+}
+
+.process-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.process-card:hover {
+  background: var(--gradient-card-hover);
+  border-color: rgba(6, 182, 212, 0.25);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.process-card:hover::before {
+  opacity: 1;
+}
+
+.process-number {
+  position: relative;
+  z-index: 1;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gradient-primary);
+  border-radius: 50%;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-bg-primary);
+  margin: 0 auto 1rem;
+  transition: all 0.3s ease;
+}
+
+.process-card:hover .process-number {
+  box-shadow: var(--shadow-glow-sm);
+}
+
+.process-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.process-desc {
+  position: relative;
+  z-index: 1;
+  font-size: var(--font-size-caption);
+  color: var(--color-text-tertiary);
+  line-height: 1.5;
+}
+
+.process-arrow {
+  position: absolute;
+  top: 50%;
+  right: -0.75rem;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 182, 212, 0.1);
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.process-arrow svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--color-primary-400);
+}
+
+/* ============================================
+   CTA Section - 行动号召区
+   ============================================ */
+
+.solution-cta {
+  padding: var(--section-padding-y) 0;
+  position: relative;
+  background: var(--color-bg-primary);
+}
+
+.solution-cta-content {
+  position: relative;
+  background: var(--gradient-card);
+  border: 1px solid rgba(6, 182, 212, 0.15);
+  border-radius: var(--radius-3xl);
+  padding: 4rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.solution-cta-content::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: -200px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.2) 0%, transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.solution-cta-content::after {
+  content: '';
+  position: absolute;
+  bottom: -150px;
+  right: -150px;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.15) 0%, transparent 70%);
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.solution-cta-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-light);
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+}
+
+.solution-cta-desc {
+  position: relative;
+  z-index: 1;
+  font-size: var(--font-size-subtitle);
+  color: var(--color-text-secondary);
+  max-width: 500px;
+  margin: 0 auto 2rem;
+}
+
+.solution-cta-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.solution-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  background: var(--gradient-button);
+  border: none;
+  border-radius: var(--radius-xl);
+  color: var(--color-bg-primary);
+  text-decoration: none;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-button);
+  transition: all 0.4s var(--ease-out);
+}
+
+.solution-cta-btn:hover {
+  box-shadow: var(--shadow-button-hover);
+}
+
+.solution-cta-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.solution-cta-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  transition: all 0.3s var(--ease-out);
+}
+
+.solution-cta-btn-secondary:hover {
+  background: rgba(6, 182, 212, 0.1);
+  border-color: rgba(6, 182, 212, 0.3);
+  color: var(--color-primary-400);
+}
+
+.solution-cta-btn-secondary svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* ============================================
+   Section Common Styles - 公共区块样式
+   ============================================ */
+
+.solutions-page .section-header {
+  text-align: center;
+  margin-bottom: var(--spacing-16);
+}
+
+.solutions-page .section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: var(--spacing-2) var(--spacing-4);
+  background: rgba(6, 182, 212, 0.08);
+  border: 1px solid rgba(6, 182, 212, 0.2);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-primary-400);
+  margin-bottom: var(--spacing-5);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.solutions-page .section-badge svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+}
+
+.solutions-page .section-title {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-light);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-4);
+  letter-spacing: var(--letter-spacing-tight);
+  text-align: center !important;
+  width: 100%;
+  display: block;
+}
+
+.solutions-page .section-subtitle {
+  font-size: var(--font-size-h4);
+  color: var(--color-text-secondary);
+  max-width: 650px;
+  margin: 0 auto;
+  line-height: var(--line-height-relaxed);
+  text-align: center;
+}
+
+/* ============================================
+   Responsive Design - 响应式设计
+   ============================================ */
+
+@media (max-width: 1200px) {
+  .advantages-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .process-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .process-card:nth-child(3) .process-arrow,
+  .process-card:nth-child(6) .process-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .solution-hero {
+    min-height: auto;
+    padding: 120px 0 60px;
+  }
+  
+  .solutions-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .category-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .advantages-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .process-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .process-arrow {
+    display: none;
+  }
+  
+  .solution-cta-content {
+    padding: 2.5rem 1.5rem;
+  }
+  
+  .solution-cta-actions {
+    flex-direction: column;
+  }
+  
+  .solution-cta-btn,
+  .solution-cta-btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .advantages-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .advantage-number {
+    font-size: var(--font-size-h2);
+  }
+}
+
+/* ============================================
+   Reduced Motion - 减少动画偏好
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

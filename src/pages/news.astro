@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SuperNavbar from '../components/SuperNavbar.tsx';
+import Footer from '../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const news = [
+  { title: 'HDIPCB发布新一代HDI板技术', date: '2024-01-15', category: '公司动态', desc: '我们很高兴宣布推出新一代高密度互连(HDI)PCB技术...' },
+  { title: 'HDIPCB获得IATF16949认证', date: '2024-01-10', category: '认证资质', desc: 'HDIPCB成功获得IATF16949汽车行业质量管理体系认证...' },
+  { title: '参加2024年国际电子电路展览会', date: '2024-01-05', category: '展会活动', desc: 'HDIPCB将参加2024年国际电子电路展览会...' },
+];
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title="新闻资讯 - 高密度PCB制造商 | 公司动态与行业新闻 | HDIPCB" description="HDIPCB新闻资讯中心，了解公司最新动态、行业发展趋势、技术文章分享及展会活动信息。专业高密度PCB制造商，为您提供最新行业资讯。" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">新闻资讯</h1>
+        <p class="hero-subtitle">了解HDIPCB最新动态和行业新闻</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="news-grid">
+          {news.map((item) => (
+            <article class="news-card">
+              <div class="news-meta">
+                <span class="news-category">{item.category}</span>
+                <span class="news-date">{item.date}</span>
+              </div>
+              <h3 class="news-title">{item.title}</h3>
+              <p class="news-desc">{item.desc}</p>
+              <a href="#" class="news-link">阅读更多 →</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+</Layout>
+
+<style>
+  .hero { padding: 120px 0 80px; text-align: center; background: linear-gradient(180deg, rgba(5, 10, 18, 0.8) 0%, rgba(5, 10, 18, 0.4) 100%); }
+  .hero-title { font-size: var(--font-size-display); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 1.5rem; }
+  .hero-subtitle { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto; }
+  .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .news-grid { grid-template-columns: 1fr; } }
+  .news-card { padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; }
+  .news-meta { display: flex; gap: 16px; margin-bottom: 16px; }
+  .news-category { font-size: var(--font-size-xs); color: #10b981; background: rgba(16, 185, 129, 0.1); padding: 4px 8px; border-radius: 4px; }
+  .news-date { font-size: var(--font-size-xs); color: rgba(255, 255, 255, 0.4); }
+  .news-title { font-size: var(--font-size-card-title); font-weight: var(--font-weight-card-title); color: #fff; margin: 0 0 12px; }
+  .news-desc { font-size: var(--font-size-body); color: rgba(255, 255, 255, 0.6); margin: 0 0 16px; }
+  .news-link { font-size: var(--font-size-sm); color: #10b981; text-decoration: none; }
+  .news-link:hover { text-decoration: underline; }
+</style>

@@ -1,0 +1,769 @@
+/* ============================================
+   Premium Animations & Micro-interactions
+   高级动画与微交互 v3.0.0
+   
+   包含:
+   - 入场动画
+   - 悬停效果
+   - 点击反馈
+   - 滚动动画
+   - 加载状态
+   - 页面过渡
+   ============================================ */
+
+/* ============================================
+   1. Entrance Animations
+   入场动画
+   ============================================ */
+
+.animate-v3-fade-in {
+  animation: v3FadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-v3-fade-in-up {
+  animation: v3FadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-v3-fade-in-down {
+  animation: v3FadeInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-v3-fade-in-left {
+  animation: v3FadeInLeft 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-v3-fade-in-right {
+  animation: v3FadeInRight 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-v3-scale-in {
+  animation: v3ScaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-v3-slide-up {
+  animation: v3SlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-v3-slide-down {
+  animation: v3SlideDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes v3FadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes v3FadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes v3FadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes v3FadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes v3FadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes v3ScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes v3SlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes v3SlideDown {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Animation Delays */
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+.delay-900 { animation-delay: 0.9s; }
+.delay-1000 { animation-delay: 1s; }
+
+/* Stagger Animation */
+.stagger-v3 > * {
+  animation: v3FadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.stagger-v3 > *:nth-child(1) { animation-delay: 0.05s; }
+.stagger-v3 > *:nth-child(2) { animation-delay: 0.1s; }
+.stagger-v3 > *:nth-child(3) { animation-delay: 0.15s; }
+.stagger-v3 > *:nth-child(4) { animation-delay: 0.2s; }
+.stagger-v3 > *:nth-child(5) { animation-delay: 0.25s; }
+.stagger-v3 > *:nth-child(6) { animation-delay: 0.3s; }
+.stagger-v3 > *:nth-child(7) { animation-delay: 0.35s; }
+.stagger-v3 > *:nth-child(8) { animation-delay: 0.4s; }
+.stagger-v3 > *:nth-child(9) { animation-delay: 0.45s; }
+.stagger-v3 > *:nth-child(10) { animation-delay: 0.5s; }
+
+/* ============================================
+   2. Hover Effects
+   悬停效果
+   ============================================ */
+
+/* Lift Effect */
+.hover-v3-lift {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-v3-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Scale Effect */
+.hover-v3-scale {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-v3-scale:hover {
+  transform: scale(1.02);
+}
+
+/* Glow Effect */
+.hover-v3-glow {
+  transition: box-shadow 0.3s ease;
+}
+
+.hover-v3-glow:hover {
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.3);
+}
+
+/* Border Glow */
+.hover-v3-border-glow {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.hover-v3-border-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.5) 0%, transparent 50%, rgba(6, 182, 212, 0.5) 100%);
+  border-radius: inherit;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+  filter: blur(8px);
+}
+
+.hover-v3-border-glow:hover::before {
+  opacity: 1;
+}
+
+/* Shine Effect */
+.hover-v3-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-v3-shine::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+  transition: left 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.hover-v3-shine:hover::after {
+  left: 100%;
+}
+
+/* Background Shift */
+.hover-v3-bg-shift {
+  position: relative;
+  overflow: hidden;
+}
+
+.hover-v3-bg-shift::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.1) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.hover-v3-bg-shift:hover::before {
+  opacity: 1;
+}
+
+/* Icon Rotate */
+.hover-v3-icon-rotate svg {
+  transition: transform 0.3s ease;
+}
+
+.hover-v3-icon-rotate:hover svg {
+  transform: rotate(15deg);
+}
+
+/* Icon Bounce */
+.hover-v3-icon-bounce svg {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hover-v3-icon-bounce:hover svg {
+  transform: scale(1.15);
+}
+
+/* Text Underline */
+.hover-v3-underline {
+  position: relative;
+}
+
+.hover-v3-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00E5FF, #22d3ee);
+  transition: width 0.3s ease;
+}
+
+.hover-v3-underline:hover::after {
+  width: 100%;
+}
+
+/* Color Shift */
+.hover-v3-color-shift {
+  transition: color 0.3s ease;
+}
+
+.hover-v3-color-shift:hover {
+  color: var(--color-primary-bright, #00E5FF);
+}
+
+/* ============================================
+   3. Click Feedback
+   点击反馈
+   ============================================ */
+
+/* Press Effect */
+.press-v3 {
+  transition: transform 0.15s ease;
+}
+
+.press-v3:active {
+  transform: scale(0.98);
+}
+
+/* Ripple Effect */
+.ripple-v3 {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-v3::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: width 0.4s ease, height 0.4s ease, opacity 0.4s ease;
+}
+
+.ripple-v3:active::after {
+  width: 200%;
+  height: 200%;
+  opacity: 0;
+}
+
+/* ============================================
+   4. Continuous Animations
+   持续动画
+   ============================================ */
+
+.animate-v3-float {
+  animation: v3Float 6s ease-in-out infinite;
+}
+
+.animate-v3-pulse {
+  animation: v3Pulse 3s ease-in-out infinite;
+}
+
+.animate-v3-spin {
+  animation: v3Spin 1s linear infinite;
+}
+
+.animate-v3-bounce {
+  animation: v3Bounce 2s ease-in-out infinite;
+}
+
+.animate-v3-shake {
+  animation: v3Shake 0.5s ease-in-out;
+}
+
+.animate-v3-glow {
+  animation: v3Glow 2s ease-in-out infinite;
+}
+
+.animate-v3-gradient {
+  animation: v3Gradient 4s ease infinite;
+  background-size: 200% auto;
+}
+
+@keyframes v3Float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes v3Pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes v3Spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes v3Bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes v3Shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes v3Glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 229, 255, 0.5);
+  }
+}
+
+@keyframes v3Gradient {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
+/* ============================================
+   5. Loading States
+   加载状态
+   ============================================ */
+
+.loading-v3-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(0, 229, 255, 0.2);
+  border-top-color: #00E5FF;
+  border-radius: 50%;
+  animation: v3Spin 0.8s linear infinite;
+}
+
+.loading-v3-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.loading-v3-dots span {
+  width: 8px;
+  height: 8px;
+  background: #00E5FF;
+  border-radius: 50%;
+  animation: v3LoadingDot 1.4s ease-in-out infinite;
+}
+
+.loading-v3-dots span:nth-child(1) { animation-delay: 0s; }
+.loading-v3-dots span:nth-child(2) { animation-delay: 0.2s; }
+.loading-v3-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes v3LoadingDot {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.loading-v3-skeleton {
+  background: linear-gradient(90deg, 
+    rgba(255, 255, 255, 0.05) 0%, 
+    rgba(255, 255, 255, 0.1) 50%, 
+    rgba(255, 255, 255, 0.05) 100%);
+  background-size: 200% 100%;
+  animation: v3Skeleton 1.5s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+
+@keyframes v3Skeleton {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.loading-v3-progress {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.loading-v3-progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00E5FF, #22d3ee);
+  border-radius: 2px;
+  animation: v3Progress 1.5s ease-in-out infinite;
+}
+
+@keyframes v3Progress {
+  0% { width: 0%; margin-left: 0; }
+  50% { width: 50%; margin-left: 25%; }
+  100% { width: 0%; margin-left: 100%; }
+}
+
+/* ============================================
+   6. Scroll Animations
+   滚动动画
+   ============================================ */
+
+.scroll-v3-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-v3-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-v3-reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: 
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-v3-reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-v3-reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: 
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-v3-reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-v3-reveal-scale {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: 
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-v3-reveal-scale.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ============================================
+   7. Page Transitions
+   页面过渡
+   ============================================ */
+
+.page-v3-transition-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-v3-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: 
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.page-v3-transition-exit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-v3-transition-exit-active {
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: 
+    opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================
+   8. Special Effects
+   特效
+   ============================================ */
+
+/* Gradient Text Animation */
+.text-v3-gradient-animate {
+  background: linear-gradient(135deg, #00E5FF 0%, #22d3ee 30%, #67e8f9 50%, #22d3ee 70%, #00E5FF 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: v3Gradient 4s ease infinite;
+}
+
+/* Border Animation */
+.border-v3-animate {
+  position: relative;
+}
+
+.border-v3-animate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(90deg, #00E5FF, #06b6d4, #00E5FF);
+  background-size: 300% 100%;
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: v3BorderMove 4s linear infinite;
+}
+
+@keyframes v3BorderMove {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 300% 0%; }
+}
+
+/* Particle Effect Container */
+.particles-v3 {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle-v3 {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(0, 229, 255, 0.6);
+  border-radius: 50%;
+  animation: v3Particle 10s linear infinite;
+}
+
+@keyframes v3Particle {
+  0% {
+    transform: translateY(100vh) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   9. Interactive Cursor Effects
+   交互光标效果
+   ============================================ */
+
+.cursor-v3-glow {
+  cursor: none;
+}
+
+.cursor-v3-glow::after {
+  content: '';
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.4) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: width 0.2s ease, height 0.2s ease;
+}
+
+/* ============================================
+   10. Reduced Motion Support
+   减少动画支持
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .hover-v3-lift:hover,
+  .hover-v3-scale:hover,
+  .press-v3:active {
+    transform: none !important;
+  }
+  
+  .hover-v3-shine::after,
+  .ripple-v3::after {
+    display: none;
+  }
+  
+  .scroll-v3-reveal,
+  .scroll-v3-reveal-left,
+  .scroll-v3-reveal-right,
+  .scroll-v3-reveal-scale {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================
+   11. Performance Optimizations
+   性能优化
+   ============================================ */
+
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.gpu-accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* ============================================
+   12. Animation Utilities
+   动画工具类
+   ============================================ */
+
+.animation-paused {
+  animation-play-state: paused;
+}
+
+.animation-running {
+  animation-play-state: running;
+}
+
+.fill-forwards {
+  animation-fill-mode: forwards;
+}
+
+.fill-backwards {
+  animation-fill-mode: backwards;
+}
+
+.fill-both {
+  animation-fill-mode: both;
+}
+
+.infinite {
+  animation-iteration-count: infinite;
+}
+
+.once {
+  animation-iteration-count: 1;
+}
+
+.twice {
+  animation-iteration-count: 2;
+}

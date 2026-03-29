@@ -1,0 +1,71 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SuperNavbar from '../../components/SuperNavbar.tsx';
+import Footer from '../../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title="Terms of Use - High-Density PCB Manufacturer | HDIPCB" description="HDIPCB Terms of Use. Read the terms and conditions for using our website and services." lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Terms of Use</h1>
+        <p class="hero-subtitle">Last updated: January 2024</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="content-wrapper">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">1. Acceptance of Terms</h2>
+          <p>By accessing and using this website, you accept and agree to be bound by the terms and provisions of this agreement.</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">2. Use License</h2>
+          <p>Permission is granted to temporarily download one copy of the materials on HDIPCB's website for personal, non-commercial transitory viewing only.</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">3. Disclaimer</h2>
+          <p>The materials on HDIPCB's website are provided on an 'as is' basis. HDIPCB makes no warranties, expressed or implied.</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">4. Limitations</h2>
+          <p>In no event shall HDIPCB or its suppliers be liable for any damages arising out of the use or inability to use the materials on HDIPCB's website.</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">5. Revisions</h2>
+          <p>The materials appearing on HDIPCB's website may include technical, typographical, or photographic errors.</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">6. Links</h2>
+          <p>HDIPCB has not reviewed all of the sites linked to its website and is not responsible for the contents of any such linked site.</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">7. Modifications</h2>
+          <p>HDIPCB may revise these terms of service for its website at any time without notice.</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">8. Governing Law</h2>
+          <p>These terms and conditions are governed by and construed in accordance with the laws of China.</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">9. Contact Us</h2>
+          <p>If you have any questions about these Terms, please contact us at legal@hdipcb.com.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+</Layout>
+
+<style>
+  .hero { padding: 120px 0 80px; text-align: center; background: linear-gradient(180deg, rgba(5, 10, 18, 0.8) 0%, rgba(5, 10, 18, 0.4) 100%); }
+  .hero-title { font-size: var(--font-size-display); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 1.5rem; }
+  .hero-subtitle { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto; }
+  .content-wrapper { max-width: 800px; margin: 0 auto; }
+  .content-wrapper p { color: rgba(255, 255, 255, 0.7); line-height: 1.8; margin-bottom: 24px; }
+</style>

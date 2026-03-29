@@ -1,0 +1,178 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HyperMegaNavbar from '../components/HyperMegaNavbar.tsx';
+import Footer from '../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const stats = [
+  { value: '18+', label: t('home.yearsExperience') },
+  { value: '5000+', label: t('home.enterpriseClients') },
+  { value: '32', label: t('home.maxLayers') },
+  { value: '3/3mil', label: t('home.minLineWidth') },
+];
+
+const products = [
+  {
+    title: t('nav.hdiBoard'),
+    description: lang === 'zh' 
+      ? '采用微盲孔技术，实现更高布线密度，适用于智能手机、平板等消费电子'
+      : 'Using micro-blind via technology to achieve higher wiring density',
+    href: '/products/hdi',
+  },
+  {
+    title: t('nav.anyLayerHdi'),
+    description: lang === 'zh'
+      ? '任意层微盲孔互连，实现最高布线密度，适用于旗舰智能手机'
+      : 'Any-layer micro-blind via interconnection for highest wiring density',
+    href: '/products/any-layer-hdi',
+  },
+  {
+    title: t('nav.slpBoard'),
+    description: lang === 'zh'
+      ? '类载板技术，线宽线距可达30/30μm，接近IC载板密度'
+      : 'Substrate-like PCB technology, trace/space up to 30/30μm',
+    href: '/products/slp',
+  },
+  {
+    title: t('nav.icSubstrate'),
+    description: lang === 'zh'
+      ? '芯片封装基板，支持倒装芯片、CSP、SiP等先进封装技术'
+      : 'Chip packaging substrate supporting advanced packaging technologies',
+    href: '/products/ic-substrate',
+  },
+  {
+    title: t('nav.multilayerPcb'),
+    description: lang === 'zh'
+      ? '最高32层，盲埋孔设计，适用于服务器、通信设备'
+      : 'Up to 32 layers, blind/buried via design for servers and communication equipment',
+    href: '/products/multilayer',
+  },
+];
+
+const advantages = [
+  {
+    title: t('home.advancedProcess'),
+    description: t('home.advancedProcessDesc'),
+    icon: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>`,
+  },
+  {
+    title: t('home.qualityControl'),
+    description: t('home.qualityControlDesc'),
+    icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>`,
+  },
+  {
+    title: t('home.fastDelivery'),
+    description: t('home.fastDeliveryDesc'),
+    icon: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+  },
+  {
+    title: t('home.professionalTeam'),
+    description: t('home.professionalTeamDesc'),
+    icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  },
+];
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title={t('home.title')} description={t('home.description')} lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge" data-animate>
+          <span class="hero-badge-dot"></span>
+          {lang === 'zh' ? '专业PCB制造商' : 'Professional PCB Manufacturer'}
+        </div>
+        
+        <h1 class="hero-title" data-animate>
+          {t('home.heroTitle')} <span class="hero-title-highlight">{t('home.heroTitleHighlight')}</span>
+        </h1>
+        
+        <p class="hero-subtitle" data-animate>{t('home.heroSubtitle')}</p>
+        
+        <p class="hero-description" data-animate>
+          {t('home.heroDescription')}
+        </p>
+        
+        <div class="hero-actions" data-animate>
+          <a href={lang === defaultLang ? '/quote' : `/${lang}/quote`} class="btn btn-primary">
+            {t('home.getQuoteNow')}
+          </a>
+          <a href={lang === defaultLang ? '/products' : `/${lang}/products`} class="btn btn-primary" style="background: transparent; border: 1px solid var(--color-primary); color: var(--color-primary);">
+            {t('home.learnProducts')}
+          </a>
+        </div>
+        
+        <div class="hero-stats">
+          {stats.map((stat) => (
+            <div class="hero-stat" data-animate>
+              <div class="hero-stat-value">{stat.value}</div>
+              <div class="hero-stat-label">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">{t('home.productsTitle')}</div>
+          <h2 class="section-title">{t('home.productsTitle')}</h2>
+          <p class="section-subtitle">{t('home.productsSubtitle')}</p>
+        </div>
+        
+        <div class="card-grid">
+          {products.map((product) => (
+            <a href={lang === defaultLang ? product.href : `/${lang}${product.href}`} class="card" data-animate>
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <path d="M3 9h18"/>
+                  <path d="M9 21V9"/>
+                </svg>
+              </div>
+              <h3 class="card-title">{product.title}</h3>
+              <p class="card-description">{product.description}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+    
+    <section class="section" style="background: var(--color-bg-secondary);">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge">{t('home.whyChooseUs')}</div>
+          <h2 class="section-title">{t('home.whyChooseUs')}</h2>
+          <p class="section-subtitle">{t('home.whyChooseUsSubtitle')}</p>
+        </div>
+        
+        <div class="card-grid">
+          {advantages.map((item) => (
+            <div class="card" data-animate>
+              <div class="card-icon" set:html={item.icon} />
+              <h3 class="card-title">{item.title}</h3>
+              <p class="card-description">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer client:load lang={lang} />
+  
+  {alternateLocales.map(({ lang: l, href }) => (
+    <link rel="alternate" hreflang={l} href={href} />
+  ))}
+</Layout>

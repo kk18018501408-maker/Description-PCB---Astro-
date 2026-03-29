@@ -1,0 +1,225 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import SuperNavbar from '../../../components/SuperNavbar.tsx';
+import Footer from '../../../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../../../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const specs = [
+  { label: 'Layer Range', value: '8-24 layers' },
+  { label: 'Min Trace/Space', value: '3/3mil' },
+  { label: 'Impedance Control', value: '±5%' },
+  { label: 'Frequency Range', value: 'DC-40GHz' },
+  { label: 'Material Type', value: 'ROGERS/PTFE/Megtron' },
+  { label: 'Dielectric Loss', value: 'Df≤0.002' },
+  { label: 'Surface Finish', value: 'ENIG/ENEPIG/Immersion Silver' },
+  { label: 'Special Process', value: 'Back drill/Hybrid/Impedance matching' },
+];
+
+const applications = [
+  { title: '5G Base Station', desc: 'Macro base station and small base station PCB', specs: ['High frequency', 'Low loss', 'High reliability'] },
+  { title: '5G Terminal', desc: '5G smartphone and terminal device PCB', specs: ['Miniaturization', 'High density', 'Multi-layer'] },
+  { title: 'Millimeter Wave', desc: '24GHz/28GHz/39GHz mmWave PCB', specs: ['Ultra-low loss', 'High precision', 'Special materials'] },
+];
+
+const features = [
+  { title: 'High-Frequency Materials', icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`, desc: 'Application of ROGERS, PTFE and other high-frequency materials' },
+  { title: 'Low-Loss Design', icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`, desc: 'Optimized signal integrity ensuring minimal signal loss' },
+  { title: 'High-Precision Impedance', icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`, desc: '±5% impedance control meeting 5G communication requirements' },
+  { title: 'Hybrid Process', icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`, desc: 'Mixed pressure technology for different material combinations' },
+];
+
+const cases = [
+  { title: '5G Base Station Project', client: 'Communication Equipment Manufacturer', product: '20-layer High-Frequency PCB', specs: ['20-layer design', 'ROGERS material', 'Back drill process'], result: 'Successfully applied to 5G macro base station, excellent signal transmission performance' },
+  { title: '5G Smartphone Project', client: 'Terminal Manufacturer', product: '10-layer HDI Board', specs: ['10-layer HDI', 'Miniaturized design', 'High density'], result: 'Achieved device miniaturization, 40% performance improvement, excellent market response' },
+];
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title="5G Communication PCB Solution - High-Density PCB Manufacturer | HDIPCB" description="High-frequency high-speed PCB solutions for 5G base stations and terminal equipment, supporting mmWave applications" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+            <circle cx="12" cy="20" r="1"/>
+          </svg>
+          <span>Communication</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-title-highlight">5G Communication</span> PCB Solution
+        </h1>
+        <p class="hero-subtitle">
+          High-frequency, low-loss PCB solutions for 5G base stations and terminals<br>
+          Supporting 5G communication high-speed transmission requirements
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Technical Specifications</h2>
+          <p class="section-subtitle">Meeting 5G communication high-frequency requirements</p>
+        </div>
+        <div class="specs-grid">
+          {specs.map((spec) => (
+            <div class="spec-item">
+              <span class="spec-label">{spec.label}</span>
+              <span class="spec-value">{spec.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Applications</h2>
+          <p class="section-subtitle">Covering all 5G communication application scenarios</p>
+        </div>
+        <div class="applications-grid">
+          {applications.map((app) => (
+            <div class="application-card">
+              <h3 class="application-title">{app.title}</h3>
+              <p class="application-desc">{app.desc}</p>
+              <div class="application-specs">
+                {app.specs.map((s) => (
+                  <span class="spec-tag">{s}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Core Advantages</h2>
+          <p class="section-subtitle">Professional technical team providing reliable PCB solutions for 5G communication</p>
+        </div>
+        <div class="features-grid">
+          {features.map((feature) => (
+            <div class="feature-card">
+              <div class="feature-icon" set:html={feature.icon} />
+              <h3 class="feature-title">{feature.title}</h3>
+              <p class="feature-desc">{feature.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Success Stories</h2>
+          <p class="section-subtitle">Providing PCB solutions for leading communication equipment companies</p>
+        </div>
+        <div class="cases-grid">
+          {cases.map((c) => (
+            <div class="case-card">
+              <div class="case-header">
+                <h3 class="case-title">{c.title}</h3>
+                <span class="case-client">{c.client}</span>
+              </div>
+              <div class="case-body">
+                <div class="case-item">
+                  <span class="case-label">Product</span>
+                  <span class="case-value">{c.product}</span>
+                </div>
+                <div class="case-specs">
+                  {c.specs.map((s) => (
+                    <span class="spec-tag">{s}</span>
+                  ))}
+                </div>
+                <p class="case-result">{c.result}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="cta-title">Need 5G Communication PCB Solutions?</h2>
+          <p class="cta-desc">Our technical team is ready to provide professional support</p>
+          <div class="cta-buttons">
+            <a href="/en/contact" class="btn btn-primary btn-lg">Contact Us</a>
+            <a href="/en/quote" class="btn btn-secondary btn-lg">Get Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+</Layout>
+
+<style>
+  .hero { padding: 120px 0 80px; text-align: center; background: linear-gradient(180deg, rgba(5, 10, 18, 0.8) 0%, rgba(5, 10, 18, 0.4) 100%); }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 20px; color: #34d399; font-size: var(--font-size-sm); margin-bottom: 24px; }
+  .hero-title { font-size: var(--font-size-display); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 1.5rem; line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-tight); }
+  .hero-title-highlight { background: linear-gradient(135deg, #10b981 0%, #059669 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-subtitle { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto; line-height: 1.8; }
+  .specs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 768px) { .specs-grid { grid-template-columns: repeat(2, 1fr); } }
+  .spec-item { display: flex; flex-direction: column; padding: 20px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px; }
+  .spec-label { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.5); margin-bottom: 8px; }
+  .spec-value { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: #fff; }
+  .applications-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .applications-grid { grid-template-columns: 1fr; } }
+  .application-card { padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; transition: all 0.3s ease; }
+  .application-card:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); }
+  .application-title { font-size: var(--font-size-card-title); font-weight: var(--font-weight-card-title); color: #fff; margin: 0 0 12px; }
+  .application-desc { font-size: var(--font-size-body); color: rgba(255, 255, 255, 0.6); margin: 0 0 16px; }
+  .application-specs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .spec-tag { display: inline-flex; padding: 4px 10px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 4px; font-size: var(--font-size-xs); color: #34d399; }
+  .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+  .feature-card { padding: 32px 24px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; text-align: center; transition: all 0.3s ease; }
+  .feature-card:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); transform: translateY(-4px); }
+  .feature-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: #10b981; }
+  .feature-title { font-size: var(--font-size-feature-title); font-weight: var(--font-weight-feature-title); color: #fff; margin: 0 0 8px; }
+  .feature-desc { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); margin: 0; line-height: 1.6; }
+  .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .cases-grid { grid-template-columns: 1fr; } }
+  .case-card { padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; }
+  .case-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .case-title { font-size: var(--font-size-card-title); font-weight: var(--font-weight-card-title); color: #fff; margin: 0; }
+  .case-client { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.5); }
+  .case-body { display: flex; flex-direction: column; gap: 16px; }
+  .case-item { display: flex; flex-direction: column; gap: 4px; }
+  .case-label { font-size: var(--font-size-xs); color: rgba(255, 255, 255, 0.4); }
+  .case-value { font-size: var(--font-size-body); color: #fff; }
+  .case-specs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .case-result { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); margin: 0; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+  .cta-section { background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 10, 18, 0.8) 100%); }
+  .cta-content { text-align: center; padding: 80px 0; }
+  .cta-title { font-size: var(--font-size-h2); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 16px; }
+  .cta-desc { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); margin-bottom: 32px; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 8px; font-size: var(--font-size-body); font-weight: var(--font-weight-medium); transition: all 0.3s ease; cursor: pointer; text-decoration: none; }
+  .btn-primary { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3); }
+  .btn-secondary { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+  .btn-lg { padding: 16px 32px; font-size: var(--font-size-lg); }
+</style>

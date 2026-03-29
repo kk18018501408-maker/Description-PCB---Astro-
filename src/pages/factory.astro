@@ -1,0 +1,376 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SuperNavbar from '../components/SuperNavbar.tsx';
+import Footer from '../components/Footer.tsx';
+import { useTranslations, languages, defaultLang, getAlternateLocales } from '../i18n';
+
+const lang = 'zh';
+const t = useTranslations(lang);
+const currentPath = '/factory';
+const alternateLocales = getAlternateLocales(currentPath, lang);
+
+const facilities = [
+  {
+    title: '生产车间',
+    desc: '现代化生产车间，配备先进设备',
+    stats: ['10000㎡', '洁净车间', '恒温恒湿'],
+  },
+  {
+    title: '检测中心',
+    desc: '完善的检测设备和质量管控体系',
+    stats: ['AOI检测', 'X-Ray检测', '电性能测试'],
+  },
+  {
+    title: '研发中心',
+    desc: '专业的研发团队和实验室',
+    stats: ['50+工程师', '专利技术', '持续创新'],
+  },
+  {
+    title: '仓储物流',
+    desc: '高效的仓储和物流配送系统',
+    stats: ['智能仓储', '快速配送', '全球发货'],
+  },
+];
+
+const equipment = [
+  { name: '激光钻孔机', brand: '日本日立', quantity: '20台' },
+  { name: 'LDI曝光机', brand: '以色列奥宝', quantity: '15台' },
+  { name: '真空压合机', brand: '德国博世', quantity: '10台' },
+  { name: 'AOI检测设备', brand: '以色列奥宝', quantity: '30台' },
+  { name: 'X-Ray检测仪', brand: '日本欧姆龙', quantity: '8台' },
+  { name: '飞针测试机', brand: '美国环球', quantity: '12台' },
+];
+
+const milestones = [
+  { year: '2010', event: '公司成立，专注HDI板生产' },
+  { year: '2013', event: '引进任意阶HDI生产线' },
+  { year: '2016', event: '建成SLP类载板生产线' },
+  { year: '2019', event: 'IC载板项目投产' },
+  { year: '2022', event: '月产能突破10万㎡' },
+  { year: '2024', event: '获评国家级高新技术企业' },
+];
+---
+
+<Layout title={`${t('nav.factory')} - ${t('home.title')}`} description="高密度PCB制造工厂展示，现代化生产车间、先进设备、专业团队" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title" data-animate>
+          {t('nav.factory')}
+        </h1>
+        <p class="hero-subtitle" data-animate>现代化生产基地，先进设备保障品质</p>
+      </div>
+    </section>
+
+    <section class="section facilities-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">生产设施</h2>
+        </div>
+        <div class="facilities-grid">
+          {facilities.map((facility) => (
+            <div class="facility-card" data-animate>
+              <h3>{facility.title}</h3>
+              <p class="facility-desc">{facility.desc}</p>
+              <div class="facility-stats">
+                {facility.stats.map((stat) => (
+                  <span class="facility-stat">{stat}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section equipment-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">核心设备</h2>
+        </div>
+        <div class="equipment-table">
+          <div class="equipment-header">
+            <span>设备名称</span>
+            <span>品牌</span>
+            <span>数量</span>
+          </div>
+          {equipment.map((item) => (
+            <div class="equipment-row" data-animate>
+              <span class="equipment-name">{item.name}</span>
+              <span class="equipment-brand">{item.brand}</span>
+              <span class="equipment-quantity">{item.quantity}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section timeline-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">发展历程</h2>
+        </div>
+        <div class="timeline">
+          {milestones.map((milestone, index) => (
+            <div class="timeline-item" data-animate>
+              <div class="timeline-marker">
+                <span class="timeline-year">{milestone.year}</span>
+              </div>
+              <div class="timeline-content">
+                <p>{milestone.event}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2>欢迎参观考察</h2>
+          <p>预约工厂参观，实地了解我们的生产能力</p>
+          <div class="cta-buttons">
+            <a href="/contact" class="btn btn-primary">预约参观</a>
+            <a href="/quote" class="btn btn-secondary">获取报价</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+  
+  {alternateLocales.map(({ lang: l, href }) => (
+    <link rel="alternate" hreflang={l} href={href} />
+  ))}
+</Layout>
+
+<style>
+  .hero {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 0 80px;
+    background: linear-gradient(135deg, rgba(13, 27, 42, 0.95) 0%, rgba(8, 13, 32, 0.98) 100%);
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(0, 184, 212, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 30%, rgba(0, 229, 255, 0.08) 0%, transparent 40%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 var(--container-padding);
+  }
+
+  .hero-title {
+    font-size: var(--font-size-hero);
+    font-weight: var(--font-weight-normal);
+    color: var(--color-text-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: var(--font-size-hero-subtitle);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-wide);
+  }
+
+  .facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .facility-card {
+    background: rgba(13, 27, 42, 0.6);
+    border: 1px solid rgba(0, 184, 212, 0.15);
+    border-radius: var(--border-radius-xl);
+    padding: 2rem;
+  }
+
+  .facility-card h3 {
+    font-size: var(--font-size-h3);
+    color: var(--color-text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .facility-desc {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+  }
+
+  .facility-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .facility-stat {
+    padding: 0.5rem 1rem;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-small);
+    color: var(--color-primary);
+  }
+
+  .equipment-table {
+    background: rgba(13, 27, 42, 0.6);
+    border: 1px solid rgba(0, 184, 212, 0.15);
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
+  }
+
+  .equipment-header,
+  .equipment-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 120px;
+    padding: 1.25rem 2rem;
+  }
+
+  .equipment-header {
+    background: rgba(0, 184, 212, 0.05);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-content);
+  }
+
+  .equipment-row {
+    border-top: 1px solid rgba(0, 184, 212, 0.1);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-content);
+  }
+
+  .equipment-row:hover {
+    background: rgba(0, 184, 212, 0.03);
+  }
+
+  .equipment-name {
+    color: var(--color-text-primary);
+  }
+
+  .equipment-quantity {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 60px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(0, 184, 212, 0.2);
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 2rem;
+    padding: 1.5rem 0;
+  }
+
+  .timeline-marker {
+    flex-shrink: 0;
+    width: 120px;
+    text-align: right;
+  }
+
+  .timeline-year {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-content);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+  }
+
+  .timeline-content {
+    flex: 1;
+    padding-top: 0.5rem;
+  }
+
+  .timeline-content p {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+  }
+
+  .cta-section {
+    background: linear-gradient(135deg, rgba(0, 184, 212, 0.05) 0%, rgba(0, 229, 255, 0.02) 100%);
+  }
+
+  .cta-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-content h2 {
+    font-size: var(--font-size-section);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .cta-content p {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(0, 184, 212, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    .equipment-header,
+    .equipment-row {
+      grid-template-columns: 1fr 1fr 80px;
+      padding: 1rem;
+    }
+
+    .timeline::before {
+      left: 40px;
+    }
+
+    .timeline-marker {
+      width: 80px;
+    }
+  }
+</style>

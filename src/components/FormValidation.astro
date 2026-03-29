@@ -1,0 +1,569 @@
+---
+const lang = 'zh';
+const csrfToken = crypto.randomUUID();
+---
+
+<script define:vars={{ csrfToken }}>
+  const CSRF_TOKEN = csrfToken;
+  
+  const errorMessages = {
+    zh: {
+      required: '此字段为必填项',
+      email: '请输入有效的电子邮箱地址',
+      phone: '请输入有效的电话号码',
+      minLength: '最少需要 {min} 个字符',
+      maxLength: '最多允许 {max} 个字符',
+      pattern: '格式不正确',
+      fileSize: '文件大小不能超过 {max}MB',
+      fileType: '不支持的文件类型',
+    }
+  };
+
+  function sanitizeInput(input) {
+    const div = document.createElement('div');
+    div.textContent = input;
+    return div.innerHTML;
+  }
+
+  function validateEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
+  }
+
+  function validatePhone(phone) {
+    const phoneRegex = /^1[3-9]\d{9}$|^0\d{2,3}-?\d{7,8}$|^\d{3,4}-?\d{7,8}$/;
+    return phoneRegex.test(phone.replace(/\s/g, ''));
+  }
+
+  function validateField(field) {
+    const value = field.value.trim();
+    
+    if (field.required && !value) {
+      return errorMessages.zh.required;
+    }
+    
+    if (!value) return null;
+    
+    if (field.type === 'email' && !validateEmail(value)) {
+      return errorMessages.zh.email;
+    }
+    
+    if (field.type === 'tel' && !validatePhone(value)) {
+      return errorMessages.zh.phone;
+    }
+    
+    if (field.minLength && value.length < field.minLength) {
+      return errorMessages.zh.minLength.replace('{min}', String(field.minLength));
+    }
+    
+    if (field.maxLength && value.length > field.maxLength) {
+      return errorMessages.zh.maxLength.replace('{max}', String(field.maxLength));
+    }
+    
+    if (field.pattern && !field.pattern.test(value)) {
+      return errorMessages.zh.pattern;
+    }
+    
+    if (field.customValidation) {
+      return field.customValidation(value);
+    }
+    
+    return null;
+  }
+
+  function generateErrorId(fieldName) {
+    return `error-${fieldName}`;
+  }
+
+  function showFieldError(field, message) {
+    const formGroup = field.closest('.form-group');
+    if (!formGroup) return;
+    
+    const fieldName = field.getAttribute('name') || 'unknown';
+    const errorId = generateErrorId(fieldName);
+    
+    let errorEl = formGroup.querySelector('.field-error');
+    if (!errorEl) {
+      errorEl = document.createElement('span');
+      errorEl.className = 'field-error';
+      errorEl.id = errorId;
+      errorEl.setAttribute('role', 'alert');
+      formGroup.appendChild(errorEl);
+    }
+    
+    errorEl.textContent = message;
+    formGroup.classList.add('has-error');
+    field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-describedby', errorId);
+  }
+
+  function clearFieldError(field) {
+    const formGroup = field.closest('.form-group');
+    if (!formGroup) return;
+    
+    const errorEl = formGroup.querySelector('.field-error');
+    if (errorEl) {
+      errorEl.remove();
+    }
+    
+    formGroup.classList.remove('has-error');
+    field.removeAttribute('aria-invalid');
+    field.removeAttribute('aria-describedby');
+  }
+
+  function showFormMessage(form, type, message) {
+    const existingMessage = form.querySelector('.form-message');
+    if (existingMessage) {
+      existingMessage.remove();
+    }
+    
+    const messageEl = document.createElement('div');
+    messageEl.className = `form-message ${type}`;
+    messageEl.setAttribute('role', 'alert');
+    messageEl.setAttribute('aria-live', 'polite');
+    
+    const iconSvg = type === 'success' 
+      ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>'
+      : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>';
+    
+    messageEl.innerHTML = `
+      <div class="message-icon" aria-hidden="true">
+        ${iconSvg}
+      </div>
+      <div class="message-content">
+        <span class="message-title">${type === 'success' ? '提交成功' : '提交失败'}</span>
+        <span class="message-text">${sanitizeInput(message)}</span>
+      </div>
+      <button type="button" class="message-close" aria-label="关闭消息">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    `;
+    
+    form.insertBefore(messageEl, form.firstChild);
+    messageEl.focus();
+    
+    const closeBtn = messageEl.querySelector('.message-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        messageEl.remove();
+      });
+    }
+    
+    if (type === 'success') {
+      setTimeout(() => {
+        messageEl.classList.add('fade-out');
+        setTimeout(() => messageEl.remove(), 300);
+      }, 5000);
+    }
+  }
+
+  function setLoadingState(button, isLoading) {
+    if (isLoading) {
+      button.disabled = true;
+      button.setAttribute('aria-busy', 'true');
+      button.dataset.originalText = button.innerHTML;
+      button.innerHTML = `
+        <span class="btn-spinner" aria-hidden="true"></span>
+        <span>提交中...</span>
+      `;
+    } else {
+      button.disabled = false;
+      button.removeAttribute('aria-busy');
+      if (button.dataset.originalText) {
+        button.innerHTML = button.dataset.originalText;
+      }
+    }
+  }
+
+  function addCSRFToken(form) {
+    let csrfInput = form.querySelector('input[name="_csrf"]');
+    if (!csrfInput) {
+      csrfInput = document.createElement('input');
+      csrfInput.type = 'hidden';
+      csrfInput.name = '_csrf';
+      form.appendChild(csrfInput);
+    }
+    csrfInput.value = CSRF_TOKEN;
+  }
+
+  function initFormValidation(formSelector) {
+    const form = document.querySelector(formSelector);
+    if (!form) return;
+    
+    addCSRFToken(form);
+    
+    form.setAttribute('novalidate', 'true');
+    
+    const inputs = form.querySelectorAll('input, select, textarea');
+    
+    inputs.forEach(input => {
+      input.addEventListener('blur', () => {
+        const value = input.value;
+        const isRequired = input.hasAttribute('required');
+        const type = input.getAttribute('type') || 'text';
+        const name = input.getAttribute('name') || '';
+        const label = input.previousElementSibling?.textContent || name;
+        
+        const field = {
+          name,
+          value,
+          required: isRequired,
+          type: type === 'textarea' ? 'textarea' : type,
+          label
+        };
+        
+        const error = validateField(field);
+        if (error) {
+          showFieldError(input, error);
+        } else {
+          clearFieldError(input);
+        }
+      });
+      
+      input.addEventListener('input', () => {
+        clearFieldError(input);
+      });
+    });
+    
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      let isValid = true;
+      
+      inputs.forEach(input => {
+        const value = input.value;
+        const isRequired = input.hasAttribute('required');
+        const type = input.getAttribute('type') || 'text';
+        const name = input.getAttribute('name') || '';
+        
+        const field = {
+          name,
+          value,
+          required: isRequired,
+          type: type === 'textarea' ? 'textarea' : type,
+          label: ''
+        };
+        
+        const error = validateField(field);
+        if (error) {
+          showFieldError(input, error);
+          isValid = false;
+        } else {
+          clearFieldError(input);
+        }
+      });
+      
+      if (!isValid) {
+        const firstError = form.querySelector('.has-error input, .has-error select, .has-error textarea');
+        if (firstError) {
+          firstError.focus();
+        }
+        return;
+      }
+      
+      const submitBtn = form.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        setLoadingState(submitBtn, true);
+      }
+      
+      try {
+        await new Promise(resolve => setTimeout(resolve, 2000));
+        
+        const successMessage = form.classList.contains('quote-form')
+          ? '感谢您的报价请求！我们的工程师将在24小时内与您联系，提供详细报价。'
+          : '感谢您的留言！我们将尽快与您联系。';
+        
+        showFormMessage(form, 'success', successMessage);
+        form.reset();
+        
+        if (window.showToast) {
+          window.showToast(successMessage, 'success');
+        }
+        
+      } catch {
+        showFormMessage(form, 'error', '提交失败，请稍后重试或直接联系我们。');
+      } finally {
+        if (submitBtn) {
+          setLoadingState(submitBtn, false);
+        }
+      }
+    });
+  }
+
+  function initFileUpload() {
+    const fileInputs = document.querySelectorAll('input[type="file"]');
+    
+    fileInputs.forEach(input => {
+      const wrapper = input.closest('.file-upload');
+      if (!wrapper) return;
+      
+      const content = wrapper.querySelector('.file-upload-content');
+      const uploadText = wrapper.querySelector('.upload-text');
+      const uploadHint = wrapper.querySelector('.upload-hint');
+      
+      wrapper.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        wrapper.classList.add('drag-over');
+      });
+      
+      wrapper.addEventListener('dragleave', () => {
+        wrapper.classList.remove('drag-over');
+      });
+      
+      wrapper.addEventListener('drop', (e) => {
+        e.preventDefault();
+        wrapper.classList.remove('drag-over');
+        
+        const files = e.dataTransfer?.files;
+        if (files && input) {
+          input.files = files;
+          updateFileDisplay(input, content, uploadText, uploadHint);
+        }
+      });
+      
+      input.addEventListener('change', () => {
+        updateFileDisplay(input, content, uploadText, uploadHint);
+      });
+    });
+  }
+
+  function updateFileDisplay(
+    input,
+    content,
+    uploadText,
+    uploadHint
+  ) {
+    const files = input.files;
+    if (!files || files.length === 0) return;
+    
+    if (uploadText) {
+      if (files.length === 1) {
+        uploadText.textContent = files[0].name;
+      } else {
+        uploadText.textContent = `已选择 ${files.length} 个文件`;
+      }
+    }
+    
+    if (uploadHint) {
+      const totalSize = Array.from(files).reduce((sum, file) => sum + file.size, 0);
+      uploadHint.textContent = `总大小: ${(totalSize / 1024 / 1024).toFixed(2)} MB`;
+    }
+    
+    if (content) {
+      content.classList.add('has-file');
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initFormValidation('.quote-form');
+    initFormValidation('.contact-form');
+    initFileUpload();
+  });
+</script>
+
+<style>
+  .form-group {
+    position: relative;
+    margin-bottom: 1.25rem;
+  }
+  
+  .form-group.has-error input,
+  .form-group.has-error select,
+  .form-group.has-error textarea {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+  }
+  
+  .field-error {
+    display: block;
+    font-size: var(--font-size-xs);
+    color: #ef4444;
+    margin-top: 0.5rem;
+    padding-left: 0.25rem;
+  }
+  
+  .form-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--border-radius-medium);
+    margin-bottom: 1.5rem;
+    animation: slideIn 0.3s ease;
+  }
+  
+  .form-message.success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+  }
+  
+  .form-message.error {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+  }
+  
+  .form-message.fade-out {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+  
+  .message-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  
+  .form-message.success .message-icon svg {
+    stroke: #10b981;
+  }
+  
+  .form-message.error .message-icon svg {
+    stroke: #ef4444;
+  }
+  
+  .message-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .message-title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+  
+  .form-message.success .message-title {
+    color: #10b981;
+  }
+  
+  .form-message.error .message-title {
+    color: #ef4444;
+  }
+  
+  .message-text {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+  
+  .message-close {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s;
+  }
+  
+  .message-close:hover {
+    opacity: 1;
+  }
+  
+  .message-close svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--color-text-secondary);
+  }
+  
+  .btn-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .file-upload {
+    position: relative;
+    border: 2px dashed var(--border-color);
+    border-radius: var(--border-radius-large);
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .file-upload:hover,
+  .file-upload.drag-over {
+    border-color: var(--color-primary);
+    background: rgba(0, 184, 212, 0.05);
+  }
+  
+  .file-upload.drag-over {
+    transform: scale(1.02);
+  }
+  
+  .file-upload input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  
+  .file-upload-content {
+    pointer-events: none;
+  }
+  
+  .file-upload-content.has-file .upload-icon svg {
+    stroke: var(--color-primary);
+  }
+  
+  .file-upload-content.has-file .upload-text {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+  
+  .upload-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 1rem;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .upload-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--color-primary);
+  }
+  
+  .upload-text {
+    display: block;
+    font-size: var(--font-size-base);
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .upload-hint {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+</style>

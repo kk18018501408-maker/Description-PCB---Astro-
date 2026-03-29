@@ -1,0 +1,228 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import SuperNavbar from '../../../components/SuperNavbar.tsx';
+import Footer from '../../../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../../../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const specs = [
+  { label: 'Layer Range', value: '2-8 layers' },
+  { label: 'Min Trace/Space', value: '2/2mil' },
+  { label: 'Min Hole Size', value: '0.1mm' },
+  { label: 'Board Thickness', value: '0.2-1.0mm' },
+  { label: 'Material Type', value: 'Ultra-thin FR4/Flexible' },
+  { label: 'Copper Weight', value: '1/4oz-1oz' },
+  { label: 'Surface Finish', value: 'ENIG/OSP/Immersion Gold' },
+  { label: 'Special Process', value: 'Rigid-flex/Blind/buried via' },
+];
+
+const applications = [
+  { title: 'Smart Watch', desc: 'Smart watch motherboard and sensor module PCB', specs: ['Ultra-thin design', 'High integration', 'Low power'] },
+  { title: 'Smart Band', desc: 'Smart band motherboard and health monitoring module PCB', specs: ['Flexible design', 'Miniaturization', 'Waterproof design'] },
+  { title: 'AR/VR Devices', desc: 'AR/VR glasses and head-mounted display PCB', specs: ['High-speed transmission', 'Lightweight', 'High performance'] },
+];
+
+const features = [
+  { title: 'Ultra-thin Design', icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`, desc: 'Support 0.2mm ultra-thin board thickness for wearable device slim design needs' },
+  { title: 'Flexible Circuit', icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>`, desc: 'Support FPC flexible circuit board and rigid-flex board design' },
+  { title: 'High Density Integration', icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`, desc: 'Support HDI high-density interconnect design for higher integration' },
+  { title: 'Low Power Design', icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`, desc: 'Optimized circuit design reducing power consumption and extending wearable device battery life' },
+];
+
+const cases = [
+  { title: 'Smart Watch Project', client: 'Leading Smart Wearable Brand', product: '6-layer HDI Board', specs: ['6-layer HDI', '0.3mm thickness', 'Rigid-flex'], result: 'Achieved watch motherboard miniaturization, 25% battery life improvement' },
+  { title: 'VR Headset Project', client: 'Domestic VR Device Manufacturer', product: '8-layer High-Speed PCB', specs: ['8-layer design', 'High-speed transmission', 'Lightweight'], result: 'Successfully applied to high-end VR headset, stable and smooth image transmission' },
+];
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title="Wearable Device PCB Solution - High-Density PCB Manufacturer" description="Ultra-thin flexible PCB solutions for smart watches, smart bands, AR/VR devices, supporting miniaturized design" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>Consumer Electronics</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-title-highlight">Wearable Device</span> PCB Solution
+        </h1>
+        <p class="hero-subtitle">
+          Ultra-thin flexible PCB solutions for smart watches, smart bands, AR/VR devices<br>
+          Supporting miniaturized design for wearable device slim requirements
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Technical Specifications</h2>
+          <p class="section-subtitle">Ultra-thin miniaturized specifications meeting stringent wearable device requirements</p>
+        </div>
+        <div class="specs-grid">
+          {specs.map((spec) => (
+            <div class="spec-item">
+              <span class="spec-label">{spec.label}</span>
+              <span class="spec-value">{spec.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Applications</h2>
+          <p class="section-subtitle">Covering all wearable device application scenarios</p>
+        </div>
+        <div class="applications-grid">
+          {applications.map((app) => (
+            <div class="application-card">
+              <h3 class="application-title">{app.title}</h3>
+              <p class="application-desc">{app.desc}</p>
+              <div class="application-specs">
+                {app.specs.map((s) => (
+                  <span class="spec-tag">{s}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Core Advantages</h2>
+          <p class="section-subtitle">Professional technical team providing reliable PCB solutions for wearable devices</p>
+        </div>
+        <div class="features-grid">
+          {features.map((feature) => (
+            <div class="feature-card">
+              <div class="feature-icon" set:html={feature.icon} />
+              <h3 class="feature-title">{feature.title}</h3>
+              <p class="feature-desc">{feature.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Success Stories</h2>
+          <p class="section-subtitle">Providing PCB solutions for leading wearable device companies</p>
+        </div>
+        <div class="cases-grid">
+          {cases.map((c) => (
+            <div class="case-card">
+              <div class="case-header">
+                <h3 class="case-title">{c.title}</h3>
+                <span class="case-client">{c.client}</span>
+              </div>
+              <div class="case-body">
+                <div class="case-item">
+                  <span class="case-label">Product</span>
+                  <span class="case-value">{c.product}</span>
+                </div>
+                <div class="case-specs">
+                  {c.specs.map((s) => (
+                    <span class="spec-tag">{s}</span>
+                  ))}
+                </div>
+                <p class="case-result">{c.result}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="cta-title">Need Wearable Device PCB Solutions?</h2>
+          <p class="cta-desc">Our technical team is ready to provide professional support</p>
+          <div class="cta-buttons">
+            <a href="/en/contact" class="btn btn-primary btn-lg">Contact Us</a>
+            <a href="/en/quote" class="btn btn-secondary btn-lg">Get Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+</Layout>
+
+<style>
+  .hero { padding: 120px 0 80px; text-align: center; background: linear-gradient(180deg, rgba(5, 10, 18, 0.8) 0%, rgba(5, 10, 18, 0.4) 100%); }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(236, 72, 153, 0.1); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 20px; color: #f472b6; font-size: var(--font-size-sm); margin-bottom: 24px; }
+  .hero-title { font-size: var(--font-size-display); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 1.5rem; line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-tight); }
+  .hero-title-highlight { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-subtitle { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto; line-height: 1.8; }
+  .specs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 768px) { .specs-grid { grid-template-columns: repeat(2, 1fr); } }
+  .spec-item { display: flex; flex-direction: column; padding: 20px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px; }
+  .spec-label { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.5); margin-bottom: 8px; }
+  .spec-value { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: #fff; }
+  .applications-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .applications-grid { grid-template-columns: 1fr; } }
+  .application-card { padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; transition: all 0.3s ease; }
+  .application-card:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); }
+  .application-title { font-size: var(--font-size-card-title); font-weight: var(--font-weight-card-title); color: #fff; margin: 0 0 12px; }
+  .application-desc { font-size: var(--font-size-body); color: rgba(255, 255, 255, 0.6); margin: 0 0 16px; }
+  .application-specs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .spec-tag { display: inline-flex; padding: 4px 10px; background: rgba(236, 72, 153, 0.1); border: 1px solid rgba(236, 72, 153, 0.2); border-radius: 4px; font-size: var(--font-size-xs); color: #f472b6; }
+  .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+  .feature-card { padding: 32px 24px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; text-align: center; transition: all 0.3s ease; }
+  .feature-card:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); transform: translateY(-4px); }
+  .feature-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: #ec4899; }
+  .feature-title { font-size: var(--font-size-feature-title); font-weight: var(--font-weight-feature-title); color: #fff; margin: 0 0 8px; }
+  .feature-desc { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); margin: 0; line-height: 1.6; }
+  .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .cases-grid { grid-template-columns: 1fr; } }
+  .case-card { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; overflow: hidden; }
+  .case-header { padding: 24px; background: rgba(236, 72, 153, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+  .case-title { font-size: var(--font-size-card-title); font-weight: var(--font-weight-card-title); color: #fff; margin: 0 0 8px; }
+  .case-client { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.5); }
+  .case-body { padding: 24px; }
+  .case-item { display: flex; justify-content: space-between; margin-bottom: 16px; }
+  .case-label { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.5); }
+  .case-value { font-size: var(--font-size-sm); color: #fff; font-weight: var(--font-weight-medium); }
+  .case-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .case-result { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.7); margin: 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+  .cta-section { padding: 80px 0; background: linear-gradient(135deg, rgba(236, 72, 153, 0.1) 0%, rgba(190, 24, 93, 0.1) 100%); }
+  .cta-content { text-align: center; }
+  .cta-title { font-size: var(--font-size-h2); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 12px; }
+  .cta-desc { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); margin-bottom: 32px; }
+  .cta-buttons { display: flex; justify-content: center; gap: 16px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px; border-radius: 8px; font-weight: var(--font-weight-medium); text-decoration: none; transition: all 0.3s ease; }
+  .btn-lg { padding: 16px 36px; font-size: var(--font-size-lg); }
+  .btn-primary { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(236, 72, 153, 0.3); }
+  .btn-secondary { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); }
+  .section-header { text-align: center; margin-bottom: 48px; }
+  .section-title { font-size: var(--font-size-h2); font-weight: var(--font-weight-medium); color: #fff; margin: 0 0 12px; }
+  .section-subtitle { font-size: var(--font-size-body); color: rgba(255, 255, 255, 0.6); margin: 0; text-align: center; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 80px 0; }
+</style>

@@ -1,0 +1,947 @@
+/* ============================================
+   Premium Design System Enhancement
+   世界顶尖网站设计规范增强版 v3.0.0
+   
+   设计理念:
+   - 极简主义与功能性并重
+   - 精致的微交互与动画
+   - 卓越的可访问性
+   - 响应式优先
+   ============================================ */
+
+:root {
+  /* ============================================
+     1. 增强色彩系统 - Enhanced Color System
+     优化对比度，提升可读性
+     ============================================ */
+  
+  --color-text-primary-enhanced: #ffffff;
+  --color-text-secondary-enhanced: rgba(255, 255, 255, 0.88);
+  --color-text-tertiary-enhanced: rgba(255, 255, 255, 0.75);
+  --color-text-muted-enhanced: rgba(255, 255, 255, 0.60);
+  --color-text-subtle-enhanced: rgba(255, 255, 255, 0.45);
+  
+  --color-surface-glass: rgba(255, 255, 255, 0.03);
+  --color-surface-glass-hover: rgba(255, 255, 255, 0.06);
+  --color-surface-glass-active: rgba(255, 255, 255, 0.08);
+  
+  --color-primary-bright: #00E5FF;
+  --color-primary-vivid: #22d3ee;
+  --color-primary-deep: #0891b2;
+  
+  --color-accent-bright: #00E5FF;
+  --color-accent-vivid: #67e8f9;
+  
+  --color-glow-primary: rgba(0, 229, 255, 0.4);
+  --color-glow-secondary: rgba(6, 182, 212, 0.3);
+  --color-glow-accent: rgba(0, 229, 255, 0.5);
+  
+  --color-border-glass: rgba(255, 255, 255, 0.06);
+  --color-border-glass-hover: rgba(255, 255, 255, 0.12);
+  --color-border-primary-bright: rgba(0, 229, 255, 0.5);
+  
+  /* ============================================
+     2. 高级渐变系统 - Premium Gradients
+     ============================================ */
+  
+  --gradient-glass: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.08) 0%, 
+    rgba(255, 255, 255, 0.02) 50%,
+    rgba(255, 255, 255, 0.05) 100%);
+  
+  --gradient-glass-hover: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.12) 0%, 
+    rgba(255, 255, 255, 0.04) 50%,
+    rgba(255, 255, 255, 0.08) 100%);
+  
+  --gradient-card-premium: linear-gradient(165deg, 
+    rgba(6, 182, 212, 0.1) 0%, 
+    rgba(10, 15, 26, 0.05) 40%, 
+    rgba(3, 7, 18, 0.03) 100%);
+  
+  --gradient-card-premium-hover: linear-gradient(165deg, 
+    rgba(0, 229, 255, 0.15) 0%, 
+    rgba(6, 182, 212, 0.08) 40%, 
+    rgba(10, 15, 26, 0.05) 100%);
+  
+  --gradient-hero-premium: linear-gradient(135deg, 
+    #00E5FF 0%, 
+    #06b6d4 25%, 
+    #22d3ee 50%, 
+    #0891b2 75%,
+    #0e7490 100%);
+  
+  --gradient-text-premium: linear-gradient(135deg, 
+    #00E5FF 0%, 
+    #22d3ee 30%, 
+    #67e8f9 50%, 
+    #22d3ee 70%, 
+    #00E5FF 100%);
+  
+  --gradient-border-animated: linear-gradient(90deg, 
+    rgba(0, 229, 255, 0.5) 0%, 
+    rgba(6, 182, 212, 0.8) 25%,
+    rgba(0, 229, 255, 0.5) 50%,
+    rgba(6, 182, 212, 0.8) 75%,
+    rgba(0, 229, 255, 0.5) 100%);
+  
+  --gradient-shine-premium: linear-gradient(120deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.1) 25%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.1) 75%,
+    transparent 100%);
+  
+  --gradient-mesh-premium: 
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(0, 229, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 0%, rgba(6, 182, 212, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 30% at 50% 100%, rgba(0, 229, 255, 0.08) 0%, transparent 50%);
+  
+  /* ============================================
+     3. 高级阴影系统 - Premium Shadows
+     ============================================ */
+  
+  --shadow-glass: 
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 2px 4px rgba(0, 0, 0, 0.1),
+    0 8px 16px rgba(0, 0, 0, 0.1);
+  
+  --shadow-glass-hover: 
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 4px 8px rgba(0, 0, 0, 0.15),
+    0 16px 32px rgba(0, 0, 0, 0.15);
+  
+  --shadow-card-premium: 
+    0 0 0 1px rgba(6, 182, 212, 0.08),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 8px 16px rgba(0, 0, 0, 0.15),
+    0 16px 32px rgba(0, 0, 0, 0.1);
+  
+  --shadow-card-premium-hover: 
+    0 0 0 1px rgba(0, 229, 255, 0.2),
+    0 4px 8px rgba(0, 0, 0, 0.25),
+    0 16px 32px rgba(0, 0, 0, 0.2),
+    0 32px 64px rgba(0, 0, 0, 0.15),
+    0 0 60px rgba(0, 229, 255, 0.15);
+  
+  --shadow-elevated: 
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 8px 16px rgba(0, 0, 0, 0.3),
+    0 24px 48px rgba(0, 0, 0, 0.25),
+    0 48px 96px rgba(0, 0, 0, 0.2);
+  
+  --shadow-button-premium: 
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 4px 8px rgba(6, 182, 212, 0.2);
+  
+  --shadow-button-premium-hover: 
+    0 0 0 1px rgba(255, 255, 255, 0.15),
+    0 4px 8px rgba(0, 0, 0, 0.35),
+    0 8px 16px rgba(0, 229, 255, 0.3),
+    0 0 40px rgba(0, 229, 255, 0.2);
+  
+  --shadow-glow-bright: 0 0 30px rgba(0, 229, 255, 0.4);
+  --shadow-glow-intense: 0 0 60px rgba(0, 229, 255, 0.5);
+  
+  /* ============================================
+     4. 动画缓动函数 - Animation Easings
+     ============================================ */
+  
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth-out: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-smooth-in: cubic-bezier(0.32, 0, 0.67, 0);
+  --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-slower: 600ms;
+  --duration-slowest: 800ms;
+  
+  /* ============================================
+     5. 卡片设计令牌增强 - Enhanced Card Tokens
+     ============================================ */
+  
+  --card-padding-premium: 2rem;
+  --card-padding-premium-lg: 2.5rem;
+  --card-radius-premium: 1.5rem;
+  --card-radius-premium-lg: 2rem;
+  
+  --card-border-width: 1px;
+  --card-border-style: solid;
+  --card-border-color: rgba(6, 182, 212, 0.12);
+  --card-border-color-hover: rgba(0, 229, 255, 0.3);
+  
+  --card-bg-premium: linear-gradient(165deg, 
+    rgba(6, 182, 212, 0.08) 0%, 
+    rgba(10, 15, 26, 0.04) 50%, 
+    rgba(3, 7, 18, 0.02) 100%);
+  
+  --card-bg-premium-hover: linear-gradient(165deg, 
+    rgba(0, 229, 255, 0.12) 0%, 
+    rgba(6, 182, 212, 0.06) 50%, 
+    rgba(10, 15, 26, 0.04) 100%);
+  
+  --card-transform-hover: translateY(-4px);
+  --card-transform-active: translateY(-2px) scale(0.99);
+  
+  /* ============================================
+     6. 按钮设计令牌增强 - Enhanced Button Tokens
+     ============================================ */
+  
+  --btn-height-sm: 36px;
+  --btn-height-md: 44px;
+  --btn-height-lg: 52px;
+  --btn-height-xl: 60px;
+  
+  --btn-padding-sm: 0.625rem 1rem;
+  --btn-padding-md: 0.75rem 1.5rem;
+  --btn-padding-lg: 1rem 2rem;
+  --btn-padding-xl: 1.125rem 2.5rem;
+  
+  --btn-radius-sm: var(--radius-lg);
+  --btn-radius-md: var(--radius-xl);
+  --btn-radius-lg: var(--radius-xl);
+  --btn-radius-xl: var(--radius-2xl);
+  
+  --btn-font-size-sm: 0.8125rem;
+  --btn-font-size-md: 0.9375rem;
+  --btn-font-size-lg: 1rem;
+  --btn-font-size-xl: 1.125rem;
+  
+  --btn-bg-primary: linear-gradient(135deg, #00E5FF 0%, #06b6d4 50%, #0891b2 100%);
+  --btn-bg-primary-hover: linear-gradient(135deg, #22d3ee 0%, #00E5FF 50%, #06b6d4 100%);
+  
+  --btn-bg-secondary: rgba(255, 255, 255, 0.05);
+  --btn-bg-secondary-hover: rgba(255, 255, 255, 0.1);
+  
+  --btn-bg-ghost: transparent;
+  --btn-bg-ghost-hover: rgba(255, 255, 255, 0.05);
+  
+  /* ============================================
+     7. 间距比例系统 - Spacing Scale
+     ============================================ */
+  
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-2-5: 0.625rem;
+  --space-3: 0.75rem;
+  --space-3-5: 0.875rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-10: 2.5rem;
+  --space-11: 2.75rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-28: 7rem;
+  --space-32: 8rem;
+  --space-36: 9rem;
+  --space-40: 10rem;
+  --space-48: 12rem;
+  --space-56: 14rem;
+  --space-64: 16rem;
+  --space-72: 18rem;
+  --space-80: 20rem;
+  --space-96: 24rem;
+  
+  /* ============================================
+     8. 布局系统增强 - Enhanced Layout
+     ============================================ */
+  
+  --grid-gap-sm: 1rem;
+  --grid-gap-md: 1.5rem;
+  --grid-gap-lg: 2rem;
+  --grid-gap-xl: 2.5rem;
+  
+  --section-spacing-sm: 4rem;
+  --section-spacing-md: 6rem;
+  --section-spacing-lg: 8rem;
+  --section-spacing-xl: 10rem;
+  
+  --content-max-width: 720px;
+  --content-max-width-lg: 960px;
+  --content-max-width-xl: 1200px;
+  
+  /* ============================================
+     9. 模糊和背景效果 - Blur & Background
+     ============================================ */
+  
+  --blur-xs: 2px;
+  --blur-sm: 4px;
+  --blur-md: 8px;
+  --blur-lg: 16px;
+  --blur-xl: 24px;
+  --blur-2xl: 40px;
+  --blur-3xl: 64px;
+  
+  --backdrop-saturate: 180%;
+  --backdrop-brightness: 1.1;
+  
+  /* ============================================
+     10. 动画关键帧 - Animation Keyframes
+     ============================================ */
+}
+
+/* ============================================
+   Premium Card Component System
+   高级卡片组件系统
+   ============================================ */
+
+.card-premium {
+  position: relative;
+  background: var(--card-bg-premium);
+  border: var(--card-border-width) var(--card-border-style) var(--card-border-color);
+  border-radius: var(--card-radius-premium);
+  padding: var(--card-padding-premium);
+  transition: 
+    transform var(--duration-normal) var(--ease-premium),
+    background var(--duration-slow) var(--ease-premium),
+    border-color var(--duration-normal) var(--ease-premium),
+    box-shadow var(--duration-slow) var(--ease-premium);
+  overflow: hidden;
+}
+
+.card-premium::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, 
+    rgba(0, 229, 255, 0.08) 0%, 
+    transparent 50%);
+  opacity: 0;
+  transition: opacity var(--duration-slow) var(--ease-premium);
+  pointer-events: none;
+}
+
+.card-premium::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-shine-premium);
+  transition: left var(--duration-slowest) var(--ease-premium);
+  pointer-events: none;
+}
+
+.card-premium:hover {
+  background: var(--card-bg-premium-hover);
+  border-color: var(--card-border-color-hover);
+  box-shadow: var(--shadow-card-premium-hover);
+  transform: var(--card-transform-hover);
+}
+
+.card-premium:hover::before {
+  opacity: 1;
+}
+
+.card-premium:hover::after {
+  left: 100%;
+}
+
+.card-premium-lg {
+  padding: var(--card-padding-premium-lg);
+  border-radius: var(--card-radius-premium-lg);
+}
+
+/* Card Glass Variant */
+.card-glass {
+  background: var(--gradient-glass);
+  border: 1px solid var(--color-border-glass);
+  backdrop-filter: blur(var(--blur-lg)) saturate(var(--backdrop-saturate));
+  -webkit-backdrop-filter: blur(var(--blur-lg)) saturate(var(--backdrop-saturate));
+}
+
+.card-glass:hover {
+  background: var(--gradient-glass-hover);
+  border-color: var(--color-border-glass-hover);
+  box-shadow: var(--shadow-glass-hover);
+}
+
+/* Card Glow Effect */
+.card-glow {
+  position: relative;
+}
+
+.card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, 
+    var(--color-glow-primary) 0%, 
+    transparent 50%,
+    var(--color-glow-secondary) 100%);
+  border-radius: inherit;
+  opacity: 0;
+  z-index: -1;
+  transition: opacity var(--duration-slow) var(--ease-premium);
+  filter: blur(20px);
+}
+
+.card-glow:hover::before {
+  opacity: 0.5;
+}
+
+/* Card with Animated Border */
+.card-animated-border {
+  position: relative;
+  background: var(--card-bg-premium);
+  border-radius: var(--card-radius-premium);
+  padding: var(--card-padding-premium);
+}
+
+.card-animated-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--gradient-border-animated);
+  background-size: 300% 100%;
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-premium);
+  animation: borderMove 4s linear infinite;
+}
+
+.card-animated-border:hover::before {
+  opacity: 1;
+}
+
+@keyframes borderMove {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 300% 0%; }
+}
+
+/* ============================================
+   Premium Button System
+   高级按钮系统
+   ============================================ */
+
+.btn-premium {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: var(--btn-height-md);
+  padding: var(--btn-padding-md);
+  font-family: var(--font-family-primary);
+  font-size: var(--btn-font-size-md);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--btn-radius-md);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: 
+    transform var(--duration-fast) var(--ease-premium),
+    box-shadow var(--duration-normal) var(--ease-premium),
+    background var(--duration-normal) var(--ease-premium);
+}
+
+.btn-premium::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.2) 0%, 
+    transparent 50%);
+  opacity: 0;
+  transition: opacity var(--duration-normal) var(--ease-premium);
+}
+
+.btn-premium::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-shine-premium);
+  transition: left var(--duration-slowest) var(--ease-premium);
+}
+
+.btn-premium:hover::before {
+  opacity: 1;
+}
+
+.btn-premium:hover::after {
+  left: 100%;
+}
+
+.btn-premium:active {
+  transform: scale(0.98);
+}
+
+/* Primary Button */
+.btn-premium-primary {
+  background: var(--btn-bg-primary);
+  color: var(--color-bg-primary);
+  box-shadow: var(--shadow-button-premium);
+}
+
+.btn-premium-primary:hover {
+  background: var(--btn-bg-primary-hover);
+  box-shadow: var(--shadow-button-premium-hover);
+}
+
+/* Secondary Button */
+.btn-premium-secondary {
+  background: var(--btn-bg-secondary);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-glass);
+  backdrop-filter: blur(var(--blur-sm));
+}
+
+.btn-premium-secondary:hover {
+  background: var(--btn-bg-secondary-hover);
+  border-color: var(--color-border-glass-hover);
+}
+
+/* Ghost Button */
+.btn-premium-ghost {
+  background: var(--btn-bg-ghost);
+  color: var(--color-text-secondary);
+}
+
+.btn-premium-ghost:hover {
+  background: var(--btn-bg-ghost-hover);
+  color: var(--color-text-primary);
+}
+
+/* Button Sizes */
+.btn-premium-sm {
+  height: var(--btn-height-sm);
+  padding: var(--btn-padding-sm);
+  font-size: var(--btn-font-size-sm);
+  border-radius: var(--btn-radius-sm);
+}
+
+.btn-premium-lg {
+  height: var(--btn-height-lg);
+  padding: var(--btn-padding-lg);
+  font-size: var(--btn-font-size-lg);
+  border-radius: var(--btn-radius-lg);
+}
+
+.btn-premium-xl {
+  height: var(--btn-height-xl);
+  padding: var(--btn-padding-xl);
+  font-size: var(--btn-font-size-xl);
+  border-radius: var(--btn-radius-xl);
+}
+
+/* Button with Icon */
+.btn-premium-icon {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.btn-premium-icon svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   Premium Animation Utilities
+   高级动画工具类
+   ============================================ */
+
+.animate-fade-in {
+  animation: fadeIn var(--duration-normal) var(--ease-premium);
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp var(--duration-slow) var(--ease-premium);
+}
+
+.animate-fade-in-down {
+  animation: fadeInDown var(--duration-slow) var(--ease-premium);
+}
+
+.animate-fade-in-left {
+  animation: fadeInLeft var(--duration-slow) var(--ease-premium);
+}
+
+.animate-fade-in-right {
+  animation: fadeInRight var(--duration-slow) var(--ease-premium);
+}
+
+.animate-scale-in {
+  animation: scaleIn var(--duration-normal) var(--ease-premium);
+}
+
+.animate-slide-up {
+  animation: slideUp var(--duration-slow) var(--ease-premium);
+}
+
+.animate-slide-down {
+  animation: slideDown var(--duration-slow) var(--ease-premium);
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 3s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { 
+    opacity: 0; 
+    transform: translateY(24px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes fadeInDown {
+  from { 
+    opacity: 0; 
+    transform: translateY(-24px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes fadeInLeft {
+  from { 
+    opacity: 0; 
+    transform: translateX(-24px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+@keyframes fadeInRight {
+  from { 
+    opacity: 0; 
+    transform: translateX(24px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(0); 
+  }
+}
+
+@keyframes scaleIn {
+  from { 
+    opacity: 0; 
+    transform: scale(0.95); 
+  }
+  to { 
+    opacity: 1; 
+    transform: scale(1); 
+  }
+}
+
+@keyframes slideUp {
+  from { 
+    transform: translateY(100%); 
+  }
+  to { 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes slideDown {
+  from { 
+    transform: translateY(-100%); 
+  }
+  to { 
+    transform: translateY(0); 
+  }
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0); 
+  }
+  50% { 
+    transform: translateY(-12px); 
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% { 
+    opacity: 1; 
+  }
+  50% { 
+    opacity: 0.7; 
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.3); 
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(0, 229, 255, 0.5); 
+  }
+}
+
+@keyframes shimmer {
+  0% { 
+    background-position: -200% 0; 
+  }
+  100% { 
+    background-position: 200% 0; 
+  }
+}
+
+/* Stagger Animation Delays */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+.stagger-7 { animation-delay: 0.35s; }
+.stagger-8 { animation-delay: 0.4s; }
+
+/* ============================================
+   Premium Interactive States
+   高级交互状态
+   ============================================ */
+
+.interactive-lift {
+  transition: transform var(--duration-normal) var(--ease-premium);
+}
+
+.interactive-lift:hover {
+  transform: translateY(-4px);
+}
+
+.interactive-scale {
+  transition: transform var(--duration-fast) var(--ease-premium);
+}
+
+.interactive-scale:hover {
+  transform: scale(1.02);
+}
+
+.interactive-glow {
+  transition: box-shadow var(--duration-normal) var(--ease-premium);
+}
+
+.interactive-glow:hover {
+  box-shadow: var(--shadow-glow-bright);
+}
+
+/* Focus States */
+.focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 
+    0 0 0 2px var(--color-bg-primary),
+    0 0 0 4px var(--color-primary-bright);
+}
+
+.focus-ring-subtle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.3);
+}
+
+/* ============================================
+   Premium Typography Utilities
+   高级排版工具类
+   ============================================ */
+
+.text-gradient-premium {
+  background: var(--gradient-text-premium);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textGradient 4s ease infinite;
+}
+
+@keyframes textGradient {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-text-primary) 0%,
+    var(--color-primary-bright) 50%,
+    var(--color-text-primary) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* ============================================
+   Premium Layout Components
+   高级布局组件
+   ============================================ */
+
+.section-premium {
+  padding: var(--section-spacing-lg) 0;
+  position: relative;
+}
+
+.section-premium::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-mesh-premium);
+  pointer-events: none;
+}
+
+.container-premium {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.grid-premium {
+  display: grid;
+  gap: var(--grid-gap-lg);
+}
+
+.grid-premium-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-premium-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-premium-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grid-premium-auto {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+
+/* ============================================
+   Responsive Adjustments
+   响应式调整
+   ============================================ */
+
+@media (max-width: 1024px) {
+  .grid-premium-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .grid-premium-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --card-padding-premium: 1.5rem;
+    --card-padding-premium-lg: 1.75rem;
+    --card-radius-premium: 1.25rem;
+    --card-radius-premium-lg: 1.5rem;
+    --section-spacing-lg: 5rem;
+  }
+  
+  .grid-premium-4,
+  .grid-premium-3,
+  .grid-premium-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  .card-premium:hover {
+    transform: none;
+  }
+  
+  .btn-premium-lg,
+  .btn-premium-xl {
+    height: var(--btn-height-md);
+    padding: var(--btn-padding-md);
+    font-size: var(--btn-font-size-md);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --card-padding-premium: 1.25rem;
+    --section-spacing-lg: 4rem;
+  }
+  
+  .btn-premium {
+    height: var(--btn-height-sm);
+    padding: var(--btn-padding-sm);
+    font-size: var(--btn-font-size-sm);
+  }
+}
+
+/* ============================================
+   Reduced Motion Support
+   减少动画支持
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .card-premium:hover,
+  .interactive-lift:hover,
+  .interactive-scale:hover {
+    transform: none !important;
+  }
+  
+  .card-premium::after,
+  .btn-premium::after {
+    display: none;
+  }
+}

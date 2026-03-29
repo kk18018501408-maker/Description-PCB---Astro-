@@ -1,0 +1,90 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SuperNavbar from '../../components/SuperNavbar.tsx';
+import Footer from '../../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const solutions = [
+  { title: 'AI服务器', desc: '高性能计算PCB解决方案', href: '/solutions/ai-server' },
+  { title: '5G通信', desc: '5G高频PCB解决方案', href: '/solutions/5g-communication' },
+  { title: '汽车电子', desc: '车规级PCB解决方案', href: '/solutions/automotive' },
+  { title: '数据中心', desc: '高速背板PCB解决方案', href: '/solutions/data-center' },
+  { title: '医疗设备', desc: '医疗级PCB解决方案', href: '/solutions/medical' },
+  { title: '新能源BMS', desc: '电池管理PCB解决方案', href: '/solutions/ev-bms' },
+];
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title="行业解决方案 - 高密度PCB制造商 | HDIPCB" description="为AI服务器、数据中心、汽车电子、5G通信、医疗设备等行业提供专业PCB解决方案" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">行业解决方案</h1>
+        <p class="hero-subtitle">为各行业提供专业PCB解决方案</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">我们的解决方案</h2>
+          <p class="section-subtitle">选择适合您行业的解决方案</p>
+        </div>
+        <div class="solutions-grid">
+          {solutions.map((solution) => (
+            <a href={solution.href} class="solution-card">
+              <h3 class="solution-title">{solution.title}</h3>
+              <p class="solution-desc">{solution.desc}</p>
+              <span class="solution-link">了解更多 →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="cta-title">需要定制解决方案？</h2>
+          <p class="cta-desc">我们的团队随时为您服务</p>
+          <div class="cta-buttons">
+            <a href="/contact" class="btn btn-primary btn-lg">联系我们</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+</Layout>
+
+<style>
+  .hero { padding: 120px 0 80px; text-align: center; background: linear-gradient(180deg, rgba(5, 10, 18, 0.8) 0%, rgba(5, 10, 18, 0.4) 100%); }
+  .hero-title { font-size: var(--font-size-display); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 1.5rem; }
+  .hero-subtitle { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto; }
+  .solutions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .solutions-grid { grid-template-columns: 1fr; } }
+  .solution-card { padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; text-decoration: none; transition: all 0.3s ease; }
+  .solution-card:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); transform: translateY(-4px); }
+  .solution-title { font-size: var(--font-size-card-title); font-weight: var(--font-weight-card-title); color: #fff; margin: 0 0 12px; }
+  .solution-desc { font-size: var(--font-size-body); color: rgba(255, 255, 255, 0.6); margin: 0 0 16px; }
+  .solution-link { font-size: var(--font-size-sm); color: #10b981; }
+  .cta-section { background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 10, 18, 0.8) 100%); }
+  .cta-content { text-align: center; padding: 80px 0; }
+  .cta-title { font-size: var(--font-size-h2); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 16px; }
+  .cta-desc { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); margin-bottom: 32px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 8px; font-size: var(--font-size-body); font-weight: var(--font-weight-medium); transition: all 0.3s ease; cursor: pointer; text-decoration: none; }
+  .btn-primary { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3); }
+  .btn-lg { padding: 16px 32px; font-size: var(--font-size-lg); }
+</style>

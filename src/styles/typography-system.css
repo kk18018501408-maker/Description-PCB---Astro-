@@ -1,0 +1,1026 @@
+/* ============================================
+   Typography System - World-Class Font Standards
+   高密度PCB网站字体系统 v2.0.0 - World Elite Edition
+   
+   参考: Vercel, Linear, Stripe, Apple, Google
+   设计标准: WCAG 2.1 AA, 响应式优先, 性能优化
+   
+   字体选择策略:
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   
+   主字体: Geist (Vercel出品)
+   - 专为数字界面设计，极其清晰易读
+   - 被 Vercel, Linear, Stripe 等顶级公司采用
+   - 可变字体支持，性能卓越
+   
+   展示字体: Satoshi
+   - 现代几何无衬线体，优雅且专业
+   - 完美的中英文混排支持
+   - 免费且高质量
+   
+   等宽字体: JetBrains Mono / Geist Mono
+   - 专为开发者设计
+   - 区分度高，适合技术内容展示
+   
+   中文主字体: PingFang SC / Noto Sans SC
+   - Apple系统原生渲染质量最高
+   - Google开源跨平台一致性好
+   
+   ============================================ */
+
+:root {
+  /* ============================================
+     1. 字体家族定义 - Font Family Definitions
+     世界顶尖字体组合
+     ============================================ */
+  
+  --font-family-display: 
+    'Geist',
+    'Satoshi',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    'Noto Sans SC',
+    'Source Han Sans SC',
+    system-ui,
+    sans-serif;
+  
+  --font-family-primary: 
+    'Geist',
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    'Noto Sans SC',
+    system-ui,
+    sans-serif;
+  
+  --font-family-secondary:
+    'Satoshi',
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Hiragino Sans GB',
+    system-ui,
+    sans-serif;
+  
+  --font-family-mono: 
+    'Geist Mono',
+    'JetBrains Mono',
+    'SF Mono',
+    'Fira Code',
+    'Cascadia Code',
+    'Source Code Pro',
+    Consolas,
+    'Liberation Mono',
+    Menlo,
+    Monaco,
+    monospace;
+  
+  --font-family-chinese:
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    'Noto Sans SC',
+    'Source Han Sans SC',
+    'SimHei',
+    system-ui,
+    sans-serif;
+  
+  --font-family-numeric:
+    'Geist',
+    'Tabular',
+    'SF Pro Display',
+    -apple-system,
+    system-ui,
+    sans-serif;
+
+  /* ============================================
+     2. 字重定义 - Font Weight Definitions
+     精细化的字重控制
+     ============================================ */
+  
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+  
+  /* 语义化字重 */
+  --font-weight-display: 500;
+  --font-weight-heading: 500;
+  --font-weight-subheading: 450;
+  --font-weight-body: 400;
+  --font-weight-caption: 450;
+  --font-weight-button: 550;
+  --font-weight-nav: 500;
+
+  /* ============================================
+     3. 字体大小系统 - Font Size Scale
+     采用 8px 基准网格 + 模块化缩放 (1.25 比例)
+     符合 Major Third 音程比例
+     ============================================ */
+  
+  --font-size-2xs: 0.625rem;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  --font-size-6xl: 3.75rem;
+  --font-size-7xl: 4.5rem;
+  --font-size-8xl: 6rem;
+  --font-size-9xl: 8rem;
+
+  /* ============================================
+     4. 响应式流体排版 - Fluid Typography
+     使用 clamp() 实现完美缩放
+     ============================================ */
+  
+  --font-size-display-2xl: clamp(2.75rem, 6vw + 1rem, 5rem);
+  --font-size-display-xl: clamp(2.25rem, 5vw + 0.75rem, 4rem);
+  --font-size-display-lg: clamp(1.875rem, 4vw + 0.5rem, 3rem);
+  --font-size-display-md: clamp(1.5rem, 3vw + 0.5rem, 2.5rem);
+  --font-size-display-sm: clamp(1.25rem, 2.5vw + 0.25rem, 2rem);
+  
+  --font-size-h1: clamp(2rem, 4vw + 0.5rem, 3rem);
+  --font-size-h2: clamp(1.5rem, 3vw + 0.25rem, 2rem);
+  --font-size-h3: clamp(1.25rem, 2vw + 0.25rem, 1.5rem);
+  --font-size-h4: clamp(1.125rem, 1.5vw + 0.25rem, 1.25rem);
+  --font-size-h5: clamp(1rem, 1vw + 0.25rem, 1.125rem);
+  --font-size-h6: clamp(0.875rem, 0.75vw + 0.25rem, 1rem);
+  
+  --font-size-body-lg: clamp(1rem, 1vw + 0.25rem, 1.125rem);
+  --font-size-body: clamp(0.9375rem, 0.75vw + 0.25rem, 1rem);
+  --font-size-body-sm: clamp(0.8125rem, 0.5vw + 0.25rem, 0.875rem);
+  
+  --font-size-label: clamp(0.75rem, 0.5vw + 0.125rem, 0.875rem);
+  --font-size-caption: clamp(0.6875rem, 0.375vw + 0.125rem, 0.75rem);
+  --font-size-overline: clamp(0.625rem, 0.25vw + 0.125rem, 0.6875rem);
+
+  /* ============================================
+     5. 行高系统 - Line Height Scale
+     基于阅读科学的最佳实践
+     ============================================ */
+  
+  --line-height-none: 1;
+  --line-height-tight: 1.1;
+  --line-height-snug: 1.2;
+  --line-height-normal: 1.35;
+  --line-height-relaxed: 1.5;
+  --line-height-loose: 1.625;
+  --line-height-extra-loose: 1.75;
+  
+  /* 语义化行高 */
+  --line-height-display: 1.05;
+  --line-height-heading: 1.15;
+  --line-height-subheading: 1.25;
+  --line-height-body: 1.6;
+  --line-height-caption: 1.4;
+  --line-height-code: 1.7;
+  --line-height-nav: 1.2;
+
+  /* ============================================
+     6. 字间距系统 - Letter Spacing Scale
+     精确的视觉调整
+     ============================================ */
+  
+  --letter-spacing-tighter: -0.05em;
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.1em;
+  --letter-spacing-extra-wide: 0.15em;
+  
+  /* 语义化字间距 */
+  --letter-spacing-display: -0.03em;
+  --letter-spacing-heading: -0.02em;
+  --letter-spacing-subheading: -0.01em;
+  --letter-spacing-body: 0.005em;
+  --letter-spacing-caption: 0.01em;
+  --letter-spacing-overline: 0.12em;
+  --letter-spacing-button: 0.015em;
+  --letter-spacing-nav: 0.01em;
+  --letter-spacing-numeric: 0.02em;
+  
+  /* 中文优化字间距 */
+  --letter-spacing-chinese-heading: 0.02em;
+  --letter-spacing-chinese-body: 0.04em;
+  --letter-spacing-chinese-caption: 0.06em;
+
+  /* ============================================
+     7. 段落与文本设置 - Paragraph Settings
+     ============================================ */
+  
+  --paragraph-spacing-xs: 0.5rem;
+  --paragraph-spacing-sm: 0.75rem;
+  --paragraph-spacing-md: 1rem;
+  --paragraph-spacing-lg: 1.5rem;
+  --paragraph-spacing-xl: 2rem;
+  
+  --text-indent: 2em;
+  --paragraph-margin: 1em;
+
+  /* ============================================
+     8. 字体特性设置 - Font Feature Settings
+     OpenType 高级特性
+     ============================================ */
+  
+  --font-feature-default: 'kern' 1, 'liga' 1, 'calt' 1, 'zero' 1;
+  --font-feature-display: 'kern' 1, 'liga' 1, 'calt' 1, 'zero' 1, 'ss01' 1, 'ss02' 1;
+  --font-feature-numeric: 'kern' 1, 'liga' 1, 'tnum' 1, 'lnum' 1, 'zero' 1;
+  --font-feature-code: 'kern' 1, 'liga' 0, 'calt' 1, 'zero' 1, 'ss01' 1;
+}
+
+/* ============================================
+   9. 字体加载优化 - Font Loading Optimization
+   ============================================ */
+
+:root {
+  --font-display-strategy: swap;
+  --font-loading-timeout: 3000ms;
+}
+
+/* Geist 字体定义 */
+@font-face {
+  font-family: 'Geist';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: var(--font-display-strategy);
+  src: url('https://cdn.jsdelivr.net/npm/geist@1.2.0/dist/fonts/geist-sans/Geist-Variable.woff2') format('woff2');
+  font-named-instance: 'Regular';
+}
+
+@font-face {
+  font-family: 'Geist';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: var(--font-display-strategy);
+  src: url('https://cdn.jsdelivr.net/npm/geist@1.2.0/dist/fonts/geist-sans/Geist-VariableItalic.woff2') format('woff2');
+  font-named-instance: 'Italic';
+}
+
+/* Geist Mono 字体定义 */
+@font-face {
+  font-family: 'Geist Mono';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: var(--font-display-strategy);
+  src: url('https://cdn.jsdelivr.net/npm/geist@1.2.0/dist/fonts/geist-mono/GeistMono-Variable.woff2') format('woff2');
+  font-named-instance: 'Regular';
+}
+
+/* Satoshi 字体定义 */
+@font-face {
+  font-family: 'Satoshi';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: var(--font-display-strategy);
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource-variable/satoshi@5.0.1/files/satoshi-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Satoshi';
+  font-style: italic;
+  font-weight: 300 900;
+  font-display: var(--font-display-strategy);
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource-variable/satoshi@5.0.1/files/satoshi-latin-wght-italic.woff2') format('woff2');
+}
+
+/* Inter 回退字体 */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: var(--font-display-strategy);
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.18/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: var(--font-display-strategy);
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.0.18/files/inter-latin-wght-italic.woff2') format('woff2');
+}
+
+/* JetBrains Mono 回退字体 */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: var(--font-display-strategy);
+  src: url('https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.0.18/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+}
+
+/* ============================================
+   10. 排版层级系统 - Typography Hierarchy
+   参考: Apple HIG, Material Design 3, Vercel Design
+   ============================================ */
+
+:root {
+  /* 展示级 - Display Level */
+  --typography-display-2xl: 
+    var(--font-weight-medium) 
+    var(--font-size-display-2xl) / 
+    var(--line-height-display) 
+    var(--font-family-display);
+  
+  --typography-display-xl: 
+    var(--font-weight-medium) 
+    var(--font-size-display-xl) / 
+    var(--line-height-display) 
+    var(--font-family-display);
+  
+  --typography-display-lg: 
+    var(--font-weight-medium) 
+    var(--font-size-display-lg) / 
+    var(--line-height-display) 
+    var(--font-family-display);
+  
+  --typography-display-md: 
+    var(--font-weight-medium) 
+    var(--font-size-display-md) / 
+    var(--line-height-heading) 
+    var(--font-family-display);
+  
+  --typography-display-sm: 
+    var(--font-weight-medium) 
+    var(--font-size-display-sm) / 
+    var(--line-height-heading) 
+    var(--font-family-display);
+
+  /* 标题级 - Heading Level */
+  --typography-h1: 
+    var(--font-weight-medium) 
+    var(--font-size-h1) / 
+    var(--line-height-heading) 
+    var(--font-family-display);
+  
+  --typography-h2: 
+    var(--font-weight-medium) 
+    var(--font-size-h2) / 
+    var(--line-height-heading) 
+    var(--font-family-display);
+  
+  --typography-h3: 
+    var(--font-weight-medium) 
+    var(--font-size-h3) / 
+    var(--line-height-subheading) 
+    var(--font-family-display);
+  
+  --typography-h4: 
+    var(--font-weight-medium) 
+    var(--font-size-h4) / 
+    var(--line-height-subheading) 
+    var(--font-family-primary);
+  
+  --typography-h5: 
+    var(--font-weight-medium) 
+    var(--font-size-h5) / 
+    var(--line-height-normal) 
+    var(--font-family-primary);
+  
+  --typography-h6: 
+    var(--font-weight-medium) 
+    var(--font-size-h6) / 
+    var(--line-height-normal) 
+    var(--font-family-primary);
+
+  /* 正文级 - Body Level */
+  --typography-body-xl: 
+    var(--font-weight-regular) 
+    var(--font-size-body-lg) / 
+    var(--line-height-body) 
+    var(--font-family-primary);
+  
+  --typography-body-lg: 
+    var(--font-weight-regular) 
+    var(--font-size-body-lg) / 
+    var(--line-height-body) 
+    var(--font-family-primary);
+  
+  --typography-body: 
+    var(--font-weight-regular) 
+    var(--font-size-body) / 
+    var(--line-height-body) 
+    var(--font-family-primary);
+  
+  --typography-body-sm: 
+    var(--font-weight-regular) 
+    var(--font-size-body-sm) / 
+    var(--line-height-normal) 
+    var(--font-family-primary);
+
+  /* 辅助文字级 - Auxiliary Level */
+  --typography-label-lg: 
+    var(--font-weight-medium) 
+    var(--font-size-label) / 
+    var(--line-height-normal) 
+    var(--font-family-primary);
+  
+  --typography-label: 
+    var(--font-weight-medium) 
+    var(--font-size-label) / 
+    var(--line-height-normal) 
+    var(--font-family-primary);
+  
+  --typography-caption: 
+    var(--font-weight-regular) 
+    var(--font-size-caption) / 
+    var(--line-height-caption) 
+    var(--font-family-primary);
+  
+  --typography-overline: 
+    var(--font-weight-semibold) 
+    var(--font-size-overline) / 
+    var(--line-height-normal) 
+    var(--font-family-primary);
+
+  /* 特殊用途 - Special Purpose */
+  --typography-code: 
+    var(--font-weight-regular) 
+    var(--font-size-body-sm) / 
+    var(--line-height-code) 
+    var(--font-family-mono);
+  
+  --typography-code-lg: 
+    var(--font-weight-regular) 
+    var(--font-size-body) / 
+    var(--line-height-code) 
+    var(--font-family-mono);
+  
+  --typography-button: 
+    var(--font-weight-semibold) 
+    var(--font-size-sm) / 
+    var(--line-height-none) 
+    var(--font-family-primary);
+  
+  --typography-button-lg: 
+    var(--font-weight-semibold) 
+    var(--font-size-base) / 
+    var(--line-height-none) 
+    var(--font-family-primary);
+  
+  --typography-nav: 
+    var(--font-weight-medium) 
+    var(--font-size-sm) / 
+    var(--line-height-nav) 
+    var(--font-family-primary);
+  
+  --typography-numeric: 
+    var(--font-weight-medium) 
+    var(--font-size-body) / 
+    var(--line-height-normal) 
+    var(--font-family-numeric);
+}
+
+/* ============================================
+   11. 排版组件类 - Typography Component Classes
+   ============================================ */
+
+/* 展示级样式 */
+.typography-display-2xl,
+.t-display-2xl {
+  font: var(--typography-display-2xl);
+  letter-spacing: var(--letter-spacing-display);
+  font-feature-settings: var(--font-feature-display);
+  text-wrap: balance;
+}
+
+.typography-display-xl,
+.t-display-xl {
+  font: var(--typography-display-xl);
+  letter-spacing: var(--letter-spacing-display);
+  font-feature-settings: var(--font-feature-display);
+  text-wrap: balance;
+}
+
+.typography-display-lg,
+.t-display-lg {
+  font: var(--typography-display-lg);
+  letter-spacing: var(--letter-spacing-display);
+  font-feature-settings: var(--font-feature-display);
+  text-wrap: balance;
+}
+
+.typography-display-md,
+.t-display-md {
+  font: var(--typography-display-md);
+  letter-spacing: var(--letter-spacing-heading);
+  font-feature-settings: var(--font-feature-default);
+  text-wrap: balance;
+}
+
+.typography-display-sm,
+.t-display-sm {
+  font: var(--typography-display-sm);
+  letter-spacing: var(--letter-spacing-heading);
+  font-feature-settings: var(--font-feature-default);
+  text-wrap: balance;
+}
+
+/* 标题级样式 */
+.typography-h1,
+.t-h1 {
+  font: var(--typography-h1);
+  letter-spacing: var(--letter-spacing-heading);
+  font-feature-settings: var(--font-feature-default);
+  text-wrap: balance;
+}
+
+.typography-h2,
+.t-h2 {
+  font: var(--typography-h2);
+  letter-spacing: var(--letter-spacing-heading);
+  font-feature-settings: var(--font-feature-default);
+  text-wrap: balance;
+}
+
+.typography-h3,
+.t-h3 {
+  font: var(--typography-h3);
+  letter-spacing: var(--letter-spacing-subheading);
+  font-feature-settings: var(--font-feature-default);
+  text-wrap: pretty;
+}
+
+.typography-h4,
+.t-h4 {
+  font: var(--typography-h4);
+  letter-spacing: var(--letter-spacing-subheading);
+  font-feature-settings: var(--font-feature-default);
+  text-wrap: pretty;
+}
+
+.typography-h5,
+.t-h5 {
+  font: var(--typography-h5);
+  letter-spacing: var(--letter-spacing-body);
+  font-feature-settings: var(--font-feature-default);
+}
+
+.typography-h6,
+.t-h6 {
+  font: var(--typography-h6);
+  letter-spacing: var(--letter-spacing-body);
+  font-feature-settings: var(--font-feature-default);
+}
+
+/* 正文级样式 */
+.typography-body-xl,
+.t-body-xl {
+  font: var(--typography-body-xl);
+  letter-spacing: var(--letter-spacing-body);
+  font-feature-settings: var(--font-feature-default);
+  text-wrap: pretty;
+}
+
+.typography-body-lg,
+.t-body-lg {
+  font: var(--typography-body-lg);
+  letter-spacing: var(--letter-spacing-body);
+  font-feature-settings: var(--font-feature-default);
+  text-wrap: pretty;
+}
+
+.typography-body,
+.t-body {
+  font: var(--typography-body);
+  letter-spacing: var(--letter-spacing-body);
+  font-feature-settings: var(--font-feature-default);
+  text-wrap: pretty;
+}
+
+.typography-body-sm,
+.t-body-sm {
+  font: var(--typography-body-sm);
+  letter-spacing: var(--letter-spacing-body);
+  font-feature-settings: var(--font-feature-default);
+}
+
+/* 辅助文字样式 */
+.typography-label-lg,
+.t-label-lg {
+  font: var(--typography-label-lg);
+  letter-spacing: var(--letter-spacing-caption);
+  font-feature-settings: var(--font-feature-default);
+}
+
+.typography-label,
+.t-label {
+  font: var(--typography-label);
+  letter-spacing: var(--letter-spacing-caption);
+  font-feature-settings: var(--font-feature-default);
+}
+
+.typography-caption,
+.t-caption {
+  font: var(--typography-caption);
+  letter-spacing: var(--letter-spacing-caption);
+  font-feature-settings: var(--font-feature-default);
+}
+
+.typography-overline,
+.t-overline {
+  font: var(--typography-overline);
+  letter-spacing: var(--letter-spacing-overline);
+  text-transform: uppercase;
+  font-feature-settings: var(--font-feature-default);
+}
+
+/* 特殊用途样式 */
+.typography-code,
+.t-code {
+  font: var(--typography-code);
+  letter-spacing: var(--letter-spacing-body);
+  font-feature-settings: var(--font-feature-code);
+}
+
+.typography-code-lg,
+.t-code-lg {
+  font: var(--typography-code-lg);
+  letter-spacing: var(--letter-spacing-body);
+  font-feature-settings: var(--font-feature-code);
+}
+
+.typography-button,
+.t-button {
+  font: var(--typography-button);
+  letter-spacing: var(--letter-spacing-button);
+  text-transform: none;
+  font-feature-settings: var(--font-feature-default);
+}
+
+.typography-button-lg,
+.t-button-lg {
+  font: var(--typography-button-lg);
+  letter-spacing: var(--letter-spacing-button);
+  font-feature-settings: var(--font-feature-default);
+}
+
+.typography-nav,
+.t-nav {
+  font: var(--typography-nav);
+  letter-spacing: var(--letter-spacing-nav);
+  font-feature-settings: var(--font-feature-default);
+}
+
+.typography-numeric,
+.t-numeric {
+  font: var(--typography-numeric);
+  letter-spacing: var(--letter-spacing-numeric);
+  font-feature-settings: var(--font-feature-numeric);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ============================================
+   12. 语义化HTML元素样式 - Semantic HTML Styles
+   ============================================ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+  color: var(--color-text-primary, #f9fafb);
+  text-wrap: balance;
+  font-feature-settings: var(--font-feature-default);
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  font-family: var(--font-family-display);
+  text-align: center;
+  width: 100%;
+  display: block;
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-subheading);
+}
+
+h4 {
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-subheading);
+}
+
+h5 {
+  font-size: var(--font-size-h5);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-body);
+}
+
+h6 {
+  font-size: var(--font-size-h6);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary, rgba(249, 250, 251, 0.85));
+  letter-spacing: var(--letter-spacing-body);
+}
+
+p {
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  color: var(--color-text-secondary, rgba(249, 250, 251, 0.85));
+  font-feature-settings: var(--font-feature-default);
+  margin: 0;
+}
+
+small {
+  font-size: var(--font-size-sm);
+}
+
+strong, b {
+  font-weight: var(--font-weight-semibold);
+}
+
+em, i {
+  font-style: italic;
+}
+
+code, kbd, samp, pre {
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-code);
+  font-feature-settings: var(--font-feature-code);
+}
+
+code {
+  padding: 0.125em 0.375em;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+}
+
+pre {
+  padding: 1rem 1.25rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  overflow-x: auto;
+}
+
+pre code {
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-size: inherit;
+}
+
+blockquote {
+  margin: 1.5rem 0;
+  padding: 1rem 1.5rem;
+  border-left: 3px solid var(--color-primary-400, #22d3ee);
+  background: rgba(6, 182, 212, 0.05);
+  font-style: italic;
+  color: var(--color-text-secondary, rgba(249, 250, 251, 0.85));
+}
+
+blockquote p {
+  font-size: var(--font-size-body-lg);
+  line-height: var(--line-height-body);
+}
+
+/* ============================================
+   13. 文本工具类 - Text Utility Classes
+   ============================================ */
+
+.text-display { font-family: var(--font-family-display); }
+.text-primary { font-family: var(--font-family-primary); }
+.text-mono { font-family: var(--font-family-mono); }
+.text-chinese { font-family: var(--font-family-chinese); }
+
+.font-thin { font-weight: var(--font-weight-thin); }
+.font-extralight { font-weight: var(--font-weight-extralight); }
+.font-light { font-weight: var(--font-weight-light); }
+.font-regular { font-weight: var(--font-weight-regular); }
+.font-medium { font-weight: var(--font-weight-medium); }
+.font-semibold { font-weight: var(--font-weight-semibold); }
+.font-bold { font-weight: var(--font-weight-bold); }
+.font-extrabold { font-weight: var(--font-weight-extrabold); }
+.font-black { font-weight: var(--font-weight-black); }
+
+.text-2xs { font-size: var(--font-size-2xs); }
+.text-xs { font-size: var(--font-size-xs); }
+.text-sm { font-size: var(--font-size-sm); }
+.text-base { font-size: var(--font-size-base); }
+.text-lg { font-size: var(--font-size-lg); }
+.text-xl { font-size: var(--font-size-xl); }
+.text-2xl { font-size: var(--font-size-2xl); }
+.text-3xl { font-size: var(--font-size-3xl); }
+.text-4xl { font-size: var(--font-size-4xl); }
+.text-5xl { font-size: var(--font-size-5xl); }
+.text-6xl { font-size: var(--font-size-6xl); }
+.text-7xl { font-size: var(--font-size-7xl); }
+.text-8xl { font-size: var(--font-size-8xl); }
+.text-9xl { font-size: var(--font-size-9xl); }
+
+.leading-none { line-height: var(--line-height-none); }
+.leading-tight { line-height: var(--line-height-tight); }
+.leading-snug { line-height: var(--line-height-snug); }
+.leading-normal { line-height: var(--line-height-normal); }
+.leading-relaxed { line-height: var(--line-height-relaxed); }
+.leading-loose { line-height: var(--line-height-loose); }
+
+.tracking-tighter { letter-spacing: var(--letter-spacing-tighter); }
+.tracking-tight { letter-spacing: var(--letter-spacing-tight); }
+.tracking-normal { letter-spacing: var(--letter-spacing-normal); }
+.tracking-wide { letter-spacing: var(--letter-spacing-wide); }
+.tracking-wider { letter-spacing: var(--letter-spacing-wider); }
+.tracking-widest { letter-spacing: var(--letter-spacing-widest); }
+
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+
+.uppercase { text-transform: uppercase; }
+.lowercase { text-transform: lowercase; }
+.capitalize { text-transform: capitalize; }
+.normal-case { text-transform: none; }
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: var(--font-feature-numeric);
+}
+
+.lining-nums {
+  font-variant-numeric: lining-nums;
+}
+
+.oldstyle-nums {
+  font-variant-numeric: oldstyle-nums;
+}
+
+.proportional-nums {
+  font-variant-numeric: proportional-nums;
+}
+
+/* ============================================
+   14. 中文排版优化 - Chinese Typography
+   ============================================ */
+
+:lang(zh),
+:lang(zh-CN),
+:lang(zh-Hans) {
+  --letter-spacing-body: var(--letter-spacing-chinese-body);
+  --letter-spacing-heading: var(--letter-spacing-chinese-heading);
+  --letter-spacing-caption: var(--letter-spacing-chinese-caption);
+}
+
+:lang(zh) h1,
+:lang(zh) h2,
+:lang(zh) h3,
+:lang(zh-CN) h1,
+:lang(zh-CN) h2,
+:lang(zh-CN) h3 {
+  letter-spacing: var(--letter-spacing-chinese-heading);
+}
+
+:lang(zh) p,
+:lang(zh-CN) p {
+  letter-spacing: var(--letter-spacing-chinese-body);
+}
+
+.hanging-punctuation {
+  hanging-punctuation: first last;
+}
+
+.text-justify {
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+/* ============================================
+   15. 字体渲染优化 - Font Rendering
+   ============================================ */
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: var(--font-feature-default);
+  -webkit-font-feature-settings: var(--font-feature-default);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures contextual;
+}
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  html {
+    -webkit-font-smoothing: subpixel-antialiased;
+    -moz-osx-font-smoothing: auto;
+  }
+}
+
+/* ============================================
+   16. 字体加载状态 - Font Loading States
+   ============================================ */
+
+.fonts-loading {
+  font-display: swap;
+}
+
+.fonts-loading * {
+  font-display: swap;
+}
+
+.fonts-loaded {
+  font-display: swap;
+}
+
+.fonts-failed * {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif !important;
+}
+
+/* ============================================
+   17. 响应式调整 - Responsive Adjustments
+   ============================================ */
+
+@media (max-width: 768px) {
+  :root {
+    --font-size-display-2xl: clamp(2rem, 7vw + 0.5rem, 3.5rem);
+    --font-size-display-xl: clamp(1.75rem, 6vw + 0.5rem, 2.75rem);
+    --font-size-display-lg: clamp(1.5rem, 5vw + 0.25rem, 2.25rem);
+    --font-size-h1: clamp(1.75rem, 5vw + 0.25rem, 2.25rem);
+    --font-size-h2: clamp(1.375rem, 4vw + 0.25rem, 1.75rem);
+    --font-size-h3: clamp(1.125rem, 3vw + 0.25rem, 1.375rem);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --font-size-display-2xl: clamp(1.75rem, 8vw + 0.25rem, 2.75rem);
+    --font-size-display-xl: clamp(1.5rem, 7vw + 0.25rem, 2.25rem);
+    --font-size-display-lg: clamp(1.25rem, 6vw + 0.25rem, 1.875rem);
+    --font-size-h1: clamp(1.5rem, 6vw + 0.25rem, 2rem);
+    --font-size-h2: clamp(1.25rem, 5vw + 0.25rem, 1.5rem);
+    --font-size-h3: clamp(1rem, 4vw + 0.25rem, 1.25rem);
+  }
+}
+
+/* ============================================
+   18. 无障碍优化 - Accessibility
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    font-display: swap;
+  }
+}
+
+@media (prefers-contrast: high) {
+  :root {
+    --letter-spacing-body: 0.02em;
+    --letter-spacing-heading: 0.01em;
+  }
+}
+
+/* ============================================
+   19. 打印样式 - Print Styles
+   ============================================ */
+
+@media print {
+  * {
+    font-family: 'Times New Roman', Times, serif !important;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Arial', 'Helvetica', sans-serif !important;
+    font-weight: bold !important;
+  }
+  
+  code, pre {
+    font-family: 'Courier New', Courier, monospace !important;
+  }
+}

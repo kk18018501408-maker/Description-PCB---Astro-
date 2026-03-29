@@ -1,0 +1,100 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SuperNavbar from '../components/SuperNavbar.tsx';
+import Footer from '../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const downloads = [
+  { title: '产品手册', desc: 'HDIPCB产品与服务介绍', type: 'PDF', size: '2.5MB' },
+  { title: '技术规格书', desc: 'PCB制造技术参数', type: 'PDF', size: '1.8MB' },
+  { title: '设计指南', desc: 'PCB设计最佳实践', type: 'PDF', size: '3.2MB' },
+  { title: '质量证书', desc: 'ISO认证证书', type: 'PDF', size: '0.5MB' },
+];
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title="下载中心 - 高密度PCB制造商 | 产品手册与技术文档 | HDIPCB" description="HDIPCB下载中心，提供产品手册、技术文档、资质证书、设计指南等资料下载。获取最新PCB技术资料，助力您的产品设计。" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">下载中心</h1>
+        <p class="hero-subtitle">获取产品手册、技术文档和设计指南</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">可下载资源</h2>
+          <p class="section-subtitle">点击下载所需文档</p>
+        </div>
+        <div class="downloads-grid">
+          {downloads.map((download) => (
+            <div class="download-card">
+              <div class="download-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="12" y1="18" x2="12" y2="12"/>
+                  <polyline points="9 15 12 18 15 15"/>
+                </svg>
+              </div>
+              <h3 class="download-title">{download.title}</h3>
+              <p class="download-desc">{download.desc}</p>
+              <div class="download-meta">
+                <span>{download.type}</span>
+                <span>{download.size}</span>
+              </div>
+              <button class="btn btn-primary">下载</button>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="cta-title">需要更多资料？</h2>
+          <p class="cta-desc">联系我们获取更多技术文档</p>
+          <div class="cta-buttons">
+            <a href="/contact" class="btn btn-primary btn-lg">联系我们</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+</Layout>
+
+<style>
+  .hero { padding: 120px 0 80px; text-align: center; background: linear-gradient(180deg, rgba(5, 10, 18, 0.8) 0%, rgba(5, 10, 18, 0.4) 100%); }
+  .hero-title { font-size: var(--font-size-display); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 1.5rem; }
+  .hero-subtitle { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto; }
+  .downloads-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .downloads-grid { grid-template-columns: repeat(2, 1fr); } }
+  .download-card { padding: 32px 24px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; text-align: center; }
+  .download-icon { color: #10b981; margin-bottom: 16px; }
+  .download-title { font-size: var(--font-size-feature-title); font-weight: var(--font-weight-feature-title); color: #fff; margin: 0 0 8px; }
+  .download-desc { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); margin: 0 0 12px; }
+  .download-meta { display: flex; justify-content: center; gap: 16px; margin-bottom: 16px; font-size: var(--font-size-xs); color: rgba(255, 255, 255, 0.4); }
+  .cta-section { background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 10, 18, 0.8) 100%); }
+  .cta-content { text-align: center; padding: 80px 0; }
+  .cta-title { font-size: var(--font-size-h2); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 16px; }
+  .cta-desc { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); margin-bottom: 32px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 8px; font-size: var(--font-size-body); font-weight: var(--font-weight-medium); transition: all 0.3s ease; cursor: pointer; text-decoration: none; }
+  .btn-primary { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3); }
+  .btn-lg { padding: 16px 32px; font-size: var(--font-size-lg); }
+</style>

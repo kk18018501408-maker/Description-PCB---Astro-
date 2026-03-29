@@ -1,0 +1,71 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SuperNavbar from '../components/SuperNavbar.tsx';
+import Footer from '../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title="使用条款 - 高密度PCB制造商 | HDIPCB" description="HDIPCB使用条款，了解使用本网站和服务的相关条款和条件。" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">使用条款</h1>
+        <p class="hero-subtitle">最后更新：2024年1月</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="content-wrapper">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">1. 条款接受</h2>
+          <p>访问和使用本网站，即表示您接受并同意受本协议条款和规定的约束。</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">2. 使用许可</h2>
+          <p>仅允许临时下载HDIPCB网站上的材料副本，仅供个人非商业性临时查看。</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">3. 免责声明</h2>
+          <p>HDIPCB网站上的材料按"原样"提供。HDIPCB不提供任何明示或暗示的保证。</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">4. 责任限制</h2>
+          <p>在任何情况下，HDIPCB或其供应商均不对因使用或无法使用HDIPCB网站上的材料而产生的任何损害负责。</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">5. 修订</h2>
+          <p>HDIPCB网站上出现的材料可能包含技术、排版或摄影错误。</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">6. 链接</h2>
+          <p>HDIPCB尚未审查其网站链接的所有站点，不对任何此类链接站点的内容负责。</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">7. 修改</h2>
+          <p>HDIPCB可随时修改其网站的服务条款，恕不另行通知。</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">8. 适用法律</h2>
+          <p>这些条款和条件受中国法律管辖并据其解释。</p>
+          
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">9. 联系我们</h2>
+          <p>如果您对这些条款有任何疑问，请通过 legal@hdipcb.com 联系我们。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+</Layout>
+
+<style>
+  .hero { padding: 120px 0 80px; text-align: center; background: linear-gradient(180deg, rgba(5, 10, 18, 0.8) 0%, rgba(5, 10, 18, 0.4) 100%); }
+  .hero-title { font-size: var(--font-size-display); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 1.5rem; }
+  .hero-subtitle { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto; }
+  .content-wrapper { max-width: 800px; margin: 0 auto; }
+  .content-wrapper p { color: rgba(255, 255, 255, 0.7); line-height: 1.8; margin-bottom: 24px; }
+</style>

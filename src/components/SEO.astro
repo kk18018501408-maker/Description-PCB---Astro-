@@ -1,0 +1,277 @@
+---
+interface SEOProps {
+  title: string;
+  description: string;
+  lang?: string;
+  canonicalUrl?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'product';
+  twitterCard?: 'summary' | 'summary_large_image';
+  noindex?: boolean;
+  keywords?: string[];
+  author?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  product?: {
+    name: string;
+    description: string;
+    image?: string;
+    brand?: string;
+    category?: string;
+    price?: string;
+    priceCurrency?: string;
+    availability?: 'InStock' | 'OutOfStock' | 'PreOrder';
+  };
+  breadcrumb?: Array<{
+    name: string;
+    url: string;
+  }>;
+  faq?: Array<{
+    question: string;
+    answer: string;
+  }>;
+}
+
+const {
+  title,
+  description,
+  lang = 'zh',
+  canonicalUrl,
+  ogImage = '/images/og-default.png',
+  ogType = 'website',
+  twitterCard = 'summary_large_image',
+  noindex = false,
+  keywords = [],
+  author,
+  publishedTime,
+  modifiedTime,
+  product,
+  breadcrumb,
+  faq,
+} = Astro.props;
+
+const siteUrl = 'https://www.hdi-pcb.com';
+const fullTitle = title.includes('HDIPCB') ? title : `${title} | HDIPCB`;
+const fullOgImage = ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`;
+const fullCanonicalUrl = canonicalUrl || `${siteUrl}${Astro.url.pathname}`;
+
+const defaultKeywords = [
+  '高密度PCB',
+  'HDI PCB',
+  '任意阶HDI',
+  'SLP类载板',
+  'IC载板',
+  '高密度多层PCB',
+  '电路板制造商',
+  'PCB生产',
+  'PCB制造',
+];
+
+const allKeywords = [...defaultKeywords, ...keywords];
+---
+
+<!-- Primary Meta Tags -->
+<title>{fullTitle}</title>
+<meta name="title" content={fullTitle} />
+<meta name="description" content={description} />
+<meta name="keywords" content={allKeywords.join(', ')} />
+<meta name="author" content={author || 'HDIPCB'} />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+<meta name="googlebot" content={noindex ? 'noindex, nofollow' : 'index, follow, max-video-preview:-1, max-image-preview:large, max-snippet:-1'} />
+
+{canonicalUrl && <link rel="canonical" href={fullCanonicalUrl} />}
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={ogType} />
+<meta property="og:url" content={fullCanonicalUrl} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={fullOgImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+<meta property="og:site_name" content="HDIPCB" />
+<meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
+
+{publishedTime && <meta property="article:published_time" content={publishedTime} />}
+{modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+
+<!-- Twitter -->
+<meta name="twitter:card" content={twitterCard} />
+<meta name="twitter:url" content={fullCanonicalUrl} />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={fullOgImage} />
+<meta name="twitter:image:alt" content={title} />
+<meta name="twitter:site" content="@hdipcb" />
+<meta name="twitter:creator" content="@hdipcb" />
+
+<!-- Article specific (for news/blog) -->
+{ogType === 'article' && publishedTime && (
+  <>
+    <meta property="article:published_time" content={publishedTime} />
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    <meta property="article:author" content={author || 'HDIPCB'} />
+  </>
+)}
+
+<!-- Organization Schema -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "HDIPCB",
+  "alternateName": lang === 'zh' ? '高密度PCB板专家' : 'High-Density PCB Expert',
+  "url": siteUrl,
+  "logo": `${siteUrl}/favicon.svg`,
+  "description": description,
+  "foundingDate": "2010",
+  "numberOfEmployees": {
+    "@type": "QuantitativeValue",
+    "minValue": 500,
+    "maxValue": 1000
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "沙井街道新桥社区新桥工业区",
+    "addressLocality": "深圳市",
+    "addressRegion": "广东省",
+    "postalCode": "518000",
+    "addressCountry": "CN"
+  },
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "telephone": "+86-400-888-8888",
+      "contactType": "sales",
+      "availableLanguage": ["Chinese", "English"],
+      "areaServed": "Worldwide"
+    },
+    {
+      "@type": "ContactPoint",
+      "telephone": "+86-0755-8888-8888",
+      "contactType": "customer service",
+      "availableLanguage": ["Chinese", "English"]
+    }
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/hdipcb",
+    "https://twitter.com/hdipcb"
+  ]
+})} />
+
+<!-- WebSite Schema -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "HDIPCB",
+  "url": siteUrl,
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": `${siteUrl}/search?q={search_term_string}`
+    },
+    "query-input": "required name=search_term_string"
+  }
+})} />
+
+<!-- Breadcrumb Schema -->
+{breadcrumb && breadcrumb.length > 0 && (
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": lang === 'zh' ? '首页' : 'Home',
+        "item": siteUrl
+      },
+      ...breadcrumb.map((item, index) => ({
+        "@type": "ListItem",
+        "position": index + 2,
+        "name": item.name,
+        "item": item.url.startsWith('http') ? item.url : `${siteUrl}${item.url}`
+      }))
+    ]
+  })} />
+)}
+
+<!-- Product Schema -->
+{product && (
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": product.name,
+    "description": product.description,
+    "image": product.image ? (product.image.startsWith('http') ? product.image : `${siteUrl}${product.image}`) : fullOgImage,
+    "brand": {
+      "@type": "Brand",
+      "name": product.brand || "HDIPCB"
+    },
+    "category": product.category || "PCB",
+    "manufacturer": {
+      "@type": "Organization",
+      "name": "HDIPCB"
+    },
+    ...(product.price && {
+      "offers": {
+        "@type": "Offer",
+        "url": fullCanonicalUrl,
+        "priceCurrency": product.priceCurrency || "CNY",
+        "price": product.price,
+        "availability": `https://schema.org/${product.availability || 'InStock'}`,
+        "seller": {
+          "@type": "Organization",
+          "name": "HDIPCB"
+        }
+      }
+    })
+  })} />
+)}
+
+<!-- FAQ Schema -->
+{faq && faq.length > 0 && (
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faq.map(item => ({
+      "@type": "Question",
+      "name": item.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.answer
+      }
+    }))
+  })} />
+)}
+
+<!-- LocalBusiness Schema -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${siteUrl}/#business`,
+  "name": "HDIPCB 深圳总部",
+  "image": `${siteUrl}/favicon.svg`,
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "沙井街道新桥社区新桥工业区",
+    "addressLocality": "深圳市宝安区",
+    "addressRegion": "广东省",
+    "postalCode": "518000",
+    "addressCountry": "CN"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 22.7438,
+    "longitude": 113.8235
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "08:00",
+    "closes": "18:00"
+  },
+  "telephone": "+86-400-888-8888"
+})} />

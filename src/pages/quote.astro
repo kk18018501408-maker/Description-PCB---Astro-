@@ -1,0 +1,381 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SuperNavbar from '../components/SuperNavbar.tsx';
+import Footer from '../components/Footer.tsx';
+import { useTranslations, languages, defaultLang, getAlternateLocales } from '../i18n';
+
+const lang = 'zh';
+const t = useTranslations(lang);
+const currentPath = '/quote';
+const alternateLocales = getAlternateLocales(currentPath, lang);
+
+const productTypes = [
+  { value: 'hdi', label: 'HDI高密度互连板' },
+  { value: 'any-layer-hdi', label: '任意阶HDI板' },
+  { value: 'slp', label: 'SLP类载板' },
+  { value: 'ic-substrate', label: 'IC载板' },
+  { value: 'multilayer', label: '高密度多层PCB' },
+];
+
+const layers = ['4层', '6层', '8层', '10层', '12层', '16层', '20层', '24层', '32层'];
+const thicknesses = ['0.4mm', '0.6mm', '0.8mm', '1.0mm', '1.2mm', '1.6mm', '2.0mm', '2.4mm', '3.0mm'];
+const copperWeights = ['1/3oz', '1/2oz', '1oz', '2oz', '3oz'];
+const surfaceFinishes = ['HASL', 'HASL无铅', 'ENIG', 'OSP', '沉银', '沉锡', 'ENEPIG'];
+const solderMaskColors = ['绿色', '蓝色', '黑色', '白色', '红色', '黄色'];
+const silkscreenColors = ['白色', '黑色', '黄色'];
+const deliveryTimes = ['24小时加急', '48小时', '3-5天', '5-7天', '7-10天', '10-15天'];
+---
+
+<Layout title={t('quote.title')} description={t('quote.description')} lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title" data-animate>
+          {t('quote.heroTitle')} <span class="hero-title-highlight">{t('quote.heroTitleHighlight')}</span>
+        </h1>
+        <p class="hero-subtitle" data-animate>{t('quote.heroSubtitle')}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="quote-wrapper">
+          <h2>{t('quote.form.title')}</h2>
+          
+          <form class="quote-form">
+            <div class="form-section">
+              <h3>产品规格</h3>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="productType">{t('quote.form.productType')}</label>
+                  <select id="productType" name="productType" required>
+                    <option value="">请选择产品类型</option>
+                    {productTypes.map(pt => (
+                      <option value={pt.value}>{pt.label}</option>
+                    ))}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="layers">{t('quote.form.layers')}</label>
+                  <select id="layers" name="layers" required>
+                    <option value="">请选择层数</option>
+                    {layers.map(l => (
+                      <option value={l}>{l}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="length">长度</label>
+                  <input type="number" id="length" name="length" placeholder="mm" min="1" />
+                </div>
+                <div class="form-group">
+                  <label for="width">宽度</label>
+                  <input type="number" id="width" name="width" placeholder="mm" min="1" />
+                </div>
+                <div class="form-group">
+                  <label for="quantity">{t('quote.form.quantity')}</label>
+                  <input type="number" id="quantity" name="quantity" placeholder="片" min="1" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="thickness">{t('quote.form.thickness')}</label>
+                  <select id="thickness" name="thickness">
+                    <option value="">请选择板厚</option>
+                    {thicknesses.map(t => (
+                      <option value={t}>{t}</option>
+                    ))}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="copperWeight">{t('quote.form.copperWeight')}</label>
+                  <select id="copperWeight" name="copperWeight">
+                    <option value="">请选择铜厚</option>
+                    {copperWeights.map(c => (
+                      <option value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="surfaceFinish">{t('quote.form.surfaceFinish')}</label>
+                  <select id="surfaceFinish" name="surfaceFinish">
+                    <option value="">请选择表面处理</option>
+                    {surfaceFinishes.map(s => (
+                      <option value={s}>{s}</option>
+                    ))}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="solderMask">{t('quote.form.solderMask')}</label>
+                  <select id="solderMask" name="solderMask">
+                    <option value="">请选择阻焊颜色</option>
+                    {solderMaskColors.map(c => (
+                      <option value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="silkscreen">{t('quote.form.silkscreen')}</label>
+                  <select id="silkscreen" name="silkscreen">
+                    <option value="">请选择字符颜色</option>
+                    {silkscreenColors.map(c => (
+                      <option value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="delivery">{t('quote.form.delivery')}</label>
+                  <select id="delivery" name="delivery">
+                    <option value="">请选择交付时间</option>
+                    {deliveryTimes.map(d => (
+                      <option value={d}>{d}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>{t('quote.form.files')}</h3>
+              <div class="file-upload">
+                <input type="file" id="files" name="files" multiple accept=".zip,.rar,.pcb,.brd,.gtl,.gbl" />
+                <div class="file-upload-content">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2"/>
+                    <polyline points="17 8 12 3 7 8" stroke="currentColor" stroke-width="2"/>
+                    <line x1="12" y1="3" x2="12" y2="15" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                  <span>点击或拖拽上传Gerber文件</span>
+                  <p>支持 .zip, .rar, .pcb, .brd, .gtl, .gbl 格式</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h3>{t('quote.form.contact')}</h3>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactName">联系人</label>
+                  <input type="text" id="contactName" name="contactName" required />
+                </div>
+                <div class="form-group">
+                  <label for="contactPhone">联系电话</label>
+                  <input type="tel" id="contactPhone" name="contactPhone" required />
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactEmail">电子邮箱</label>
+                  <input type="email" id="contactEmail" name="contactEmail" required />
+                </div>
+                <div class="form-group">
+                  <label for="contactCompany">公司名称</label>
+                  <input type="text" id="contactCompany" name="contactCompany" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="remarks">备注说明</label>
+                <textarea id="remarks" name="remarks" rows="3" placeholder="请输入特殊要求或备注..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-large btn-full">
+              {t('quote.form.submit')}
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+  
+  {alternateLocales.map(({ lang: l, href }) => (
+    <link rel="alternate" hreflang={l} href={href} />
+  ))}
+</Layout>
+
+<style>
+  .hero {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 0 80px;
+  }
+
+  .hero-content {
+    text-align: center;
+    max-width: 900px;
+    padding: 0 var(--container-padding);
+  }
+
+  .hero-title {
+    font-size: var(--font-size-hero);
+    font-weight: var(--font-weight-normal);
+    color: var(--color-text-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title-highlight {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: var(--font-size-hero-subtitle);
+    color: var(--color-text-secondary);
+  }
+
+  .quote-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .quote-wrapper h2 {
+    font-size: var(--font-size-section);
+    color: var(--color-text-primary);
+    margin-bottom: 2rem;
+    text-align: center;
+  }
+
+  .quote-form {
+    background: rgba(13, 27, 42, 0.6);
+    border: 1px solid rgba(0, 184, 212, 0.15);
+    border-radius: var(--border-radius-xl);
+    padding: 2rem;
+  }
+
+  .form-section {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(0, 184, 212, 0.1);
+  }
+
+  .form-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 1rem;
+  }
+
+  .form-section h3 {
+    font-size: var(--font-size-h4);
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .form-group {
+    margin-bottom: 1rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    background: rgba(5, 10, 18, 0.6);
+    border: 1px solid rgba(0, 184, 212, 0.2);
+    border-radius: var(--border-radius-md);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-content);
+    transition: border-color 0.3s ease;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 80px;
+  }
+
+  .file-upload {
+    position: relative;
+  }
+
+  .file-upload input[type="file"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  .file-upload-content {
+    border: 2px dashed rgba(0, 184, 212, 0.3);
+    border-radius: var(--border-radius-lg);
+    padding: 3rem;
+    text-align: center;
+    transition: border-color 0.3s ease;
+  }
+
+  .file-upload:hover .file-upload-content {
+    border-color: var(--color-primary);
+  }
+
+  .file-upload-content svg {
+    width: 48px;
+    height: 48px;
+    stroke: var(--color-primary);
+    margin-bottom: 1rem;
+  }
+
+  .file-upload-content span {
+    display: block;
+    font-size: var(--font-size-content);
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .file-upload-content p {
+    font-size: var(--font-size-small);
+    color: var(--color-text-secondary);
+  }
+
+  .btn-large {
+    padding: 1rem 2.5rem;
+    font-size: var(--font-size-content);
+  }
+
+  .btn-full {
+    width: 100%;
+  }
+
+  @media (max-width: 768px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

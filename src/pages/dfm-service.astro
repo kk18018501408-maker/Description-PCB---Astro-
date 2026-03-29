@@ -1,0 +1,119 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SuperNavbar from '../components/SuperNavbar.tsx';
+import Footer from '../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const services = [
+  { title: 'DFM分析', desc: '全面的可制造性设计分析，识别潜在问题', icon: '🔍' },
+  { title: '设计优化', desc: '提供专业建议优化PCB设计，提高生产效率', icon: '⚡' },
+  { title: '成本评估', desc: '准确评估制造成本，帮助您做出明智决策', icon: '💰' },
+  { title: '快速响应', desc: '24小时内提供DFM报告，加速产品上市', icon: '🚀' },
+];
+
+const benefits = [
+  { title: '降低成本', desc: '通过优化设计减少生产成本' },
+  { title: '缩短周期', desc: '提前发现问题，避免返工' },
+  { title: '提高质量', desc: '确保设计符合制造标准' },
+  { title: '专业支持', desc: '经验丰富的工程师团队' },
+];
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title="DFM可制造性设计服务 - 高密度PCB制造商 | HDIPCB" description="HDIPCB提供专业DFM可制造性设计审核服务，帮助客户优化PCB设计，避免生产问题，提高产品良率。免费DFM检查，24小时快速反馈。" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">DFM可制造性设计服务</h1>
+        <p class="hero-subtitle">专业的设计分析服务，确保您的PCB设计可制造、高质量、低成本</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">我们的服务</h2>
+          <p class="section-subtitle">全面的DFM解决方案</p>
+        </div>
+        <div class="services-grid">
+          {services.map((service) => (
+            <div class="service-card">
+              <div class="service-icon">{service.icon}</div>
+              <h3 class="service-title">{service.title}</h3>
+              <p class="service-desc">{service.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">核心优势</h2>
+          <p class="section-subtitle">选择我们的理由</p>
+        </div>
+        <div class="benefits-grid">
+          {benefits.map((benefit) => (
+            <div class="benefit-card">
+              <h3 class="benefit-title">{benefit.title}</h3>
+              <p class="benefit-desc">{benefit.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="cta-title">需要DFM服务？</h2>
+          <p class="cta-desc">上传您的设计文件，获取专业分析报告</p>
+          <div class="cta-buttons">
+            <a href="/contact" class="btn btn-primary btn-lg">联系我们</a>
+            <a href="/quote" class="btn btn-secondary btn-lg">获取报价</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+</Layout>
+
+<style>
+  .hero { padding: 120px 0 80px; text-align: center; background: linear-gradient(180deg, rgba(5, 10, 18, 0.8) 0%, rgba(5, 10, 18, 0.4) 100%); }
+  .hero-title { font-size: var(--font-size-display); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 1.5rem; }
+  .hero-subtitle { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto; }
+  .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+  .service-card { padding: 32px 24px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; text-align: center; }
+  .service-icon { font-size: 48px; margin-bottom: 16px; }
+  .service-title { font-size: var(--font-size-feature-title); font-weight: var(--font-weight-feature-title); color: #fff; margin: 0 0 8px; }
+  .service-desc { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); margin: 0; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .benefits-grid { grid-template-columns: repeat(2, 1fr); } }
+  .benefit-card { padding: 32px 24px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; text-align: center; }
+  .benefit-title { font-size: var(--font-size-feature-title); font-weight: var(--font-weight-feature-title); color: #fff; margin: 0 0 8px; }
+  .benefit-desc { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); margin: 0; }
+  .cta-section { background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 10, 18, 0.8) 100%); }
+  .cta-content { text-align: center; padding: 80px 0; }
+  .cta-title { font-size: var(--font-size-h2); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 16px; }
+  .cta-desc { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); margin-bottom: 32px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 8px; font-size: var(--font-size-body); font-weight: var(--font-weight-medium); transition: all 0.3s ease; cursor: pointer; text-decoration: none; }
+  .btn-primary { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3); }
+  .btn-secondary { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+  .btn-lg { padding: 16px 32px; font-size: var(--font-size-lg); }
+</style>

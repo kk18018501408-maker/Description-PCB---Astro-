@@ -1,0 +1,698 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SuperNavbar from '../../components/SuperNavbar.tsx';
+import Footer from '../../components/Footer.tsx';
+import CustomerService from '../../components/CustomerService.tsx';
+import { useTranslations, languages, defaultLang, getAlternateLocales } from '../../i18n';
+
+const lang = 'en';
+const t = useTranslations(lang);
+const currentPath = '/news';
+const alternateLocales = getAlternateLocales(currentPath, lang);
+
+const categories = ['All', 'Company News', 'Industry News', 'Technical Articles', 'Events'];
+
+const featuredNews = {
+  title: 'IC Substrate Production Line Officially Launched, Annual Output Value Expected to Reach 1 Billion Yuan',
+  excerpt: 'The IC substrate production line with an investment of 500 million yuan has officially launched, marking our official entry into the high-end IC substrate market. This production line uses internationally advanced equipment and can produce high-precision FC-BGA, CSP and other packaging substrates.',
+  date: '2024-12-15',
+  category: 'Company News',
+  views: 2856
+};
+
+const sideNews = [
+  { title: 'Awarded National High-tech Enterprise Certification', date: '2024-10-20', category: 'Awards' },
+  { title: 'Participated in 2024 International PCB Exhibition', date: '2024-08-15', category: 'Events' },
+  { title: 'Signed Strategic Partnership with Leading Smartphone Brand', date: '2024-06-10', category: 'Partnership' }
+];
+
+const newsList = [
+  { title: 'Added 10 HDI Production Lines, Capacity Increased by 30%', date: '2024-04-05', category: 'Capacity Expansion', excerpt: 'To meet market demand, the company added 10 HDI production lines...' },
+  { title: 'Passed IATF16949 Renewal Audit', date: '2024-02-28', category: 'Certification', excerpt: 'The company successfully passed the IATF16949 automotive quality management system renewal audit...' },
+  { title: 'HDI Technology Development Trend Analysis', date: '2024-01-20', category: 'Technical Article', excerpt: 'As electronic products develop towards miniaturization and high performance...' },
+  { title: '5G Communication PCB Design Key Points Analysis', date: '2024-01-15', category: 'Technical Article', excerpt: '5G communication puts higher requirements on PCB...' },
+  { title: '2023 Annual Summary and Recognition Meeting Held', date: '2024-01-10', category: 'Company News', excerpt: 'The company held the 2023 annual summary and recognition meeting...' },
+  { title: 'Automotive Electronics PCB Reliability Design', date: '2023-12-25', category: 'Technical Article', excerpt: 'Automotive electronics have extremely high reliability requirements for PCB...' }
+];
+
+const events = [
+  { day: '15', month: 'March 2025', title: '2025 International Electronic Circuit Exhibition', location: 'Shanghai', desc: 'Company will showcase latest products, Booth: E2-123' },
+  { day: '20', month: 'May 2025', title: 'PCB Technology Seminar', location: 'Shenzhen', desc: 'Sharing latest HDI and SLP technology developments' },
+  { day: '10', month: 'June 2025', title: 'Automotive Electronics PCB Forum', location: 'Guangzhou', desc: 'Discussing automotive PCB development trends' }
+];
+---
+
+<Layout title="News & Updates - High Density PCB Manufacturer | HDIPCB" description="HDIPCB News Center. Stay updated with company news, industry trends, technical articles, and event information. Professional high-density PCB manufacturer." lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero news-hero">
+      <div class="container">
+        <div class="news-hero-content">
+          <h1 data-animate>News & <span>Updates</span></h1>
+          <p class="news-hero-subtitle" data-animate>
+            Stay updated with company news, industry trends, technical articles, and event information
+          </p>
+          <div class="news-categories" data-animate>
+            {categories.map(cat => (
+              <button class={`category-btn ${cat === 'All' ? 'active' : ''}`}>{cat}</button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section news-section">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Featured <span>News</span></h2>
+        </div>
+        <div class="featured-news" data-animate>
+          <div class="featured-main">
+            <div class="featured-image">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <path d="M21 15l-5-5L5 21"/>
+              </svg>
+              <span class="featured-badge">Featured</span>
+            </div>
+            <div class="featured-content">
+              <div class="featured-meta">
+                <span class="meta-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                    <rect x="3" y="4" width="18" height="18" rx="2"/>
+                    <path d="M16 2v4M8 2v4M3 10h18"/>
+                  </svg>
+                  {featuredNews.date}
+                </span>
+                <span class="meta-item">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  {featuredNews.views} views
+                </span>
+                <span class="meta-item">{featuredNews.category}</span>
+              </div>
+              <h3 class="featured-title">
+                <a href="#">{featuredNews.title}</a>
+              </h3>
+              <p class="featured-excerpt">{featuredNews.excerpt}</p>
+              <a href="#" class="btn btn-primary">Read More</a>
+            </div>
+          </div>
+          <div class="featured-side">
+            {sideNews.map(news => (
+              <div class="side-news-card">
+                <div class="side-news-image">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                </div>
+                <div class="side-news-content">
+                  <h4><a href="#">{news.title}</a></h4>
+                  <p>{news.date} · {news.category}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section news-list-section">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Latest <span>Updates</span></h2>
+          <a href="#" class="view-all-link">
+            View All
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+        <div class="news-grid" data-animate>
+          {newsList.map(news => (
+            <div class="news-card">
+              <div class="news-card-image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <path d="M21 15l-5-5L5 21"/>
+                </svg>
+                <span class="news-category-tag">{news.category}</span>
+              </div>
+              <div class="news-card-content">
+                <div class="news-card-meta">
+                  <span>{news.date}</span>
+                </div>
+                <h4 class="news-card-title">
+                  <a href="#">{news.title}</a>
+                </h4>
+                <p class="news-card-excerpt">{news.excerpt}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section events-section">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Upcoming <span>Events</span></h2>
+        </div>
+        <div class="events-grid" data-animate>
+          {events.map(event => (
+            <div class="event-card">
+              <div class="event-date">
+                <div class="event-date-day">{event.day}</div>
+                <div class="event-date-month">{event.month}</div>
+              </div>
+              <div class="event-content">
+                <h4><a href="#">{event.title}</a></h4>
+                <div class="event-location">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                  {event.location}
+                </div>
+                <p class="event-desc">{event.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section newsletter-section">
+      <div class="container">
+        <div class="newsletter-box" data-animate>
+          <h3 class="newsletter-title">Subscribe to Our Newsletter</h3>
+          <p class="newsletter-desc">Get the latest industry updates, technical articles, and company news</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email" class="newsletter-input" />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer lang={lang} />
+  <CustomerService lang={lang} />
+</Layout>
+
+<style>
+  .news-hero {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 0 60px;
+  }
+  
+  .news-hero-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .news-hero-content h1 {
+    font-size: var(--font-size-display);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    color: var(--color-text-primary);
+    margin-bottom: 1.5rem;
+  }
+  
+  .news-hero-content h1 span {
+    color: var(--color-primary);
+  }
+  
+  .news-hero-subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+  
+  .news-categories {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+  
+  .category-btn {
+    padding: 0.75rem 1.5rem;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-full);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .category-btn:hover,
+  .category-btn.active {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-bg-primary);
+  }
+  
+  .featured-news {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+  }
+  
+  .featured-main {
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    overflow: hidden;
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .featured-main:hover {
+    border-color: var(--border-color-hover);
+    transform: translateY(-5px);
+  }
+  
+  .featured-image {
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, rgba(0, 184, 212, 0.1) 0%, rgba(0, 229, 255, 0.05) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .featured-image svg {
+    width: 80px;
+    height: 80px;
+    stroke: var(--color-primary);
+    opacity: 0.5;
+  }
+  
+  .featured-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.5rem 1rem;
+    background: var(--gradient-primary);
+    border-radius: var(--border-radius-full);
+    color: var(--color-bg-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+  
+  .featured-content {
+    padding: 2rem;
+  }
+  
+  .featured-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .meta-item svg {
+    stroke: var(--color-text-secondary);
+  }
+  
+  .featured-title {
+    font-size: var(--font-size-title-2);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+    line-height: var(--line-height-tight);
+  }
+  
+  .featured-title a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .featured-title a:hover {
+    color: var(--color-primary);
+  }
+  
+  .featured-excerpt {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: 1.5rem;
+  }
+  
+  .featured-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .side-news-card {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .side-news-card:hover {
+    border-color: var(--border-color-hover);
+  }
+  
+  .side-news-image {
+    width: 120px;
+    height: 80px;
+    min-width: 120px;
+    background: linear-gradient(135deg, rgba(0, 184, 212, 0.1) 0%, rgba(0, 229, 255, 0.05) 100%);
+    border-radius: var(--border-radius-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .side-news-image svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--color-primary);
+    opacity: 0.5;
+  }
+  
+  .side-news-content h4 {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+    line-height: var(--line-height-tight);
+  }
+  
+  .side-news-content h4 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  .side-news-content h4 a:hover {
+    color: var(--color-primary);
+  }
+  
+  .side-news-content p {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+  }
+  
+  .news-list-section {
+    background: rgba(5, 10, 18, 0.3);
+  }
+  
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  
+  .news-card {
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    overflow: hidden;
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .news-card:hover {
+    border-color: var(--border-color-hover);
+    transform: translateY(-5px);
+  }
+  
+  .news-card-image {
+    aspect-ratio: 16/10;
+    background: linear-gradient(135deg, rgba(0, 184, 212, 0.1) 0%, rgba(0, 229, 255, 0.05) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  
+  .news-card-image svg {
+    width: 48px;
+    height: 48px;
+    stroke: var(--color-primary);
+    opacity: 0.5;
+  }
+  
+  .news-category-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    padding: 0.25rem 0.75rem;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    border-radius: var(--border-radius-full);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xs);
+  }
+  
+  .news-card-content {
+    padding: 1.5rem;
+  }
+  
+  .news-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+  }
+  
+  .news-card-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.75rem;
+    line-height: var(--line-height-tight);
+  }
+  
+  .news-card-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  .news-card-title a:hover {
+    color: var(--color-primary);
+  }
+  
+  .news-card-excerpt {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  
+  .event-card {
+    display: flex;
+    gap: 1.5rem;
+    padding: 2rem;
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .event-card:hover {
+    border-color: var(--border-color-hover);
+  }
+  
+  .event-date {
+    min-width: 80px;
+    text-align: center;
+    padding: 1rem;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: var(--border-radius-medium);
+  }
+  
+  .event-date-day {
+    font-size: var(--font-size-title-1);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    line-height: 1;
+  }
+  
+  .event-date-month {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-top: 0.25rem;
+  }
+  
+  .event-content h4 {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .event-content h4 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  .event-content h4 a:hover {
+    color: var(--color-primary);
+  }
+  
+  .event-location {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: 0.75rem;
+  }
+  
+  .event-location svg {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .event-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+  
+  .newsletter-section {
+    text-align: center;
+  }
+  
+  .newsletter-box {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 3rem;
+    background: linear-gradient(135deg, rgba(0, 184, 212, 0.1) 0%, rgba(0, 229, 255, 0.05) 100%);
+    border: 1px solid rgba(0, 184, 212, 0.2);
+    border-radius: var(--border-radius-large);
+  }
+  
+  .newsletter-title {
+    font-size: var(--font-size-title-2);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+  }
+  
+  .newsletter-desc {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+  }
+  
+  .newsletter-form {
+    display: flex;
+    gap: 1rem;
+    max-width: 450px;
+    margin: 0 auto;
+  }
+  
+  .newsletter-input {
+    flex: 1;
+    padding: 1rem 1.25rem;
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-medium);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-base);
+  }
+  
+  .newsletter-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+  
+  .view-all-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .view-all-link:hover {
+    color: var(--color-text-primary);
+  }
+  
+  .view-all-link svg {
+    width: 16px;
+    height: 16px;
+    transition: transform var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .view-all-link:hover svg {
+    transform: translateX(4px);
+  }
+  
+  @media (max-width: 1024px) {
+    .featured-news {
+      grid-template-columns: 1fr;
+    }
+    
+    .news-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .events-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .news-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .newsletter-form {
+      flex-direction: column;
+    }
+    
+    .event-card {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .event-date {
+      margin: 0 auto;
+    }
+  }
+</style>

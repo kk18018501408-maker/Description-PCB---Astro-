@@ -1,0 +1,227 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import SuperNavbar from '../../../components/SuperNavbar.tsx';
+import Footer from '../../../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../../../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const specs = [
+  { label: 'Layer Range', value: '4-16 layers' },
+  { label: 'Min Trace/Space', value: '3/3mil' },
+  { label: 'Impedance Control', value: '±5%' },
+  { label: 'Material Type', value: 'Medical-grade FR4/Ceramic' },
+  { label: 'Copper Weight', value: '1/3oz-2oz' },
+  { label: 'Surface Finish', value: 'ENIG/ENEPIG/Immersion Silver' },
+  { label: 'Special Process', value: 'Impedance control/Gold fingers' },
+  { label: 'Certification', value: 'ISO13485/IATF16949' },
+];
+
+const applications = [
+  { title: 'Medical Imaging Equipment', desc: 'CT, MRI, ultrasound and other medical imaging equipment PCB', specs: ['High reliability', 'Low noise design', 'Precision signal processing'] },
+  { title: 'Monitoring Equipment', desc: 'ECG monitoring, oximeter and other monitoring equipment PCB', specs: ['Miniaturized design', 'Low power', 'High precision acquisition'] },
+  { title: 'Implantable Devices', desc: 'Pacemakers, neurostimulators and other implantable device PCB', specs: ['Biocompatibility', 'Ultra-miniaturization', 'Long-term reliability'] },
+];
+
+const features = [
+  { title: 'Medical-Grade Quality', icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`, desc: 'ISO13485 medical quality management system compliant for stringent medical requirements' },
+  { title: 'High Reliability Design', icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`, desc: 'Long-term reliability verification ensuring stable medical equipment operation' },
+  { title: 'Precision Signal Processing', icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>`, desc: 'Optimized signal integrity design supporting high-precision medical signal acquisition' },
+  { title: 'Biocompatibility', icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`, desc: 'Materials meet biocompatibility requirements for implantable medical devices' },
+];
+
+const cases = [
+  { title: 'Medical Imaging Equipment Project', client: 'Leading Medical Equipment Manufacturer', product: '12-layer High-Reliability PCB', specs: ['12-layer design', 'Impedance control', 'Low noise design'], result: 'Successfully applied to high-end CT equipment, significantly improved image quality' },
+  { title: 'ECG Monitoring Equipment Project', client: 'Domestic Medical Device Company', product: '6-layer HDI Board', specs: ['6-layer HDI', 'Miniaturized design', 'Low power'], result: 'Achieved equipment miniaturization, 30% power reduction, excellent market response' },
+];
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title="Medical Equipment PCB Solution - High-Density PCB Manufacturer" description="Medical-grade PCB solutions for medical imaging, monitoring equipment, and implantable devices, ISO13485 certified" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+          <span>Healthcare</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-title-highlight">Medical Equipment</span> PCB Solution
+        </h1>
+        <p class="hero-subtitle">
+          Medical-grade PCB solutions for medical imaging, monitoring equipment, and implantable devices<br>
+          ISO13485 certified ensuring medical equipment safety and reliability
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Technical Specifications</h2>
+          <p class="section-subtitle">Medical-grade specifications meeting stringent medical equipment requirements</p>
+        </div>
+        <div class="specs-grid">
+          {specs.map((spec) => (
+            <div class="spec-item">
+              <span class="spec-label">{spec.label}</span>
+              <span class="spec-value">{spec.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Applications</h2>
+          <p class="section-subtitle">Covering all medical equipment application scenarios</p>
+        </div>
+        <div class="applications-grid">
+          {applications.map((app) => (
+            <div class="application-card">
+              <h3 class="application-title">{app.title}</h3>
+              <p class="application-desc">{app.desc}</p>
+              <div class="application-specs">
+                {app.specs.map((s) => (
+                  <span class="spec-tag">{s}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Core Advantages</h2>
+          <p class="section-subtitle">Professional technical team providing reliable PCB solutions for medical equipment</p>
+        </div>
+        <div class="features-grid">
+          {features.map((feature) => (
+            <div class="feature-card">
+              <div class="feature-icon" set:html={feature.icon} />
+              <h3 class="feature-title">{feature.title}</h3>
+              <p class="feature-desc">{feature.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Success Stories</h2>
+          <p class="section-subtitle">Providing PCB solutions for leading medical equipment companies</p>
+        </div>
+        <div class="cases-grid">
+          {cases.map((c) => (
+            <div class="case-card">
+              <div class="case-header">
+                <h3 class="case-title">{c.title}</h3>
+                <span class="case-client">{c.client}</span>
+              </div>
+              <div class="case-body">
+                <div class="case-item">
+                  <span class="case-label">Product</span>
+                  <span class="case-value">{c.product}</span>
+                </div>
+                <div class="case-specs">
+                  {c.specs.map((s) => (
+                    <span class="spec-tag">{s}</span>
+                  ))}
+                </div>
+                <p class="case-result">{c.result}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="cta-title">Need Medical Equipment PCB Solutions?</h2>
+          <p class="cta-desc">Our technical team is ready to provide professional support</p>
+          <div class="cta-buttons">
+            <a href="/en/contact" class="btn btn-primary btn-lg">Contact Us</a>
+            <a href="/en/quote" class="btn btn-secondary btn-lg">Get Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+</Layout>
+
+<style>
+  .hero { padding: 120px 0 80px; text-align: center; background: linear-gradient(180deg, rgba(5, 10, 18, 0.8) 0%, rgba(5, 10, 18, 0.4) 100%); }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 20px; color: #34d399; font-size: var(--font-size-sm); margin-bottom: 24px; }
+  .hero-title { font-size: var(--font-size-display); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 1.5rem; line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-tight); }
+  .hero-title-highlight { background: linear-gradient(135deg, #10b981 0%, #059669 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-subtitle { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto; line-height: 1.8; }
+  .specs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 768px) { .specs-grid { grid-template-columns: repeat(2, 1fr); } }
+  .spec-item { display: flex; flex-direction: column; padding: 20px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px; }
+  .spec-label { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.5); margin-bottom: 8px; }
+  .spec-value { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: #fff; }
+  .applications-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .applications-grid { grid-template-columns: 1fr; } }
+  .application-card { padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; transition: all 0.3s ease; }
+  .application-card:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); }
+  .application-title { font-size: var(--font-size-card-title); font-weight: var(--font-weight-card-title); color: #fff; margin: 0 0 12px; }
+  .application-desc { font-size: var(--font-size-body); color: rgba(255, 255, 255, 0.6); margin: 0 0 16px; }
+  .application-specs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .spec-tag { display: inline-flex; padding: 4px 10px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 4px; font-size: var(--font-size-xs); color: #34d399; }
+  .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+  .feature-card { padding: 32px 24px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; text-align: center; transition: all 0.3s ease; }
+  .feature-card:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); transform: translateY(-4px); }
+  .feature-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: #10b981; }
+  .feature-title { font-size: var(--font-size-feature-title); font-weight: var(--font-weight-feature-title); color: #fff; margin: 0 0 8px; }
+  .feature-desc { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); margin: 0; line-height: 1.6; }
+  .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .cases-grid { grid-template-columns: 1fr; } }
+  .case-card { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; overflow: hidden; }
+  .case-header { padding: 24px; background: rgba(16, 185, 129, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+  .case-title { font-size: var(--font-size-card-title); font-weight: var(--font-weight-card-title); color: #fff; margin: 0 0 8px; }
+  .case-client { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.5); }
+  .case-body { padding: 24px; }
+  .case-item { display: flex; justify-content: space-between; margin-bottom: 16px; }
+  .case-label { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.5); }
+  .case-value { font-size: var(--font-size-sm); color: #fff; font-weight: var(--font-weight-medium); }
+  .case-specs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .case-result { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.7); margin: 0; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+  .cta-section { padding: 80px 0; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.1) 100%); }
+  .cta-content { text-align: center; }
+  .cta-title { font-size: var(--font-size-h2); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 12px; }
+  .cta-desc { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); margin-bottom: 32px; }
+  .cta-buttons { display: flex; justify-content: center; gap: 16px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 28px; border-radius: 8px; font-weight: var(--font-weight-medium); text-decoration: none; transition: all 0.3s ease; }
+  .btn-lg { padding: 16px 36px; font-size: var(--font-size-lg); }
+  .btn-primary { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3); }
+  .btn-secondary { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.25); }
+  .section-header { text-align: center; margin-bottom: 48px; }
+  .section-title { font-size: var(--font-size-h2); font-weight: var(--font-weight-medium); color: #fff; margin: 0 0 12px; }
+  .section-subtitle { font-size: var(--font-size-body); color: rgba(255, 255, 255, 0.6); margin: 0; text-align: center; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  .section { padding: 80px 0; }
+</style>

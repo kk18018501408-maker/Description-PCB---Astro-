@@ -1,0 +1,574 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SuperNavbar from '../../components/SuperNavbar.tsx';
+import Footer from '../../components/Footer.tsx';
+import CustomerService from '../../components/CustomerService.tsx';
+import { useTranslations, languages, defaultLang, getAlternateLocales } from '../../i18n';
+
+const lang = 'en';
+const t = useTranslations(lang);
+const currentPath = '/quality-assurance';
+const alternateLocales = getAlternateLocales(currentPath, lang);
+
+const certifications = [
+  { name: 'ISO 9001', desc: 'Quality Management', year: '2010' },
+  { name: 'ISO 14001', desc: 'Environmental Management', year: '2012' },
+  { name: 'IATF 16949', desc: 'Automotive Quality', year: '2016' },
+  { name: 'UL Certification', desc: 'Product Safety', year: '2013' },
+  { name: 'IPC-A-610', desc: 'Assembly Standard', year: '2014' },
+  { name: 'CQC Certification', desc: 'China Quality', year: '2011' }
+];
+
+const processNodes = [
+  { title: 'Incoming Inspection', desc: 'IQC full material check', icon: 'incoming' },
+  { title: 'Process Inspection', desc: 'IPQC online monitoring', icon: 'process' },
+  { title: 'Final Inspection', desc: 'FQC full product check', icon: 'final' },
+  { title: 'Reliability Testing', desc: 'Environment & life tests', icon: 'reliability' },
+  { title: 'Outgoing Inspection', desc: 'OQC final gate', icon: 'outgoing' }
+];
+
+const qcItems = [
+  {
+    title: 'Incoming Quality Control (IQC)',
+    items: ['Board thickness measurement', 'Copper thickness testing', 'Dielectric constant test', 'Glass transition test', 'Flammability test']
+  },
+  {
+    title: 'Process Quality Control (IPQC)',
+    items: ['Drilling precision check', 'Circuit precision check', 'Impedance testing', 'AOI automatic inspection', 'X-ray inspection']
+  },
+  {
+    title: 'Final Quality Control (FQC)',
+    items: ['Visual inspection', 'Dimension measurement', 'Electrical testing', 'Functional testing', 'Reliability sampling']
+  }
+];
+
+const equipment = [
+  { name: 'AOI Equipment', desc: 'Automatic optical inspection' },
+  { name: 'X-ray Inspector', desc: 'Internal structure inspection' },
+  { name: 'Impedance Tester', desc: 'High-frequency impedance test' },
+  { name: 'Metallographic Microscope', desc: 'Cross-section analysis' },
+  { name: 'Temperature Chamber', desc: 'Environmental testing' },
+  { name: 'Salt Spray Tester', desc: 'Corrosion resistance test' },
+  { name: 'ICT Tester', desc: 'Electrical function test' },
+  { name: 'Flying Probe Tester', desc: 'High-precision electrical test' }
+];
+
+const stats = [
+  { value: '99.5%', label: 'Product Yield' },
+  { value: '0.1%', label: 'Customer Complaint Rate' },
+  { value: '100%', label: 'Outgoing Inspection' },
+  { value: '24h', label: 'Issue Response' }
+];
+---
+
+<Layout title="Quality Assurance - High Density PCB Manufacturer | HDIPCB" description="HDIPCB quality assurance system introduction. Full process quality control from incoming inspection to final delivery. ISO9001/14001/IATF16949 certified with 99.5% product yield." lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero quality-hero">
+      <div class="container">
+        <div class="quality-hero-content">
+          <h1 data-animate>
+            <span>Quality Assurance</span> System
+          </h1>
+          <p class="quality-hero-desc" data-animate>
+            Full process quality control from raw materials to final delivery, ensuring every PCB meets the highest quality standards
+          </p>
+          <div class="quality-hero-stats" data-animate>
+            {stats.map(stat => (
+              <div class="quality-hero-stat">
+                <div class="quality-hero-stat-value">{stat.value}</div>
+                <div class="quality-hero-stat-label">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section certifications-section">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Certifications & <span class="highlight">Accreditations</span></h2>
+          <p class="section-subtitle">International authoritative certifications, quality you can trust</p>
+        </div>
+        <div class="certifications-grid" data-animate>
+          {certifications.map(cert => (
+            <div class="certification-card">
+              <div class="certification-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <div class="certification-name">{cert.name}</div>
+              <div class="certification-desc">{cert.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Quality Control <span class="highlight">Process</span></h2>
+          <p class="section-subtitle">Five checkpoints, layer by layer verification</p>
+        </div>
+        <div class="process-flow" data-animate>
+          {processNodes.map(node => (
+            <div class="process-node">
+              <div class="process-node-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                  <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+              </div>
+              <h4 class="process-node-title">{node.title}</h4>
+              <p class="process-node-desc">{node.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section qc-section">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Quality Inspection <span class="highlight">Items</span></h2>
+          <p class="section-subtitle">Comprehensive coverage, ensuring quality</p>
+        </div>
+        <div class="qc-grid" data-animate>
+          {qcItems.map(qc => (
+            <div class="qc-card">
+              <div class="qc-header">
+                <div class="qc-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 11l3 3L22 4"/>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                  </svg>
+                </div>
+                <h3 class="qc-title">{qc.title}</h3>
+              </div>
+              <div class="qc-items">
+                {qc.items.map(item => (
+                  <div class="qc-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section equipment-section">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Inspection <span class="highlight">Equipment</span></h2>
+          <p class="section-subtitle">Advanced equipment, precise inspection</p>
+        </div>
+        <div class="equipment-grid" data-animate>
+          {equipment.map(eq => (
+            <div class="equipment-card">
+              <div class="equipment-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <path d="M8 21h8M12 17v4"/>
+                </svg>
+              </div>
+              <div class="equipment-name">{eq.name}</div>
+              <div class="equipment-desc">{eq.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box" data-animate>
+          <h2 class="cta-title">Quality Commitment</h2>
+          <p class="cta-desc">We promise: every PCB undergoes rigorous testing to ensure compliance with the highest quality standards</p>
+          <div class="cta-buttons">
+            <a href="/quote" class="btn btn-primary btn-lg">Get Quote</a>
+            <a href="/contact" class="btn btn-secondary btn-lg">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer lang={lang} />
+  <CustomerService lang={lang} />
+</Layout>
+
+<style>
+  .quality-hero {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 0 80px;
+  }
+  
+  .quality-hero-content {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .quality-hero-content h1 {
+    font-size: var(--font-size-display);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    line-height: var(--line-height-tight);
+    margin-bottom: 1.5rem;
+  }
+  
+  .quality-hero-content h1 span {
+    color: var(--color-primary);
+  }
+  
+  .quality-hero-desc {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: 3rem;
+  }
+  
+  .quality-hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+  }
+  
+  .quality-hero-stat {
+    text-align: center;
+  }
+  
+  .quality-hero-stat-value {
+    font-size: var(--font-size-display);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  
+  .quality-hero-stat-label {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+  }
+  
+  .certifications-section {
+    background: rgba(5, 10, 18, 0.3);
+  }
+  
+  .certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .certification-card {
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    padding: 2rem 1rem;
+    text-align: center;
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .certification-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-5px);
+  }
+  
+  .certification-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1rem;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .certification-icon svg {
+    width: 32px;
+    height: 32px;
+    color: var(--color-primary);
+  }
+  
+  .certification-name {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.25rem;
+  }
+  
+  .certification-desc {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+  }
+  
+  .process-flow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  .process-flow::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 80px;
+    right: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-primary), rgba(0, 184, 212, 0.3));
+  }
+  
+  .process-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    flex: 1;
+    max-width: 200px;
+  }
+  
+  .process-node-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gradient-card);
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .process-node-icon svg {
+    width: 36px;
+    height: 36px;
+    color: var(--color-primary);
+  }
+  
+  .process-node-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .process-node-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .qc-section {
+    background: rgba(5, 10, 18, 0.3);
+  }
+  
+  .qc-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  
+  .qc-card {
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    padding: 2rem;
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .qc-card:hover {
+    border-color: var(--border-color-hover);
+    transform: translateY(-5px);
+  }
+  
+  .qc-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .qc-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .qc-icon svg {
+    width: 24px;
+    height: 24px;
+    color: var(--color-primary);
+  }
+  
+  .qc-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+  }
+  
+  .qc-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .qc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .qc-item svg {
+    width: 18px;
+    height: 18px;
+    color: var(--color-success);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  
+  .equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .equipment-card {
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .equipment-card:hover {
+    border-color: var(--border-color-hover);
+  }
+  
+  .equipment-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 1rem;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .equipment-icon svg {
+    width: 28px;
+    height: 28px;
+    color: var(--color-primary);
+  }
+  
+  .equipment-name {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.25rem;
+  }
+  
+  .equipment-desc {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+  }
+  
+  .cta-section {
+    text-align: center;
+  }
+  
+  .cta-box {
+    background: linear-gradient(135deg, rgba(0, 184, 212, 0.1) 0%, rgba(0, 112, 243, 0.05) 100%);
+    border: 1px solid rgba(0, 184, 212, 0.2);
+    border-radius: var(--border-radius-large);
+    padding: 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .cta-title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-normal);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+  }
+  
+  .cta-desc {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+  }
+  
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+  
+  @media (max-width: 1024px) {
+    .certifications-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .qc-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .equipment-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .certifications-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .process-flow {
+      flex-direction: column;
+      gap: 2rem;
+    }
+    
+    .process-flow::before {
+      display: none;
+    }
+    
+    .equipment-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>

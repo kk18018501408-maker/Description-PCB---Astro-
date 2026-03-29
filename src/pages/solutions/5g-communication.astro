@@ -1,0 +1,219 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SuperNavbar from '../../components/SuperNavbar.tsx';
+import Footer from '../../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const specs = [
+  { label: '层数范围', value: '8-24层' },
+  { label: '最小线宽线距', value: '3/3mil' },
+  { label: '阻抗控制', value: '±5%' },
+  { label: '频率范围', value: 'DC-40GHz' },
+  { label: '板材类型', value: 'ROGERS/PTFE/Megtron' },
+  { label: '介质损耗', value: 'Df≤0.002' },
+  { label: '表面处理', value: 'ENIG/ENEPIG/沉银' },
+  { label: '特殊工艺', value: '背钻/混压/阻抗匹配' },
+];
+
+const applications = [
+];
+
+const features = [
+  { title: '高频材料应用', icon: ``, desc: '采用ROGERS、PTFE等高频材料，支持毫米波频段应用' },
+  { title: '低损耗设计', icon: ``, desc: '优化传输线设计，降低信号损耗，提升传输效率' },
+  { title: '高精度阻抗', icon: ``, desc: '阻抗控制精度±5%，确保高频信号传输质量' },
+  { title: '混压工艺', icon: ``, desc: 'FR4与高频材料混压，优化成本与性能平衡' },
+];
+
+const cases = [
+  { title: '某通信设备商5G基站项目', client: '知名通信设备厂商', product: '16层高频PCB', specs: [], result: '支持Sub-6GHz频段，成功应用于5G宏基站量产' },
+  { title: '某终端厂商5G手机项目', client: '知名手机品牌', product: '10层HDI板', specs: [], result: '实现5G手机主板小型化，支持客户旗舰机型量产' },
+];
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title="5G通信PCB解决方案 - 高密度PCB制造商" description="为5G基站、终端设备提供高频高速PCB解决方案" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+          <span>通信设备</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-title-highlight">5G通信</span>PCB解决方案
+        </h1>
+        <p class="hero-subtitle">
+          为5G基站、终端设备提供高频高速PCB解决方案<br>
+          符合ISO13485认证，确保医疗设备安全可靠
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">技术规格</h2>
+          <p class="section-subtitle">满足严苛医疗设备要求的技术规格</p>
+        </div>
+        <div class="specs-grid">
+          {specs.map((spec) => (
+            <div class="spec-item">
+              <span class="spec-label">{spec.label}</span>
+              <span class="spec-value">{spec.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">应用场景</h2>
+          <p class="section-subtitle">覆盖医疗设备全场景应用需求</p>
+        </div>
+        <div class="applications-grid">
+          {applications.map((app) => (
+            <div class="application-card">
+              <h3 class="application-title">{app.title}</h3>
+              <p class="application-desc">{app.desc}</p>
+              <div class="application-specs">
+                {app.specs.map((s) => (
+                  <span class="spec-tag">{s}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">核心优势</h2>
+          <p class="section-subtitle">专业技术团队为医疗设备提供可靠PCB解决方案</p>
+        </div>
+        <div class="features-grid">
+          {features.map((feature) => (
+            <div class="feature-card">
+              <div class="feature-icon" set:html={feature.icon} />
+              <h3 class="feature-title">{feature.title}</h3>
+              <p class="feature-desc">{feature.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">成功案例</h2>
+          <p class="section-subtitle">为知名医疗设备企业提供PCB解决方案</p>
+        </div>
+        <div class="cases-grid">
+          {cases.map((c) => (
+            <div class="case-card">
+              <div class="case-header">
+                <h3 class="case-title">{c.title}</h3>
+                <span class="case-client">{c.client}</span>
+              </div>
+              <div class="case-body">
+                <div class="case-item">
+                  <span class="case-label">产品</span>
+                  <span class="case-value">{c.product}</span>
+                </div>
+                <div class="case-specs">
+                  {c.specs.map((s) => (
+                    <span class="spec-tag">{s}</span>
+                  ))}
+                </div>
+                <p class="case-result">{c.result}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="cta-title"></h2>
+          <p class="cta-desc"></p>
+          <div class="cta-buttons">
+            <a href="/contact" class="btn btn-primary btn-lg">联系我们</a>
+            <a href="/quote" class="btn btn-secondary btn-lg">获取报价</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+</Layout>
+
+<style>
+  .hero { padding: 120px 0 80px; text-align: center; background: linear-gradient(180deg, rgba(5, 10, 18, 0.8) 0%, rgba(5, 10, 18, 0.4) 100%); }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 20px; color: #34d399; font-size: var(--font-size-sm); margin-bottom: 24px; }
+  .hero-title { font-size: var(--font-size-display); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 1.5rem; line-height: var(--line-height-tight); letter-spacing: var(--letter-spacing-tight); }
+  .hero-title-highlight { background: linear-gradient(135deg, #10b981 0%, #059669 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero-subtitle { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto; line-height: 1.8; }
+  .specs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 768px) { .specs-grid { grid-template-columns: repeat(2, 1fr); } }
+  .spec-item { display: flex; flex-direction: column; padding: 20px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 12px; }
+  .spec-label { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.5); margin-bottom: 8px; }
+  .spec-value { font-size: var(--font-size-lg); font-weight: var(--font-weight-semibold); color: #fff; }
+  .applications-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .applications-grid { grid-template-columns: 1fr; } }
+  .application-card { padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; transition: all 0.3s ease; }
+  .application-card:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); }
+  .application-title { font-size: var(--font-size-card-title); font-weight: var(--font-weight-card-title); color: #fff; margin: 0 0 12px; }
+  .application-desc { font-size: var(--font-size-body); color: rgba(255, 255, 255, 0.6); margin: 0 0 16px; }
+  .application-specs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .spec-tag { display: inline-flex; padding: 4px 10px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.2); border-radius: 4px; font-size: var(--font-size-xs); color: #34d399; }
+  .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+  .feature-card { padding: 32px 24px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; text-align: center; transition: all 0.3s ease; }
+  .feature-card:hover { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.1); transform: translateY(-4px); }
+  .feature-icon { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: #10b981; }
+  .feature-title { font-size: var(--font-size-feature-title); font-weight: var(--font-weight-feature-title); color: #fff; margin: 0 0 8px; }
+  .feature-desc { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); margin: 0; line-height: 1.6; }
+  .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .cases-grid { grid-template-columns: 1fr; } }
+  .case-card { padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; }
+  .case-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+  .case-title { font-size: var(--font-size-card-title); font-weight: var(--font-weight-card-title); color: #fff; margin: 0; }
+  .case-client { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.5); }
+  .case-body { display: flex; flex-direction: column; gap: 16px; }
+  .case-item { display: flex; flex-direction: column; gap: 4px; }
+  .case-label { font-size: var(--font-size-xs); color: rgba(255, 255, 255, 0.4); }
+  .case-value { font-size: var(--font-size-body); color: #fff; }
+  .case-specs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .case-result { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); margin: 0; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.05); }
+  .cta-section { background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 10, 18, 0.8) 100%); }
+  .cta-content { text-align: center; padding: 80px 0; }
+  .cta-title { font-size: var(--font-size-h2); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 16px; }
+  .cta-desc { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); margin-bottom: 32px; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 8px; font-size: var(--font-size-body); font-weight: var(--font-weight-medium); transition: all 0.3s ease; cursor: pointer; text-decoration: none; }
+  .btn-primary { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3); }
+  .btn-secondary { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); color: #fff; }
+  .btn-secondary:hover { background: rgba(255, 255, 255, 0.1); }
+  .btn-lg { padding: 16px 32px; font-size: var(--font-size-lg); }
+</style>

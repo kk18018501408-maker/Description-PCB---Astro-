@@ -1,0 +1,348 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SuperNavbar from '../../components/SuperNavbar.tsx';
+import Footer from '../../components/Footer.tsx';
+import { useTranslations, languages, defaultLang, getAlternateLocales } from '../../i18n';
+
+const lang = 'en';
+const t = useTranslations(lang);
+const currentPath = '/technology';
+const alternateLocales = getAlternateLocales(currentPath, lang);
+
+const technologies = [
+  {
+    title: 'HDI Technology',
+    desc: 'High-density interconnect technology for higher routing density',
+    features: ['Micro-blind via', 'Any-layer interconnect', 'Laser drilling', 'Via fill plating'],
+  },
+  {
+    title: 'mSAP/SAP Process',
+    desc: 'Semi-additive process for ultra-fine lines',
+    features: ['Trace/Space 20/20μm', 'High-precision pattern transfer', 'Uniform plating', 'Fine etching'],
+  },
+  {
+    title: 'Impedance Control',
+    desc: 'Precise impedance control for signal integrity',
+    features: ['Single-ended impedance', 'Differential impedance', '±5% accuracy', 'Simulation verification'],
+  },
+  {
+    title: 'Surface Finish',
+    desc: 'Multiple surface finish options for various applications',
+    features: ['ENIG/ENEPIG', 'OSP', 'HASL', 'Immersion Silver/Gold'],
+  },
+];
+
+const capabilities = [
+  { label: 'Min Trace Width', value: '10μm' },
+  { label: 'Min Hole Size', value: '0.05mm' },
+  { label: 'Max Layers', value: '32' },
+  { label: 'Max Size', value: '800mm×600mm' },
+  { label: 'Impedance Accuracy', value: '±5%' },
+  { label: 'Monthly Capacity', value: '100k㎡' },
+];
+
+const certifications = [
+  { name: 'ISO 9001', desc: 'Quality Management System' },
+  { name: 'ISO 14001', desc: 'Environmental Management' },
+  { name: 'IATF 16949', desc: 'Automotive Quality Standard' },
+  { name: 'UL Certified', desc: 'Product Safety Certification' },
+];
+---
+
+<Layout title={`${t('nav.technology')} - ${t('home.title')}`} description="High-density PCB manufacturing technology capabilities including HDI technology, mSAP/SAP process, and impedance control" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title" data-animate>
+          {t('nav.technology')}
+        </h1>
+        <p class="hero-subtitle" data-animate>Advanced manufacturing technology for high-quality PCB products</p>
+      </div>
+    </section>
+
+    <section class="section capabilities-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Core Capabilities</h2>
+        </div>
+        <div class="capabilities-grid">
+          {capabilities.map((cap) => (
+            <div class="capability-item" data-animate>
+              <span class="capability-value">{cap.value}</span>
+              <span class="capability-label">{cap.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section technologies-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Core Technologies</h2>
+        </div>
+        <div class="technologies-grid">
+          {technologies.map((tech) => (
+            <div class="technology-card" data-animate>
+              <h3>{tech.title}</h3>
+              <p class="technology-desc">{tech.desc}</p>
+              <ul class="technology-features">
+                {tech.features.map((feature) => (
+                  <li>
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <polyline points="20 6 9 17 4 12" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section certifications-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Certifications</h2>
+        </div>
+        <div class="certifications-grid">
+          {certifications.map((cert) => (
+            <div class="certification-card" data-animate>
+              <div class="certification-badge">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="8" r="6" stroke="currentColor" stroke-width="2"/>
+                  <path d="M9 14l-2 8 5-3 5 3-2-8" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <h4>{cert.name}</h4>
+              <p>{cert.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Need More Technical Details?</h2>
+          <p>Our technical team is ready to provide professional support</p>
+          <div class="cta-buttons">
+            <a href="/en/contact" class="btn btn-primary">Contact Us</a>
+            <a href="/en/quote" class="btn btn-secondary">Get Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+  
+  {alternateLocales.map(({ lang: l, href }) => (
+    <link rel="alternate" hreflang={l} href={href} />
+  ))}
+</Layout>
+
+<style>
+  .hero {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 0 80px;
+    background: linear-gradient(135deg, rgba(13, 27, 42, 0.95) 0%, rgba(8, 13, 32, 0.98) 100%);
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(0, 184, 212, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 30%, rgba(0, 229, 255, 0.08) 0%, transparent 40%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 var(--container-padding);
+  }
+
+  .hero-title {
+    font-size: var(--font-size-hero);
+    font-weight: var(--font-weight-normal);
+    color: var(--color-text-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: var(--font-size-hero-subtitle);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-wide);
+  }
+
+  .capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .capability-item {
+    background: rgba(13, 27, 42, 0.6);
+    border: 1px solid rgba(0, 184, 212, 0.15);
+    border-radius: var(--border-radius-xl);
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .capability-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .capability-label {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+  }
+
+  .technologies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .technology-card {
+    background: rgba(13, 27, 42, 0.6);
+    border: 1px solid rgba(0, 184, 212, 0.15);
+    border-radius: var(--border-radius-xl);
+    padding: 2rem;
+  }
+
+  .technology-card h3 {
+    font-size: var(--font-size-h3);
+    color: var(--color-text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .technology-desc {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+  }
+
+  .technology-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .technology-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+    padding: 0.5rem 0;
+  }
+
+  .technology-features li svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .certifications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .certification-card {
+    background: rgba(13, 27, 42, 0.6);
+    border: 1px solid rgba(0, 184, 212, 0.15);
+    border-radius: var(--border-radius-xl);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .certification-badge {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+  }
+
+  .certification-badge svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--color-primary);
+  }
+
+  .certification-card h4 {
+    font-size: var(--font-size-h4);
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .certification-card p {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+  }
+
+  .cta-section {
+    background: linear-gradient(135deg, rgba(0, 184, 212, 0.05) 0%, rgba(0, 229, 255, 0.02) 100%);
+  }
+
+  .cta-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-content h2 {
+    font-size: var(--font-size-section);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .cta-content p {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(0, 184, 212, 0.1);
+  }
+</style>

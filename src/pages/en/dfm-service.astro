@@ -1,0 +1,496 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SuperNavbar from '../../components/SuperNavbar.tsx';
+import Footer from '../../components/Footer.tsx';
+import CustomerService from '../../components/CustomerService.tsx';
+import { useTranslations, languages, defaultLang, getAlternateLocales } from '../../i18n';
+
+const lang = 'en';
+const t = useTranslations(lang);
+const currentPath = '/dfm-service';
+const alternateLocales = getAlternateLocales(currentPath, lang);
+
+const painPoints = [
+  {
+    title: 'Design Defects Cause Production Delays',
+    desc: 'Design files with manufacturability issues lead to multiple prototype failures, delaying projects by 2-3 weeks',
+    icon: 'clock'
+  },
+  {
+    title: 'High Prototype Costs',
+    desc: 'Repeated modifications and re-production significantly increase development costs',
+    icon: 'cost'
+  },
+  {
+    title: 'Quality Issues',
+    desc: 'Designs that ignore manufacturing constraints result in unstable product quality',
+    icon: 'quality'
+  },
+  {
+    title: 'Communication Barriers',
+    desc: 'Lack of professional DFM feedback leads to inefficient designer-manufacturer communication',
+    icon: 'communication'
+  }
+];
+
+const services = [
+  {
+    title: 'Design Rule Check (DRC)',
+    desc: 'Comprehensive check of line width, spacing, pad size, and other design rules',
+    items: ['Line width/spacing check', 'Pad size verification', 'Hole size validation', 'Copper balance analysis']
+  },
+  {
+    title: 'Manufacturability Analysis',
+    desc: 'Evaluate design feasibility and potential manufacturing risks',
+    items: ['Process capability matching', 'Material selection advice', 'Stack-up optimization', 'Impedance control review']
+  },
+  {
+    title: 'Cost Optimization',
+    desc: 'Provide cost-effective design improvement suggestions',
+    items: ['Panelization optimization', 'Process simplification', 'Material alternatives', 'Yield improvement']
+  },
+  {
+    title: 'Reliability Assessment',
+    desc: 'Evaluate product reliability in actual application environments',
+    items: ['Thermal stress analysis', 'Mechanical stress review', 'Environmental adaptability', 'Long-term reliability']
+  }
+];
+
+const process = [
+  { step: 1, title: 'File Submission', desc: 'Submit Gerber files and design specifications' },
+  { step: 2, title: 'Initial Review', desc: 'Engineers conduct preliminary DFM analysis' },
+  { step: 3, title: 'Detailed Analysis', desc: 'In-depth manufacturability evaluation' },
+  { step: 4, title: 'Report Delivery', desc: 'Provide detailed DFM report and recommendations' },
+  { step: 5, title: 'Optimization Support', desc: 'Assist with design modifications and optimization' }
+];
+
+const benefits = [
+  { value: '30%', label: 'Cost Reduction' },
+  { value: '50%', label: 'Faster Time to Market' },
+  { value: '95%', label: 'First-Pass Success Rate' },
+  { value: '100%', label: 'Customer Satisfaction' }
+];
+---
+
+<Layout title="DFM Service - High Density PCB Manufacturer | HDIPCB" description="HDIPCB provides professional DFM (Design for Manufacturability) review services to help you optimize PCB designs, reduce costs, and improve production efficiency." lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero dfm-hero">
+      <div class="container">
+        <div class="dfm-hero-content">
+          <h1 data-animate>
+            <span>DFM</span> Design for Manufacturability Service
+          </h1>
+          <p class="dfm-hero-desc" data-animate>
+            Professional DFM analysis to identify potential issues early, optimize designs, reduce costs, and accelerate time to market
+          </p>
+          <div class="dfm-hero-stats" data-animate>
+            {benefits.map(benefit => (
+              <div class="dfm-hero-stat">
+                <div class="dfm-hero-stat-value">{benefit.value}</div>
+                <div class="dfm-hero-stat-label">{benefit.label}</div>
+              </div>
+            ))}
+          </div>
+          <div class="dfm-hero-cta" data-animate>
+            <a href="/quote" class="btn btn-primary btn-lg">Get Free DFM Analysis</a>
+            <a href="/contact" class="btn btn-secondary btn-lg">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pain-points-section">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Common <span class="highlight">Pain Points</span></h2>
+          <p class="section-subtitle">Design issues that affect production efficiency and product quality</p>
+        </div>
+        <div class="pain-points-grid" data-animate>
+          {painPoints.map(point => (
+            <div class="pain-point-card">
+              <div class="pain-point-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+              </div>
+              <h3 class="pain-point-title">{point.title}</h3>
+              <p class="pain-point-desc">{point.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section services-section">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Our <span class="highlight">DFM Services</span></h2>
+          <p class="section-subtitle">Comprehensive manufacturability analysis and optimization recommendations</p>
+        </div>
+        <div class="services-grid" data-animate>
+          {services.map(service => (
+            <div class="service-card">
+              <div class="service-header">
+                <div class="service-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                  </svg>
+                </div>
+                <h3 class="service-title">{service.title}</h3>
+              </div>
+              <p class="service-desc">{service.desc}</p>
+              <div class="service-items">
+                {service.items.map(item => (
+                  <div class="service-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section process-section">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Service <span class="highlight">Process</span></h2>
+          <p class="section-subtitle">Simple and efficient DFM service workflow</p>
+        </div>
+        <div class="process-timeline" data-animate>
+          {process.map(p => (
+            <div class="process-step">
+              <div class="process-step-number">{p.step}</div>
+              <div class="process-step-content">
+                <h4 class="process-step-title">{p.title}</h4>
+                <p class="process-step-desc">{p.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box" data-animate>
+          <h2 class="cta-title">Start Your DFM Analysis Today</h2>
+          <p class="cta-desc">Submit your design files for a free DFM analysis and optimization recommendations</p>
+          <div class="cta-buttons">
+            <a href="/quote" class="btn btn-primary btn-lg">Get Free Quote</a>
+            <a href="/contact" class="btn btn-secondary btn-lg">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer lang={lang} />
+  <CustomerService lang={lang} />
+</Layout>
+
+<style>
+  .dfm-hero {
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 0 80px;
+  }
+  
+  .dfm-hero-content {
+    text-align: center;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  
+  .dfm-hero-content h1 {
+    font-size: var(--font-size-display);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-primary);
+    line-height: var(--line-height-tight);
+    margin-bottom: 1.5rem;
+  }
+  
+  .dfm-hero-content h1 span {
+    color: var(--color-primary);
+  }
+  
+  .dfm-hero-desc {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: 2rem;
+  }
+  
+  .dfm-hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  
+  .dfm-hero-stat {
+    text-align: center;
+  }
+  
+  .dfm-hero-stat-value {
+    font-size: var(--font-size-display);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  
+  .dfm-hero-stat-label {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+  }
+  
+  .dfm-hero-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .pain-points-section {
+    background: rgba(5, 10, 18, 0.3);
+  }
+  
+  .pain-points-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  
+  .pain-point-card {
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    padding: 2rem;
+    text-align: center;
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .pain-point-card:hover {
+    border-color: var(--color-error);
+    transform: translateY(-5px);
+  }
+  
+  .pain-point-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 1.5rem;
+    background: rgba(255, 77, 77, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .pain-point-icon svg {
+    width: 32px;
+    height: 32px;
+    color: var(--color-error);
+  }
+  
+  .pain-point-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.75rem;
+  }
+  
+  .pain-point-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+  
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  
+  .service-card {
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    padding: 2rem;
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .service-card:hover {
+    border-color: var(--border-color-hover);
+    transform: translateY(-5px);
+  }
+  
+  .service-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .service-icon svg {
+    width: 24px;
+    height: 24px;
+    color: var(--color-primary);
+  }
+  
+  .service-title {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+  }
+  
+  .service-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: 1rem;
+  }
+  
+  .service-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .service-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .service-item svg {
+    width: 16px;
+    height: 16px;
+    color: var(--color-success);
+  }
+  
+  .process-timeline {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  
+  .process-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    position: relative;
+  }
+  
+  .process-step-number {
+    width: 48px;
+    height: 48px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-bg-primary);
+    margin-bottom: 1rem;
+  }
+  
+  .process-step-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .process-step-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    max-width: 150px;
+  }
+  
+  .cta-section {
+    text-align: center;
+  }
+  
+  .cta-box {
+    background: linear-gradient(135deg, rgba(0, 184, 212, 0.1) 0%, rgba(0, 112, 243, 0.05) 100%);
+    border: 1px solid rgba(0, 184, 212, 0.2);
+    border-radius: var(--border-radius-large);
+    padding: 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .cta-title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-normal);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+  }
+  
+  .cta-desc {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+  }
+  
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+  
+  @media (max-width: 1024px) {
+    .pain-points-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .pain-points-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .process-timeline {
+      flex-direction: column;
+      gap: 2rem;
+    }
+    
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>

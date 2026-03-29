@@ -1,0 +1,802 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import SuperNavbar from '../../../components/SuperNavbar.tsx';
+import Footer from '../../../components/Footer.tsx';
+import CustomerService from '../../../components/CustomerService.tsx';
+import { useTranslations, languages, defaultLang, getAlternateLocales } from '../../../i18n';
+
+const lang = 'en';
+const t = useTranslations(lang);
+const currentPath = '/news';
+
+export function getStaticPaths() {
+  const newsArticles = [
+    {
+      slug: 'ic-substrate-production-line-launch',
+      title: 'IC Substrate Production Line Officially Launched',
+      excerpt: 'Investment of 500 million yuan in IC substrate production line officially launched, marking our entry into the high-end IC substrate market.',
+      content: `
+        <p>On December 15, 2024, HDIPCB's 500 million yuan IC substrate production line officially launched, marking our entry into the high-end IC substrate market. The production line adopts international advanced equipment and can produce high-precision FC-BGA, CSP and other packaging substrates, which will be widely used in smartphones, servers, AI chips and other fields.</p>
+        
+        <h2>Production Line Overview</h2>
+        <p>The new IC substrate production line is located in Shenzhen Bao'an production base, covering an area of about 10,000 square meters. We have introduced international advanced production equipment from Japan, Germany and other countries, including:</p>
+        <ul>
+          <li>High-precision exposure machine (line width/space up to 8/8μm)</li>
+          <li>Fully automatic laminating machine</li>
+          <li>High-precision drilling machine (minimum hole diameter 50μm)</li>
+          <li>Fully automatic electroplating line</li>
+          <li>AOI inspection equipment</li>
+        </ul>
+        
+        <h2>Product Applications</h2>
+        <p>IC substrate products will be mainly used in the following fields:</p>
+        <ul>
+          <li><strong>Smartphones</strong>: AP processor, baseband chip, memory chip packaging</li>
+          <li><strong>Servers</strong>: CPU, GPU, AI accelerator chip packaging</li>
+          <li><strong>Automotive Electronics</strong>: ADAS chip, in-vehicle processor packaging</li>
+          <li><strong>Communication Equipment</strong>: 5G RF chip, switch chip packaging</li>
+        </ul>
+        
+        <h2>Capacity Planning</h2>
+        <p>After full production, the expected annual capacity will reach:</p>
+        <ul>
+          <li>FC-BGA substrate: 500,000 pieces/month</li>
+          <li>CSP substrate: 1,000,000 pieces/month</li>
+          <li>Annual output value: about 1 billion yuan</li>
+        </ul>
+        
+        <h2>Technical Advantages</h2>
+        <p>HDIPCB has the following technical advantages in the IC substrate field:</p>
+        <ul>
+          <li>Line width/space: minimum 8/8μm</li>
+          <li>Layer count: 2-20 layers</li>
+          <li>Surface finish: ENIG, ENEPIG, OSP, etc.</li>
+          <li>Reliability: Passed automotive-grade AEC-Q100 certification</li>
+        </ul>
+        
+        <p>The company's general manager said: "The launch of the IC substrate production line is an important milestone in the company's strategic development. We will provide customers with cost-effective IC substrate solutions with advanced technology, reliable quality, and excellent service."</p>
+      `,
+      date: 'December 15, 2024',
+      category: 'Company News',
+      views: 2856,
+      author: 'Marketing Department',
+      tags: ['IC Substrate', 'Production Line', 'FC-BGA', 'CSP']
+    },
+    {
+      slug: 'national-high-tech-enterprise-certification',
+      title: 'Awarded National High-Tech Enterprise Certification',
+      excerpt: 'After rigorous evaluation, HDIPCB has been awarded the National High-Tech Enterprise Certification, a full affirmation of the company\'s technological innovation capabilities.',
+      content: `
+        <p>On October 20, 2024, after joint evaluation by the Ministry of Science and Technology, the Ministry of Finance, and the State Administration of Taxation, HDIPCB officially obtained the National High-Tech Enterprise Certification. This is a full affirmation of the company's achievements in PCB technology research and development and innovation over the years.</p>
+        
+        <h2>Certification Background</h2>
+        <p>The National High-Tech Enterprise Certification is a special qualification established by the state to support and encourage the development of high-tech enterprises, adjust the industrial structure, and enhance national economic competitiveness. The certification standards are strict and require meeting the following conditions:</p>
+        <ul>
+          <li>Core independent intellectual property rights</li>
+          <li>Technology achievement transformation capability</li>
+          <li>Research and development organization management level</li>
+          <li>Growth indicators</li>
+        </ul>
+        
+        <h2>Technology Innovation Achievements</h2>
+        <p>In recent years, the company has achieved fruitful results in technological innovation:</p>
+        <ul>
+          <li>Obtained more than 50 patent authorizations, including 15 invention patents</li>
+          <li>Hosted or participated in the formulation of 3 industry standards</li>
+          <li>Undertook 2 provincial and ministerial-level technology projects</li>
+          <li>R&D investment accounts for more than 5% of operating income</li>
+        </ul>
+        
+        <h2>R&D Platform Construction</h2>
+        <p>The company has established a complete R&D platform:</p>
+        <ul>
+          <li>Provincial Engineering Technology Research Center</li>
+          <li>Post-doctoral Workstation</li>
+          <li>Industry-University-Research Cooperation Base</li>
+        </ul>
+        
+        <h2>Future Outlook</h2>
+        <p>After obtaining the high-tech enterprise certification, the company will continue to increase R&D investment and focus on the following technology directions:</p>
+        <ul>
+          <li>Any-layer HDI technology</li>
+          <li>mSAP/SAP fine line technology</li>
+          <li>High-frequency high-speed material application</li>
+          <li>IC substrate technology</li>
+        </ul>
+        
+        <p>The company's CTO said: "The high-tech enterprise certification is a recognition of our past efforts and a spur for future development. We will continue to adhere to innovation-driven development and provide customers with better products and services."</p>
+      `,
+      date: 'October 20, 2024',
+      category: 'Honors & Qualifications',
+      views: 1523,
+      author: 'R&D Department',
+      tags: ['High-Tech Enterprise', 'Technology Innovation', 'Patent', 'R&D']
+    },
+    {
+      slug: 'pcb-exhibition-2024',
+      title: 'Participated in 2024 International PCB Exhibition',
+      excerpt: 'HDIPCB participated in the 2024 International Electronic Circuit Exhibition with the latest products and technologies, showcasing the latest achievements in high-density PCB.',
+      content: `
+        <p>From August 15-17, 2024, HDIPCB participated in the 2024 International Electronic Circuit Exhibition (CPCA Show) held in Shanghai with the latest products and technologies. During the exhibition, the company's booth attracted the attention of many domestic and international customers and industry experts.</p>
+        
+        <h2>Exhibition Overview</h2>
+        <p>From August 15-17, 2024, HDIPCB participated in the 2024 International Electronic Circuit Exhibition (CPCA Show) held at the Shanghai International Exhibition Center. This is one of the most influential professional exhibitions in the PCB industry, bringing together the world's leading PCB manufacturers, equipment suppliers, and material manufacturers.</p>
+        
+        <h2>Exhibition Highlights</h2>
+        <p>At this exhibition, the company focused on showcasing the following products and technologies:</p>
+        <ul>
+          <li><strong>Any-layer HDI Board</strong>: Displayed 12-layer any-layer HDI samples with minimum line width/space of 2.5/2.5mil</li>
+          <li><strong>SLP Substrate-Like PCB</strong>: Displayed SLP products using mSAP process with line width/space of 20/20μm</li>
+          <li><strong>IC Substrate</strong>: Displayed FC-BGA, CSP and other IC substrate samples</li>
+          <li><strong>High-Frequency High-Speed Board</strong>: Displayed high-frequency high-speed PCBs for 5G communication</li>
+        </ul>
+        
+        <h2>Technical Exchange</h2>
+        <p>During the exhibition, the company's technical team had in-depth exchanges with many customers and industry experts:</p>
+        <ul>
+          <li>Held technical seminars to share HDI technology development trends</li>
+          <li>Reached cooperation intentions with many well-known enterprises</li>
+          <li>Discussed PCB technology development direction with industry experts</li>
+        </ul>
+        
+        <h2>Exhibition Results</h2>
+        <p>Through this exhibition, the company achieved fruitful results:</p>
+        <ul>
+          <li>Received more than 500 professional visitors</li>
+          <li>Obtained more than 50 potential customers</li>
+          <li>Signed 10 letters of intent for cooperation</li>
+        </ul>
+        
+        <p>The company's marketing director said: "Exhibitions are an important platform for showcasing company strength and expanding customer resources. We will continue to participate in important domestic and international exhibitions to enhance brand influence."</p>
+      `,
+      date: 'August 15, 2024',
+      category: 'Exhibitions & Events',
+      views: 986,
+      author: 'Marketing Department',
+      tags: ['Exhibition', 'CPCA', 'HDI', 'SLP', 'IC Substrate']
+    },
+    {
+      slug: 'strategic-partnership-smartphone-brand',
+      title: 'Signed Strategic Partnership with Leading Smartphone Brand',
+      excerpt: 'HDIPCB signed a strategic partnership agreement with a leading domestic smartphone brand, becoming its core PCB supplier.',
+      content: `
+        <p>On June 10, 2024, HDIPCB officially signed a strategic partnership agreement with a leading domestic smartphone brand, becoming its core PCB supplier. This is a major breakthrough for the company in the consumer electronics field.</p>
+        
+        <h2>Cooperation Content</h2>
+        <p>According to the agreement, the company will provide the following PCB products for the brand:</p>
+        <ul>
+          <li>Flagship phone motherboard HDI board</li>
+          <li>SLP substrate-like PCB</li>
+          <li>RF board</li>
+          <li>Power management board</li>
+        </ul>
+        
+        <h2>Cooperation Scale</h2>
+        <p>The strategic partnership agreement has a term of 3 years, with an expected annual supply value exceeding 200 million yuan. The company will provide:</p>
+        <ul>
+          <li>Dedicated production line</li>
+          <li>Priority capacity guarantee</li>
+          <li>24-hour technical support</li>
+          <li>Joint R&D service</li>
+        </ul>
+        
+        <h2>Technical Requirements</h2>
+        <p>To meet the needs of high-end smartphone products, the company will continue to optimize in the following areas:</p>
+        <ul>
+          <li>Any-layer HDI technology, supporting higher density design</li>
+          <li>Impedance control accuracy ±5%</li>
+          <li>Fast prototyping, 48-hour delivery</li>
+          <li>Reliability testing, meeting full smartphone lifecycle requirements</li>
+        </ul>
+        
+        <h2>Strategic Significance</h2>
+        <p>This strategic partnership has important significance for the company:</p>
+        <ul>
+          <li>Increase market share in the consumer electronics field</li>
+          <li>Enhance production capacity for high-end HDI and SLP products</li>
+          <li>Expand brand influence</li>
+          <li>Drive the improvement of overall technical level</li>
+        </ul>
+        
+        <p>The company's CEO said: "Cooperation with a well-known smartphone brand is a recognition of our technical strength and service capabilities. We will go all out to provide customers with the best quality products and services."</p>
+      `,
+      date: 'June 10, 2024',
+      category: 'Partnership',
+      views: 2156,
+      author: 'Sales Department',
+      tags: ['Strategic Partnership', 'Smartphone', 'HDI', 'SLP']
+    },
+    {
+      slug: 'hdi-production-capacity-expansion',
+      title: 'Added 10 HDI Production Lines, Capacity Increased by 30%',
+      excerpt: 'To meet market demand, the company added 10 HDI production lines, increasing overall capacity by 30%.',
+      content: `
+        <p>On April 5, 2024, HDIPCB announced that 10 new HDI production lines were officially put into operation, increasing overall capacity by 30%. This is another major capacity upgrade following last year's expansion.</p>
+        
+        <h2>Expansion Background</h2>
+        <p>With the rapid development of smartphones, wearable devices, automotive electronics and other markets, HDI PCB demand continues to grow. To meet customer needs, the company decided to expand capacity.</p>
+        
+        <h2>New Production Lines</h2>
+        <p>The 10 new production lines include:</p>
+        <ul>
+          <li>Any-layer HDI production lines: 4</li>
+          <li>High-order HDI production lines: 4</li>
+          <li>SLP production lines: 2</li>
+        </ul>
+        
+        <h2>Equipment Investment</h2>
+        <p>This expansion investment is about 300 million yuan, with introduced equipment including:</p>
+        <ul>
+          <li>Laser drilling machines: 20</li>
+          <li>High-precision exposure machines: 15</li>
+          <li>Electroplating lines: 5</li>
+          <li>AOI inspection equipment: 30</li>
+        </ul>
+        
+        <h2>Capacity Improvement</h2>
+        <p>After expansion, the company's capacity will reach:</p>
+        <ul>
+          <li>HDI board monthly capacity: 500,000 square meters</li>
+          <li>SLP monthly capacity: 100,000 square meters</li>
+          <li>Overall capacity increased by 30%</li>
+        </ul>
+        
+        <h2>Employment Opportunities</h2>
+        <p>This expansion will create new jobs:</p>
+        <ul>
+          <li>Frontline production personnel: 200</li>
+          <li>Engineering and technical personnel: 50</li>
+          <li>Quality management personnel: 30</li>
+        </ul>
+        
+        <p>The company's production director said: "Capacity expansion is an important part of the company's development strategy. We will continue to invest in advanced equipment and increase capacity to provide customers with better services."</p>
+      `,
+      date: 'April 5, 2024',
+      category: 'Capacity Expansion',
+      views: 1234,
+      author: 'Production Department',
+      tags: ['Capacity Expansion', 'HDI', 'Production Line', 'Investment']
+    }
+  ];
+  
+  return newsArticles.map(article => ({
+    params: { slug: article.slug },
+    props: { article }
+  }));
+}
+
+const { article } = Astro.props;
+
+const relatedArticles = [
+  { title: 'Added 10 HDI Production Lines, Capacity Increased by 30%', date: 'April 5, 2024', href: '/en/news/hdi-production-capacity-expansion' },
+  { title: 'Awarded National High-Tech Enterprise Certification', date: 'October 20, 2024', href: '/en/news/national-high-tech-enterprise-certification' },
+  { title: 'Participated in 2024 International PCB Exhibition', date: 'August 15, 2024', href: '/en/news/pcb-exhibition-2024' }
+];
+---
+
+<Layout title={`${article.title} - News | High-Density PCB Manufacturer`} description={article.excerpt} lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <article class="article-page">
+      <header class="article-header">
+        <div class="container">
+          <div class="article-meta" data-animate>
+            <span class="article-category">{article.category}</span>
+            <span class="article-date">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              {article.date}
+            </span>
+            <span class="article-views">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              {article.views} Views
+            </span>
+            <span class="article-author">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              {article.author}
+            </span>
+          </div>
+          <h1 class="article-title" data-animate>{article.title}</h1>
+          <p class="article-excerpt" data-animate>{article.excerpt}</p>
+        </div>
+      </header>
+
+      <div class="article-body">
+        <div class="container">
+          <div class="article-layout">
+            <div class="article-content" data-animate>
+              <div class="article-text" set:html={article.content} />
+              
+              <div class="article-tags">
+                <span class="tags-label">Tags:</span>
+                {article.tags.map(tag => (
+                  <span class="tag">{tag}</span>
+                ))}
+              </div>
+              
+              <div class="article-share">
+                <span class="share-label">Share:</span>
+                <div class="share-buttons">
+                  <button class="share-btn linkedin" title="Share on LinkedIn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                      <rect x="2" y="9" width="4" height="12"/>
+                      <circle cx="4" cy="4" r="2"/>
+                    </svg>
+                  </button>
+                  <button class="share-btn twitter" title="Share on Twitter">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+                    </svg>
+                  </button>
+                  <button class="share-btn link" title="Copy Link" data-url={Astro.url.href}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            
+            <aside class="article-sidebar" data-animate>
+              <div class="sidebar-card">
+                <h3>Related Articles</h3>
+                <div class="related-list">
+                  {relatedArticles.map(related => (
+                    <a href={related.href} class="related-item">
+                      <span class="related-title">{related.title}</span>
+                      <span class="related-date">{related.date}</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+              
+              <div class="sidebar-card">
+                <h3>Quick Links</h3>
+                <div class="quick-links">
+                  <a href="/en/quote" class="quick-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                      <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                    <span>Get Quote</span>
+                  </a>
+                  <a href="/en/contact" class="quick-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    <span>Contact Us</span>
+                  </a>
+                  <a href="/en/products" class="quick-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="7" height="7"/>
+                      <rect x="14" y="3" width="7" height="7"/>
+                      <rect x="14" y="14" width="7" height="7"/>
+                      <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    <span>Products</span>
+                  </a>
+                </div>
+              </div>
+              
+              <div class="sidebar-card contact-card">
+                <h3>Need Help?</h3>
+                <p>Contact us if you have any questions</p>
+                <a href="tel:+86-400-888-8888" class="contact-phone">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/>
+                  </svg>
+                  +86-400-888-8888
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <nav class="article-nav">
+        <div class="container">
+          <a href="/en/news" class="back-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            Back to News List
+          </a>
+        </div>
+      </nav>
+    </article>
+  </main>
+  
+  <Footer lang={lang} />
+  <CustomerService lang={lang} />
+</Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const linkBtn = document.querySelector('.share-btn.link') as HTMLElement | null;
+    if (linkBtn) {
+      linkBtn.addEventListener('click', async () => {
+        const url = linkBtn.dataset.url;
+        try {
+          await navigator.clipboard.writeText(url || '');
+          linkBtn.classList.add('copied');
+          setTimeout(() => linkBtn.classList.remove('copied'), 2000);
+        } catch {
+          linkBtn.classList.add('copy-failed');
+          setTimeout(() => linkBtn.classList.remove('copy-failed'), 2000);
+        }
+      });
+    }
+  });
+</script>
+
+<style>
+  .article-page {
+    padding-top: 80px;
+  }
+  
+  .article-header {
+    padding: 4rem 0 3rem;
+    background: linear-gradient(180deg, rgba(0, 184, 212, 0.05) 0%, transparent 100%);
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .article-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  
+  .article-category {
+    padding: 0.25rem 0.75rem;
+    background: var(--gradient-primary);
+    border-radius: var(--border-radius-full);
+    color: var(--color-bg-primary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+  }
+  
+  .article-date,
+  .article-views,
+  .article-author {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .article-date svg,
+  .article-views svg,
+  .article-author svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .article-title {
+    font-size: var(--font-size-display);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+  }
+  
+  .article-excerpt {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+  }
+  
+  .article-body {
+    padding: 3rem 0;
+  }
+  
+  .article-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 3rem;
+  }
+  
+  .article-content {
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    padding: 2.5rem;
+  }
+  
+  .article-text {
+    font-size: var(--font-size-base);
+    color: var(--color-text-secondary);
+    line-height: 1.8;
+  }
+  
+  .article-text :global(h2) {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-primary);
+    display: inline-block;
+  }
+  
+  .article-text :global(h3) {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin: 1.5rem 0 0.75rem;
+  }
+  
+  .article-text :global(p) {
+    margin-bottom: 1rem;
+  }
+  
+  .article-text :global(ul),
+  .article-text :global(ol) {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+  }
+  
+  .article-text :global(li) {
+    margin-bottom: 0.5rem;
+  }
+  
+  .article-text :global(strong) {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+  
+  .article-tags {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    flex-wrap: wrap;
+  }
+  
+  .tags-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .tag {
+    padding: 0.25rem 0.75rem;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: var(--border-radius-full);
+    color: var(--color-primary);
+    font-size: var(--font-size-xs);
+  }
+  
+  .article-share {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+  }
+  
+  .share-label {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .share-buttons {
+    display: flex;
+    gap: 0.5rem;
+  }
+  
+  .share-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 184, 212, 0.1);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .share-btn:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+  
+  .share-btn:hover svg {
+    stroke: var(--color-bg-primary);
+  }
+  
+  .share-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--color-primary);
+  }
+  
+  .share-btn.copied {
+    background: var(--color-success);
+    border-color: var(--color-success);
+  }
+  
+  .share-btn.copied svg {
+    stroke: white;
+  }
+  
+  .article-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .sidebar-card {
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    padding: 1.5rem;
+  }
+  
+  .sidebar-card h3 {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .related-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+  .related-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.75rem;
+    background: rgba(0, 184, 212, 0.03);
+    border-radius: var(--border-radius-medium);
+    text-decoration: none;
+    transition: all var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .related-item:hover {
+    background: rgba(0, 184, 212, 0.1);
+  }
+  
+  .related-title {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-primary);
+    line-height: 1.4;
+  }
+  
+  .related-date {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+  }
+  
+  .quick-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .quick-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    background: rgba(0, 184, 212, 0.03);
+    border-radius: var(--border-radius-medium);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    transition: all var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .quick-link:hover {
+    background: rgba(0, 184, 212, 0.1);
+    color: var(--color-primary);
+  }
+  
+  .quick-link svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .contact-card {
+    text-align: center;
+  }
+  
+  .contact-card p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: 1rem;
+  }
+  
+  .contact-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--gradient-primary);
+    border-radius: var(--border-radius-full);
+    color: var(--color-bg-primary);
+    text-decoration: none;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+  }
+  
+  .contact-phone svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .article-nav {
+    padding: 2rem 0;
+    border-top: 1px solid var(--border-color);
+  }
+  
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    transition: color var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .back-link:hover {
+    color: var(--color-primary);
+  }
+  
+  .back-link svg {
+    width: 18px;
+    height: 18px;
+  }
+  
+  @media (max-width: 1024px) {
+    .article-layout {
+      grid-template-columns: 1fr;
+    }
+    
+    .article-sidebar {
+      order: -1;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .article-header {
+      padding: 3rem 0 2rem;
+    }
+    
+    .article-title {
+      font-size: var(--font-size-3xl);
+    }
+    
+    .article-content {
+      padding: 1.5rem;
+    }
+    
+    .article-meta {
+      gap: 1rem;
+    }
+  }
+</style>

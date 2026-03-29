@@ -1,0 +1,703 @@
+/* ============================================
+   Premium Layout System
+   高级布局系统 v3.0.0
+   
+   设计理念:
+   - 响应式优先
+   - 灵活的网格系统
+   - 优化的间距比例
+   - 移动端体验优化
+   ============================================ */
+
+/* ============================================
+   1. Container System
+   容器系统
+   ============================================ */
+
+.container-v3 {
+  width: 100%;
+  max-width: var(--container-max-width, 1440px);
+  margin: 0 auto;
+  padding-left: var(--container-padding, clamp(1rem, 3vw, 2rem));
+  padding-right: var(--container-padding, clamp(1rem, 3vw, 2rem));
+}
+
+.container-v3-sm {
+  max-width: 960px;
+}
+
+.container-v3-md {
+  max-width: 1200px;
+}
+
+.container-v3-lg {
+  max-width: 1440px;
+}
+
+.container-v3-xl {
+  max-width: 1600px;
+}
+
+.container-v3-full {
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* ============================================
+   2. Section System
+   区块系统
+   ============================================ */
+
+.section-v3 {
+  padding-top: var(--section-spacing-lg, 8rem);
+  padding-bottom: var(--section-spacing-lg, 8rem);
+  position: relative;
+}
+
+.section-v3-sm {
+  padding-top: var(--section-spacing-sm, 4rem);
+  padding-bottom: var(--section-spacing-sm, 4rem);
+}
+
+.section-v3-md {
+  padding-top: var(--section-spacing-md, 6rem);
+  padding-bottom: var(--section-spacing-md, 6rem);
+}
+
+.section-v3-lg {
+  padding-top: var(--section-spacing-lg, 8rem);
+  padding-bottom: var(--section-spacing-lg, 8rem);
+}
+
+.section-v3-xl {
+  padding-top: var(--section-spacing-xl, 10rem);
+  padding-bottom: var(--section-spacing-xl, 10rem);
+}
+
+/* Section Backgrounds */
+.section-v3-alt {
+  background: var(--color-bg-secondary, #0a0f1a);
+}
+
+.section-v3-elevated {
+  background: var(--color-bg-elevated, #1a2234);
+}
+
+.section-v3-gradient {
+  background: linear-gradient(180deg, var(--color-bg-primary, #030712) 0%, var(--color-bg-secondary, #0a0f1a) 100%);
+}
+
+.section-v3-mesh::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(0, 229, 255, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 0%, rgba(6, 182, 212, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse 50% 30% at 50% 100%, rgba(0, 229, 255, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ============================================
+   3. Grid System
+   网格系统
+   ============================================ */
+
+.grid-v3 {
+  display: grid;
+  gap: var(--grid-gap-lg, 2rem);
+}
+
+.grid-v3-1 { grid-template-columns: repeat(1, 1fr); }
+.grid-v3-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-v3-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-v3-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-v3-5 { grid-template-columns: repeat(5, 1fr); }
+.grid-v3-6 { grid-template-columns: repeat(6, 1fr); }
+
+/* Auto-fit Grid */
+.grid-v3-auto {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+
+.grid-v3-auto-sm {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.grid-v3-auto-lg {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+}
+
+/* Grid Gap Variants */
+.grid-v3-gap-sm { gap: var(--grid-gap-sm, 1rem); }
+.grid-v3-gap-md { gap: var(--grid-gap-md, 1.5rem); }
+.grid-v3-gap-lg { gap: var(--grid-gap-lg, 2rem); }
+.grid-v3-gap-xl { gap: var(--grid-gap-xl, 2.5rem); }
+
+/* Grid Span */
+.col-span-2 { grid-column: span 2; }
+.col-span-3 { grid-column: span 3; }
+.col-span-4 { grid-column: span 4; }
+.col-span-full { grid-column: 1 / -1; }
+
+.row-span-2 { grid-row: span 2; }
+.row-span-3 { grid-row: span 3; }
+
+/* ============================================
+   4. Flexbox Utilities
+   Flexbox 工具类
+   ============================================ */
+
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.flex-col { flex-direction: column; }
+.flex-row { flex-direction: row; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-nowrap { flex-wrap: nowrap; }
+
+.items-start { align-items: flex-start; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+.items-stretch { align-items: stretch; }
+.items-baseline { align-items: baseline; }
+
+.justify-start { justify-content: flex-start; }
+.justify-center { justify-content: center; }
+.justify-end { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+.justify-around { justify-content: space-around; }
+.justify-evenly { justify-content: space-evenly; }
+
+.flex-1 { flex: 1 1 0%; }
+.flex-auto { flex: 1 1 auto; }
+.flex-initial { flex: 0 1 auto; }
+.flex-none { flex: none; }
+
+.flex-grow { flex-grow: 1; }
+.flex-grow-0 { flex-grow: 0; }
+.flex-shrink { flex-shrink: 1; }
+.flex-shrink-0 { flex-shrink: 0; }
+
+/* Gap Utilities */
+.gap-0 { gap: 0; }
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 0.75rem; }
+.gap-4 { gap: 1rem; }
+.gap-5 { gap: 1.25rem; }
+.gap-6 { gap: 1.5rem; }
+.gap-8 { gap: 2rem; }
+.gap-10 { gap: 2.5rem; }
+.gap-12 { gap: 3rem; }
+
+/* ============================================
+   5. Spacing Utilities
+   间距工具类
+   ============================================ */
+
+/* Margin */
+.m-0 { margin: 0; }
+.m-auto { margin: auto; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-auto { margin-top: auto; margin-bottom: auto; }
+
+.mt-0 { margin-top: 0; }
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-5 { margin-top: 1.25rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mt-8 { margin-top: 2rem; }
+.mt-10 { margin-top: 2.5rem; }
+.mt-12 { margin-top: 3rem; }
+.mt-16 { margin-top: 4rem; }
+.mt-20 { margin-top: 5rem; }
+
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-5 { margin-bottom: 1.25rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mb-10 { margin-bottom: 2.5rem; }
+.mb-12 { margin-bottom: 3rem; }
+.mb-16 { margin-bottom: 4rem; }
+.mb-20 { margin-bottom: 5rem; }
+
+/* Padding */
+.p-0 { padding: 0; }
+.p-1 { padding: 0.25rem; }
+.p-2 { padding: 0.5rem; }
+.p-3 { padding: 0.75rem; }
+.p-4 { padding: 1rem; }
+.p-5 { padding: 1.25rem; }
+.p-6 { padding: 1.5rem; }
+.p-8 { padding: 2rem; }
+.p-10 { padding: 2.5rem; }
+.p-12 { padding: 3rem; }
+
+.px-0 { padding-left: 0; padding-right: 0; }
+.px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+.px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+.px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+.px-4 { padding-left: 1rem; padding-right: 1rem; }
+.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+.px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+.px-8 { padding-left: 2rem; padding-right: 2rem; }
+
+.py-0 { padding-top: 0; padding-bottom: 0; }
+.py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+.py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+.py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+.py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+.py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+.py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+
+/* ============================================
+   6. Width & Height Utilities
+   宽高工具类
+   ============================================ */
+
+.w-full { width: 100%; }
+.w-screen { width: 100vw; }
+.w-auto { width: auto; }
+.w-fit { width: fit-content; }
+.w-min { width: min-content; }
+.w-max { width: max-content; }
+
+.w-1\/2 { width: 50%; }
+.w-1\/3 { width: 33.333333%; }
+.w-2\/3 { width: 66.666667%; }
+.w-1\/4 { width: 25%; }
+.w-3\/4 { width: 75%; }
+
+.max-w-sm { max-width: 384px; }
+.max-w-md { max-width: 448px; }
+.max-w-lg { max-width: 512px; }
+.max-w-xl { max-width: 576px; }
+.max-w-2xl { max-width: 672px; }
+.max-w-3xl { max-width: 768px; }
+.max-w-4xl { max-width: 896px; }
+.max-w-5xl { max-width: 1024px; }
+.max-w-6xl { max-width: 1152px; }
+.max-w-7xl { max-width: 1280px; }
+.max-w-full { max-width: 100%; }
+.max-w-screen { max-width: 100vw; }
+
+.h-full { height: 100%; }
+.h-screen { height: 100vh; }
+.h-auto { height: auto; }
+.h-fit { height: fit-content; }
+
+.min-h-screen { min-height: 100vh; }
+.min-h-full { min-height: 100%; }
+
+/* ============================================
+   7. Position Utilities
+   定位工具类
+   ============================================ */
+
+.relative { position: relative; }
+.absolute { position: absolute; }
+.fixed { position: fixed; }
+.sticky { position: sticky; }
+
+.inset-0 { inset: 0; }
+.top-0 { top: 0; }
+.right-0 { right: 0; }
+.bottom-0 { bottom: 0; }
+.left-0 { left: 0; }
+
+.z-0 { z-index: 0; }
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+
+/* ============================================
+   8. Typography Layout Utilities
+   排版布局工具类
+   ============================================ */
+
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-justify { text-align: justify; }
+
+.leading-none { line-height: 1; }
+.leading-tight { line-height: 1.25; }
+.leading-snug { line-height: 1.375; }
+.leading-normal { line-height: 1.5; }
+.leading-relaxed { line-height: 1.625; }
+.leading-loose { line-height: 2; }
+
+.tracking-tighter { letter-spacing: -0.05em; }
+.tracking-tight { letter-spacing: -0.025em; }
+.tracking-normal { letter-spacing: 0; }
+.tracking-wide { letter-spacing: 0.025em; }
+.tracking-wider { letter-spacing: 0.05em; }
+.tracking-widest { letter-spacing: 0.1em; }
+
+/* ============================================
+   9. Display Utilities
+   显示工具类
+   ============================================ */
+
+.block { display: block; }
+.inline-block { display: inline-block; }
+.inline { display: inline; }
+.hidden { display: none; }
+
+.overflow-hidden { overflow: hidden; }
+.overflow-auto { overflow: auto; }
+.overflow-scroll { overflow: scroll; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-clamp: 1;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-clamp: 2;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-clamp: 3;
+}
+
+/* ============================================
+   10. Responsive Breakpoints
+   响应式断点
+   ============================================ */
+
+@media (max-width: 1536px) {
+  .\32xl\:grid-v3-4 { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 1280px) {
+  .xl\:grid-v3-4 { grid-template-columns: repeat(3, 1fr); }
+  .xl\:grid-v3-5 { grid-template-columns: repeat(4, 1fr); }
+  .xl\:grid-v3-6 { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 1024px) {
+  .lg\:grid-v3-3,
+  .lg\:grid-v3-4,
+  .lg\:grid-v3-5,
+  .lg\:grid-v3-6 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .lg\:col-span-2,
+  .lg\:col-span-3,
+  .lg\:col-span-4 {
+    grid-column: span 2;
+  }
+  
+  .lg\:section-v3-lg {
+    padding-top: var(--section-spacing-md, 6rem);
+    padding-bottom: var(--section-spacing-md, 6rem);
+  }
+  
+  .lg\:hidden { display: none; }
+  .lg\:block { display: block; }
+  .lg\:flex { display: flex; }
+}
+
+@media (max-width: 768px) {
+  .md\:grid-v3-2,
+  .md\:grid-v3-3,
+  .md\:grid-v3-4,
+  .md\:grid-v3-5,
+  .md\:grid-v3-6 {
+    grid-template-columns: 1fr;
+  }
+  
+  .md\:col-span-2,
+  .md\:col-span-3,
+  .md\:col-span-4 {
+    grid-column: span 1;
+  }
+  
+  .md\:section-v3-lg,
+  .md\:section-v3-md {
+    padding-top: var(--section-spacing-sm, 4rem);
+    padding-bottom: var(--section-spacing-sm, 4rem);
+  }
+  
+  .md\:flex-col { flex-direction: column; }
+  .md\:items-center { align-items: center; }
+  .md\:justify-center { justify-content: center; }
+  .md\:text-center { text-align: center; }
+  
+  .md\:hidden { display: none; }
+  .md\:block { display: block; }
+  .md\:flex { display: flex; }
+  
+  .md\:gap-4 { gap: 1rem; }
+  .md\:gap-6 { gap: 1.5rem; }
+  
+  .md\:p-4 { padding: 1rem; }
+  .md\:p-6 { padding: 1.5rem; }
+}
+
+@media (max-width: 640px) {
+  .sm\:grid-v3-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  .sm\:section-v3-lg,
+  .sm\:section-v3-md,
+  .sm\:section-v3-sm {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+  
+  .sm\:hidden { display: none; }
+  .sm\:block { display: block; }
+  .sm\:flex { display: flex; }
+  
+  .sm\:text-center { text-align: center; }
+  .sm\:flex-col { flex-direction: column; }
+}
+
+@media (max-width: 480px) {
+  .xs\:section-v3-lg,
+  .xs\:section-v3-md,
+  .xs\:section-v3-sm {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  
+  .xs\:hidden { display: none; }
+  .xs\:block { display: block; }
+  .xs\:flex { display: flex; }
+  
+  .xs\:p-3 { padding: 0.75rem; }
+  .xs\:p-4 { padding: 1rem; }
+}
+
+/* ============================================
+   11. Aspect Ratio Utilities
+   宽高比工具类
+   ============================================ */
+
+.aspect-square { aspect-ratio: 1 / 1; }
+.aspect-video { aspect-ratio: 16 / 9; }
+.aspect-portrait { aspect-ratio: 3 / 4; }
+.aspect-landscape { aspect-ratio: 4 / 3; }
+.aspect-wide { aspect-ratio: 21 / 9; }
+
+/* ============================================
+   12. Object Fit Utilities
+   对象适应工具类
+   ============================================ */
+
+.object-cover { object-fit: cover; }
+.object-contain { object-fit: contain; }
+.object-fill { object-fit: fill; }
+.object-none { object-fit: none; }
+.object-scale-down { object-fit: scale-down; }
+
+.object-center { object-position: center; }
+.object-top { object-position: top; }
+.object-bottom { object-position: bottom; }
+
+/* ============================================
+   13. Border Radius Utilities
+   圆角工具类
+   ============================================ */
+
+.rounded-none { border-radius: 0; }
+.rounded-sm { border-radius: 0.375rem; }
+.rounded { border-radius: 0.5rem; }
+.rounded-md { border-radius: 0.75rem; }
+.rounded-lg { border-radius: 1rem; }
+.rounded-xl { border-radius: 1.25rem; }
+.rounded-2xl { border-radius: 1.5rem; }
+.rounded-3xl { border-radius: 2rem; }
+.rounded-full { border-radius: 9999px; }
+
+/* ============================================
+   14. Shadow Utilities
+   阴影工具类
+   ============================================ */
+
+.shadow-none { box-shadow: none; }
+.shadow-sm { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); }
+.shadow { box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), 0 1px 2px rgba(0, 0, 0, 0.3); }
+.shadow-md { box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3); }
+.shadow-lg { box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4), 0 4px 8px rgba(0, 0, 0, 0.3); }
+.shadow-xl { box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 8px 16px rgba(0, 0, 0, 0.3); }
+.shadow-2xl { box-shadow: 0 32px 64px rgba(0, 0, 0, 0.55), 0 12px 24px rgba(0, 0, 0, 0.35); }
+
+.shadow-glow { box-shadow: 0 0 20px rgba(6, 182, 212, 0.2); }
+.shadow-glow-lg { box-shadow: 0 0 40px rgba(6, 182, 212, 0.25); }
+.shadow-glow-accent { box-shadow: 0 0 40px rgba(0, 229, 255, 0.3); }
+
+/* ============================================
+   15. Transition Utilities
+   过渡工具类
+   ============================================ */
+
+.transition-none { transition: none; }
+.transition-all { transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.transition { transition: background-color 0.3s, border-color 0.3s, color 0.3s, fill 0.3s, stroke 0.3s, opacity 0.3s, box-shadow 0.3s, transform 0.3s; }
+.transition-colors { transition: background-color 0.3s, border-color 0.3s, color 0.3s, fill 0.3s, stroke 0.3s; }
+.transition-opacity { transition: opacity 0.3s; }
+.transition-shadow { transition: box-shadow 0.3s; }
+.transition-transform { transition: transform 0.3s; }
+
+.duration-75 { transition-duration: 75ms; }
+.duration-100 { transition-duration: 100ms; }
+.duration-150 { transition-duration: 150ms; }
+.duration-200 { transition-duration: 200ms; }
+.duration-300 { transition-duration: 300ms; }
+.duration-500 { transition-duration: 500ms; }
+.duration-700 { transition-duration: 700ms; }
+.duration-1000 { transition-duration: 1000ms; }
+
+/* ============================================
+   16. Transform Utilities
+   变换工具类
+   ============================================ */
+
+.scale-95 { transform: scale(0.95); }
+.scale-100 { transform: scale(1); }
+.scale-105 { transform: scale(1.05); }
+.scale-110 { transform: scale(1.1); }
+
+.rotate-0 { transform: rotate(0deg); }
+.rotate-45 { transform: rotate(45deg); }
+.rotate-90 { transform: rotate(90deg); }
+.rotate-180 { transform: rotate(180deg); }
+
+.-rotate-45 { transform: rotate(-45deg); }
+.-rotate-90 { transform: rotate(-90deg); }
+.-rotate-180 { transform: rotate(-180deg); }
+
+.translate-y-0 { transform: translateY(0); }
+.translate-y-1 { transform: translateY(0.25rem); }
+.translate-y-2 { transform: translateY(0.5rem); }
+.translate-y-4 { transform: translateY(1rem); }
+
+.-translate-y-1 { transform: translateY(-0.25rem); }
+.-translate-y-2 { transform: translateY(-0.5rem); }
+.-translate-y-4 { transform: translateY(-1rem); }
+
+/* ============================================
+   17. Visibility Utilities
+   可见性工具类
+   ============================================ */
+
+.visible { visibility: visible; }
+.invisible { visibility: hidden; }
+
+.opacity-0 { opacity: 0; }
+.opacity-25 { opacity: 0.25; }
+.opacity-50 { opacity: 0.5; }
+.opacity-75 { opacity: 0.75; }
+.opacity-100 { opacity: 1; }
+
+/* ============================================
+   18. Safe Area Support (iOS)
+   安全区域支持
+   ============================================ */
+
+@supports (padding: max(0px)) {
+  .safe-top {
+    padding-top: max(0px, env(safe-area-inset-top));
+  }
+  
+  .safe-bottom {
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+  
+  .safe-left {
+    padding-left: max(0px, env(safe-area-inset-left));
+  }
+  
+  .safe-right {
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+  
+  .safe-x {
+    padding-left: max(0px, env(safe-area-inset-left));
+    padding-right: max(0px, env(safe-area-inset-right));
+  }
+  
+  .safe-y {
+    padding-top: max(0px, env(safe-area-inset-top));
+    padding-bottom: max(0px, env(safe-area-inset-bottom));
+  }
+  
+  .safe-all {
+    padding: max(0px, env(safe-area-inset-top)) max(0px, env(safe-area-inset-right)) max(0px, env(safe-area-inset-bottom)) max(0px, env(safe-area-inset-left));
+  }
+}
+
+/* ============================================
+   19. Print Styles
+   打印样式
+   ============================================ */
+
+@media print {
+  .print-hidden { display: none !important; }
+  .print-block { display: block !important; }
+  
+  .section-v3,
+  .section-v3-lg,
+  .section-v3-md,
+  .section-v3-sm {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  
+  .card-v3,
+  .card-premium {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}
+
+/* ============================================
+   20. Reduced Motion Support
+   减少动画支持
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

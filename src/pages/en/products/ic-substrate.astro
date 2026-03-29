@@ -1,0 +1,354 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import SuperNavbar from '../../../components/SuperNavbar.tsx';
+import Footer from '../../../components/Footer.tsx';
+import { useTranslations, languages, defaultLang, getAlternateLocales } from '../../../i18n';
+
+const lang = 'en';
+const t = useTranslations(lang);
+const currentPath = '/products/ic-substrate';
+const alternateLocales = getAlternateLocales(currentPath, lang);
+
+const specifications = [
+  { label: 'Layer Count', value: '4-16 Layers' },
+  { label: 'Min Trace/Space', value: '10/10μm' },
+  { label: 'Min Hole Size', value: '0.05mm' },
+  { label: 'Package Types', value: 'FC-BGA/CSP/SiP' },
+  { label: 'Max Size', value: '55mm × 55mm' },
+  { label: 'Thickness', value: '0.1mm - 0.8mm' },
+  { label: 'Copper Weight', value: '1/8oz - 1oz' },
+  { label: 'Surface Finish', value: 'ENIG/ENEPIG/EG' },
+];
+
+const applications = [
+  { title: 'CPU/GPU Packaging', desc: 'High-performance processor substrates' },
+  { title: 'Memory Chips', desc: 'DDR, flash memory package substrates' },
+  { title: 'Communication ICs', desc: '5G, WiFi, Bluetooth chip substrates' },
+  { title: 'Automotive Electronics', desc: 'Automotive-grade chip substrates' },
+];
+
+const features = [
+  { title: 'Ultra-Fine Lines', desc: 'Trace/space down to 10/10μm for advanced packaging' },
+  { title: 'High-Precision Alignment', desc: 'Layer-to-layer alignment ±10μm for reliability' },
+  { title: 'Low Warpage', desc: 'Strict warpage control for packaging yield' },
+  { title: 'High Reliability', desc: 'Rigorous testing meeting automotive standards' },
+];
+---
+
+<Layout title={`${t('products.icSubstrate.title')} - ${t('home.title')}`} description={t('products.icSubstrate.desc')} lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="product-hero">
+      <div class="product-hero-content">
+        <div class="product-badge" data-animate>
+          <span class="product-badge-dot"></span>
+          Substrate Series
+        </div>
+        <h1 class="product-title" data-animate>{t('products.icSubstrate.title')}</h1>
+        <p class="product-subtitle" data-animate>{t('products.icSubstrate.desc')}</p>
+        <div class="product-actions" data-animate>
+          <a href="/en/quote" class="btn btn-primary">{t('products.getQuote')}</a>
+          <a href="#" class="btn btn-secondary">{t('products.downloadSpec')}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section specs-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">{t('products.specifications')}</h2>
+        </div>
+        <div class="specs-grid">
+          {specifications.map((spec) => (
+            <div class="spec-item" data-animate>
+              <span class="spec-label">{spec.label}</span>
+              <span class="spec-value">{spec.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section features-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">{t('products.features')}</h2>
+        </div>
+        <div class="features-grid">
+          {features.map((feature) => (
+            <div class="feature-card" data-animate>
+              <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <h3>{feature.title}</h3>
+              <p>{feature.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section applications-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">{t('products.applications')}</h2>
+        </div>
+        <div class="applications-grid">
+          {applications.map((app) => (
+            <div class="application-card" data-animate>
+              <h4>{app.title}</h4>
+              <p>{app.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Need Custom IC Substrate Solutions?</h2>
+          <p>Our technical team is ready to provide professional support</p>
+          <div class="cta-buttons">
+            <a href="/en/quote" class="btn btn-primary">{t('products.getQuote')}</a>
+            <a href="/en/contact" class="btn btn-secondary">Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+  
+  {alternateLocales.map(({ lang: l, href }) => (
+    <link rel="alternate" hreflang={l} href={href} />
+  ))}
+</Layout>
+
+<style>
+  .product-hero {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 0 80px;
+    background: linear-gradient(135deg, rgba(13, 27, 42, 0.95) 0%, rgba(8, 13, 32, 0.98) 100%);
+    position: relative;
+  }
+
+  .product-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(0, 184, 212, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 30%, rgba(0, 229, 255, 0.08) 0%, transparent 40%);
+  }
+
+  .product-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 var(--container-padding);
+  }
+
+  .product-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.5rem 1.25rem;
+    background: rgba(0, 184, 212, 0.1);
+    border: 1px solid rgba(0, 184, 212, 0.3);
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-small);
+    color: var(--color-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .product-badge-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .product-title {
+    font-size: var(--font-size-hero);
+    font-weight: var(--font-weight-normal);
+    color: var(--color-text-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .product-subtitle {
+    font-size: var(--font-size-hero-subtitle);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-wide);
+    margin-bottom: 2rem;
+  }
+
+  .product-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(0, 184, 212, 0.1);
+  }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+
+  .spec-item {
+    background: rgba(13, 27, 42, 0.6);
+    border: 1px solid rgba(0, 184, 212, 0.15);
+    border-radius: var(--border-radius-lg);
+    padding: 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .spec-label {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+  }
+
+  .spec-value {
+    font-size: var(--font-size-content);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .feature-card {
+    background: rgba(13, 27, 42, 0.6);
+    border: 1px solid rgba(0, 184, 212, 0.15);
+    border-radius: var(--border-radius-xl);
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .feature-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+  }
+
+  .feature-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--color-primary);
+  }
+
+  .feature-card h3 {
+    font-size: var(--font-size-h4);
+    color: var(--color-text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .feature-card p {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-wide);
+  }
+
+  .applications-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .application-card {
+    background: rgba(13, 27, 42, 0.6);
+    border: 1px solid rgba(0, 184, 212, 0.15);
+    border-radius: var(--border-radius-lg);
+    padding: 1.5rem;
+  }
+
+  .application-card h4 {
+    font-size: var(--font-size-h4);
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .application-card p {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+  }
+
+  .cta-section {
+    background: linear-gradient(135deg, rgba(0, 184, 212, 0.05) 0%, rgba(0, 229, 255, 0.02) 100%);
+  }
+
+  .cta-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-content h2 {
+    font-size: var(--font-size-section);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .cta-content p {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 768px) {
+    .product-title {
+      font-size: var(--font-size-h1);
+    }
+
+    .spec-item {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,959 @@
+/* ============================================
+   Premium Homepage Styles
+   高级首页样式 v3.0.0
+   
+   包含:
+   - Hero区域
+   - 特性展示区
+   - 应用场景卡片
+   - 产品展示区
+   - CTA区域
+   ============================================ */
+
+/* ============================================
+   1. Hero Section
+   英雄区域
+   ============================================ */
+
+.hero-v3 {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 0 6rem;
+  overflow: hidden;
+}
+
+.hero-v3::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 100% 80% at 50% -20%, rgba(0, 229, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 60% at 80% 0%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
+    radial-gradient(ellipse 60% 40% at 20% 0%, rgba(0, 229, 255, 0.08) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+.hero-v3::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, var(--color-bg-primary, #030712) 100%);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.hero-v3-content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-v3-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 229, 255, 0.1);
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  border-radius: 9999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-primary-bright, #00E5FF);
+  margin-bottom: 1.5rem;
+  animation: fadeInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.hero-v3-badge svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+}
+
+.hero-v3-title {
+  font-family: var(--font-family-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-text-primary, #ffffff);
+  margin-bottom: 1.5rem;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
+}
+
+.hero-v3-title-highlight {
+  background: linear-gradient(135deg, #00E5FF 0%, #22d3ee 30%, #67e8f9 50%, #22d3ee 70%, #00E5FF 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: textGradient 4s ease infinite;
+}
+
+@keyframes textGradient {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+}
+
+.hero-v3-subtitle {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.65;
+  color: var(--color-text-secondary-enhanced, rgba(255, 255, 255, 0.88));
+  max-width: 700px;
+  margin: 0 auto 2.5rem;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s backwards;
+}
+
+.hero-v3-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards;
+}
+
+.hero-v3-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 4rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s backwards;
+}
+
+.hero-v3-stat {
+  text-align: center;
+}
+
+.hero-v3-stat-value {
+  font-family: var(--font-family-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #00E5FF 0%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.hero-v3-stat-label {
+  font-size: 0.875rem;
+  color: var(--color-text-muted-enhanced, rgba(255, 255, 255, 0.60));
+  margin-top: 0.25rem;
+}
+
+/* Hero Visual */
+.hero-v3-visual {
+  position: relative;
+  margin-top: 4rem;
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards;
+}
+
+.hero-v3-visual-inner {
+  position: relative;
+  aspect-ratio: 16/9;
+  max-width: 1000px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.05) 0%, rgba(6, 182, 212, 0.03) 100%);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 
+    0 0 0 1px rgba(0, 229, 255, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    0 0 100px rgba(0, 229, 255, 0.1);
+}
+
+.hero-v3-visual-glow {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(0, 229, 255, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+  animation: float 8s ease-in-out infinite;
+}
+
+.hero-v3-visual-glow:nth-child(1) {
+  top: -100px;
+  left: -100px;
+}
+
+.hero-v3-visual-glow:nth-child(2) {
+  bottom: -100px;
+  right: -100px;
+  animation-delay: -4s;
+}
+
+/* ============================================
+   2. Features Section
+   特性展示区
+   ============================================ */
+
+.features-v3 {
+  position: relative;
+  padding: 8rem 0;
+}
+
+.features-v3-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4rem;
+}
+
+.features-v3-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-primary-bright, #00E5FF);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+}
+
+.features-v3-eyebrow svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+}
+
+.features-v3-title {
+  font-family: var(--font-family-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--color-text-primary, #ffffff);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.features-v3-desc {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary-enhanced, rgba(255, 255, 255, 0.88));
+}
+
+.features-v3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.features-v3-item {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--stagger, 0) * 0.1s);
+}
+
+/* ============================================
+   3. Applications Section
+   应用场景区
+   ============================================ */
+
+.applications-v3 {
+  position: relative;
+  padding: 8rem 0;
+  background: linear-gradient(180deg, var(--color-bg-primary, #030712) 0%, var(--color-bg-secondary, #0a0f1a) 100%);
+}
+
+.applications-v3::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 60% 40% at 0% 50%, rgba(0, 229, 255, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(6, 182, 212, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.applications-v3-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4rem;
+  position: relative;
+  z-index: 1;
+}
+
+.applications-v3-title {
+  font-family: var(--font-family-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--color-text-primary, #ffffff);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.applications-v3-desc {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary-enhanced, rgba(255, 255, 255, 0.88));
+}
+
+.applications-v3-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Application Card */
+.app-card-v3 {
+  position: relative;
+  padding: 2rem;
+  background: linear-gradient(165deg, rgba(6, 182, 212, 0.08) 0%, rgba(10, 15, 26, 0.04) 50%, rgba(3, 7, 18, 0.02) 100%);
+  border: 1px solid rgba(6, 182, 212, 0.12);
+  border-radius: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--stagger, 0) * 0.1s);
+}
+
+.app-card-v3::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.1) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.app-card-v3::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%);
+  transition: left 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.app-card-v3:hover {
+  background: linear-gradient(165deg, rgba(0, 229, 255, 0.12) 0%, rgba(6, 182, 212, 0.06) 50%, rgba(10, 15, 26, 0.04) 100%);
+  border-color: rgba(0, 229, 255, 0.3);
+  box-shadow: 
+    0 0 0 1px rgba(0, 229, 255, 0.2),
+    0 4px 8px rgba(0, 0, 0, 0.25),
+    0 16px 32px rgba(0, 0, 0, 0.2),
+    0 0 60px rgba(0, 229, 255, 0.15);
+  transform: translateY(-4px);
+}
+
+.app-card-v3:hover::before {
+  opacity: 1;
+}
+
+.app-card-v3:hover::after {
+  left: 100%;
+}
+
+.app-card-v3-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.app-card-v3-icon {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.15) 0%, rgba(6, 182, 212, 0.08) 100%);
+  border: 1px solid rgba(0, 229, 255, 0.25);
+  border-radius: 1rem;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.app-card-v3-icon::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 229, 255, 0.3) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.app-card-v3:hover .app-card-v3-icon {
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.25) 0%, rgba(6, 182, 212, 0.12) 100%);
+  border-color: rgba(0, 229, 255, 0.4);
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.app-card-v3:hover .app-card-v3-icon::before {
+  opacity: 1;
+}
+
+.app-card-v3-icon svg {
+  width: 28px;
+  height: 28px;
+  stroke: var(--color-primary-bright, #00E5FF);
+  stroke-width: 1.5;
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.app-card-v3:hover .app-card-v3-icon svg {
+  stroke: #ffffff;
+  filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.5));
+}
+
+.app-card-v3-title-group {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-card-v3-title {
+  font-family: var(--font-family-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-text-primary, #ffffff);
+  margin-bottom: 0.25rem;
+  transition: color 0.3s ease;
+}
+
+.app-card-v3:hover .app-card-v3-title {
+  color: var(--color-primary-bright, #00E5FF);
+}
+
+.app-card-v3-subtitle {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted-enhanced, rgba(255, 255, 255, 0.60));
+}
+
+.app-card-v3-desc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary-enhanced, rgba(255, 255, 255, 0.88));
+  margin-bottom: 1.25rem;
+}
+
+.app-card-v3-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.app-card-v3-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.75rem;
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-primary-bright, #00E5FF);
+  transition: all 0.2s ease;
+}
+
+.app-card-v3-tag:hover {
+  background: rgba(0, 229, 255, 0.15);
+  border-color: rgba(0, 229, 255, 0.3);
+}
+
+.app-card-v3-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-primary-bright, #00E5FF);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.app-card-v3-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #00E5FF, #22d3ee);
+  transition: width 0.3s ease;
+}
+
+.app-card-v3-link:hover::after {
+  width: 100%;
+}
+
+.app-card-v3-link svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+  transition: transform 0.3s ease;
+}
+
+.app-card-v3-link:hover svg {
+  transform: translateX(4px);
+}
+
+/* Featured Application Card */
+.app-card-v3-featured {
+  grid-column: span 2;
+  padding: 2.5rem;
+}
+
+.app-card-v3-featured .app-card-v3-icon {
+  width: 72px;
+  height: 72px;
+}
+
+.app-card-v3-featured .app-card-v3-icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+.app-card-v3-featured .app-card-v3-title {
+  font-size: 1.5rem;
+}
+
+.app-card-v3-featured .app-card-v3-desc {
+  font-size: 1rem;
+  max-width: 600px;
+}
+
+/* ============================================
+   4. Products Section
+   产品展示区
+   ============================================ */
+
+.products-v3 {
+  position: relative;
+  padding: 8rem 0;
+}
+
+.products-v3-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4rem;
+}
+
+.products-v3-title {
+  font-family: var(--font-family-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--color-text-primary, #ffffff);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.products-v3-desc {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary-enhanced, rgba(255, 255, 255, 0.88));
+}
+
+.products-v3-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+/* Product Card */
+.product-card-v3 {
+  position: relative;
+  padding: 2rem;
+  background: linear-gradient(165deg, rgba(6, 182, 212, 0.08) 0%, rgba(10, 15, 26, 0.04) 50%, rgba(3, 7, 18, 0.02) 100%);
+  border: 1px solid rgba(6, 182, 212, 0.12);
+  border-radius: 1.5rem;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--stagger, 0) * 0.1s);
+}
+
+.product-card-v3:hover {
+  background: linear-gradient(165deg, rgba(0, 229, 255, 0.12) 0%, rgba(6, 182, 212, 0.06) 50%, rgba(10, 15, 26, 0.04) 100%);
+  border-color: rgba(0, 229, 255, 0.3);
+  box-shadow: 
+    0 0 0 1px rgba(0, 229, 255, 0.2),
+    0 4px 8px rgba(0, 0, 0, 0.25),
+    0 16px 32px rgba(0, 0, 0, 0.2),
+    0 0 60px rgba(0, 229, 255, 0.15);
+  transform: translateY(-4px);
+}
+
+.product-card-v3-image {
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.08) 0%, rgba(6, 182, 212, 0.04) 100%);
+  border-radius: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-card-v3-image::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0, 229, 255, 0.15) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.product-card-v3:hover .product-card-v3-image::before {
+  opacity: 1;
+}
+
+.product-card-v3-image svg {
+  width: 64px;
+  height: 64px;
+  stroke: var(--color-primary-400, #22d3ee);
+  opacity: 0.4;
+  transition: all 0.3s ease;
+}
+
+.product-card-v3:hover .product-card-v3-image svg {
+  opacity: 0.6;
+  transform: scale(1.05);
+}
+
+.product-card-v3-badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.375rem 0.875rem;
+  background: linear-gradient(135deg, rgba(0, 229, 255, 0.2) 0%, rgba(6, 182, 212, 0.15) 100%);
+  border: 1px solid rgba(0, 229, 255, 0.3);
+  border-radius: 9999px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #00E5FF;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.product-card-v3-title {
+  font-family: var(--font-family-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-text-primary, #ffffff);
+  margin-bottom: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.product-card-v3:hover .product-card-v3-title {
+  color: var(--color-primary-bright, #00E5FF);
+}
+
+.product-card-v3-desc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary-enhanced, rgba(255, 255, 255, 0.88));
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.product-card-v3-specs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.product-card-v3-spec {
+  padding: 0.75rem;
+  background: rgba(0, 229, 255, 0.04);
+  border: 1px solid rgba(0, 229, 255, 0.08);
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.product-card-v3:hover .product-card-v3-spec {
+  background: rgba(0, 229, 255, 0.06);
+  border-color: rgba(0, 229, 255, 0.12);
+}
+
+.product-card-v3-spec-label {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted-enhanced, rgba(255, 255, 255, 0.60));
+  margin-bottom: 0.125rem;
+}
+
+.product-card-v3-spec-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary, #ffffff);
+}
+
+.product-card-v3-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.product-card-v3-actions .btn-v3 {
+  flex: 1;
+  justify-content: center;
+}
+
+/* ============================================
+   5. CTA Section
+   行动召唤区
+   ============================================ */
+
+.cta-v3 {
+  position: relative;
+  padding: 8rem 0;
+  background: linear-gradient(180deg, var(--color-bg-secondary, #0a0f1a) 0%, var(--color-bg-primary, #030712) 100%);
+  overflow: hidden;
+}
+
+.cta-v3::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 229, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 20% 100%, rgba(6, 182, 212, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(0, 229, 255, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.cta-v3-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cta-v3-title {
+  font-family: var(--font-family-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--color-text-primary, #ffffff);
+  margin-bottom: 1rem;
+  letter-spacing: -0.02em;
+}
+
+.cta-v3-desc {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--color-text-secondary-enhanced, rgba(255, 255, 255, 0.88));
+  margin-bottom: 2rem;
+}
+
+.cta-v3-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   6. Responsive Adjustments
+   响应式调整
+   ============================================ */
+
+@media (max-width: 1200px) {
+  .products-v3-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-v3 {
+    padding: 6rem 0 4rem;
+    min-height: auto;
+  }
+  
+  .hero-v3-stats {
+    gap: 2rem;
+  }
+  
+  .hero-v3-stat-value {
+    font-size: 2rem;
+  }
+  
+  .features-v3-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .applications-v3-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .app-card-v3-featured {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-v3 {
+    padding: 5rem 0 3rem;
+  }
+  
+  .hero-v3-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .hero-v3-actions .btn-v3 {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .hero-v3-stats {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .features-v3-grid,
+  .products-v3-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .app-card-v3:hover,
+  .product-card-v3:hover {
+    transform: none;
+  }
+  
+  .cta-v3-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .cta-v3-actions .btn-v3 {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-v3 {
+    padding: 4rem 0 2rem;
+  }
+  
+  .hero-v3-badge {
+    font-size: 0.75rem;
+    padding: 0.375rem 0.75rem;
+  }
+  
+  .hero-v3-stat-value {
+    font-size: 1.75rem;
+  }
+  
+  .app-card-v3,
+  .product-card-v3 {
+    padding: 1.5rem;
+  }
+  
+  .app-card-v3-icon,
+  .product-card-v3-icon {
+    width: 48px;
+    height: 48px;
+  }
+  
+  .app-card-v3-icon svg,
+  .product-card-v3-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+  
+  .app-card-v3-title,
+  .product-card-v3-title {
+    font-size: 1.125rem;
+  }
+}
+
+/* ============================================
+   7. Animations
+   动画效果
+   ============================================ */
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* ============================================
+   8. Reduced Motion Support
+   减少动画支持
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-v3-badge,
+  .hero-v3-title,
+  .hero-v3-subtitle,
+  .hero-v3-actions,
+  .hero-v3-stats,
+  .hero-v3-visual,
+  .features-v3-item,
+  .app-card-v3,
+  .product-card-v3 {
+    animation: none;
+  }
+  
+  .app-card-v3:hover,
+  .product-card-v3:hover {
+    transform: none;
+  }
+  
+  .app-card-v3::after,
+  .product-card-v3::after {
+    display: none;
+  }
+  
+  .hero-v3-visual-glow {
+    animation: none;
+  }
+  
+  .hero-v3-title-highlight {
+    animation: none;
+  }
+}

@@ -1,0 +1,563 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import SuperNavbar from '../../../components/SuperNavbar.tsx';
+import Footer from '../../../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../../../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const specs = [
+  { label: 'Layer Range', value: '16-32 layers' },
+  { label: 'Min Trace/Space', value: '3/3mil' },
+  { label: 'Impedance Control', value: '±5%' },
+  { label: 'Max Size', value: '600×600mm' },
+  { label: 'Material Type', value: 'High-Tg/Megtron6/Megtron7' },
+  { label: 'Copper Weight', value: '1oz-3oz' },
+  { label: 'Surface Finish', value: 'ENIG/ENEPIG/OSP' },
+  { label: 'Special Process', value: 'Back drill/Buried copper' },
+];
+
+const applications = [
+  {
+    title: 'AI Training Server',
+    desc: 'GPU cluster interconnect motherboard for large-scale parallel computing',
+    specs: ['24-32 layers', 'High-speed signal optimization', 'Excellent thermal design'],
+  },
+  {
+    title: 'AI Inference Server',
+    desc: 'Edge computing inference platform with low latency and high throughput',
+    specs: ['16-24 layers', 'Compact design', 'Efficient thermal'],
+  },
+  {
+    title: 'CPU Server Motherboard',
+    desc: 'Data center general computing platform motherboard',
+    specs: ['12-20 layers', 'High reliability', 'Large format'],
+  },
+];
+
+const features = [
+  {
+    title: 'High-Speed Signal Design',
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+    desc: 'Support PCIe 5.0/6.0, DDR5 high-speed signal transmission with signal integrity optimization',
+  },
+  {
+    title: 'Excellent Thermal Performance',
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"/></svg>`,
+    desc: 'High-power chip thermal design, supporting copper base and metal substrate solutions',
+  },
+  {
+    title: 'High Reliability Design',
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+    desc: '24/7 stable operation, meeting data center high reliability requirements',
+  },
+  {
+    title: 'Large Format Capability',
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>`,
+    desc: 'Support up to 600×600mm large format production for server motherboard needs',
+  },
+];
+
+const cases = [
+  {
+    title: 'Cloud Provider AI Training Cluster Project',
+    client: 'Leading Cloud Service Provider',
+    product: '32-layer Multilayer PCB',
+    specs: ['32-layer design', 'PCIe 5.0 signal optimization', 'High-power thermal solution'],
+    result: 'Successfully delivered 5,000 units with 99.5% yield, supporting large-scale AI training cluster deployment',
+  },
+  {
+    title: 'AI Chip Company Inference Server Project',
+    client: 'Leading AI Chip Company',
+    product: '24-layer HDI Board',
+    specs: ['24-layer HDI', 'High-speed signal integrity', 'Compact design'],
+    result: 'Achieved high-density interconnect design, supporting AI inference server mass production',
+  },
+];
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title="AI Server PCB Solution - High-Density PCB Manufacturer" description="High-performance PCB solutions for AI training and inference servers, supporting GPU/CPU high-density interconnects" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <span>Computing & Data Center</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-title-highlight">AI Server</span> PCB Solution
+        </h1>
+        <p class="hero-subtitle">
+          High-performance PCB solutions for AI training and inference servers<br>
+          Supporting GPU/CPU high-density interconnects for large-scale computing
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Technical Specifications</h2>
+          <p class="section-subtitle">Industry-standard specifications for AI server high-end applications</p>
+        </div>
+        <div class="specs-grid">
+          {specs.map((spec) => (
+            <div class="spec-item">
+              <span class="spec-label">{spec.label}</span>
+              <span class="spec-value">{spec.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Applications</h2>
+          <p class="section-subtitle">Covering all AI server application scenarios</p>
+        </div>
+        <div class="applications-grid">
+          {applications.map((app) => (
+            <div class="application-card">
+              <h3 class="application-title">{app.title}</h3>
+              <p class="application-desc">{app.desc}</p>
+              <div class="application-specs">
+                {app.specs.map((s) => (
+                  <span class="spec-tag">{s}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Core Advantages</h2>
+          <p class="section-subtitle">Professional technical team providing reliable PCB solutions for AI servers</p>
+        </div>
+        <div class="features-grid">
+          {features.map((feature) => (
+            <div class="feature-card">
+              <div class="feature-icon" set:html={feature.icon} />
+              <h3 class="feature-title">{feature.title}</h3>
+              <p class="feature-desc">{feature.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Success Stories</h2>
+          <p class="section-subtitle">Providing AI server PCB solutions for leading companies</p>
+        </div>
+        <div class="cases-grid">
+          {cases.map((c) => (
+            <div class="case-card">
+              <div class="case-header">
+                <h3 class="case-title">{c.title}</h3>
+                <span class="case-client">{c.client}</span>
+              </div>
+              <div class="case-body">
+                <div class="case-item">
+                  <span class="case-label">Product</span>
+                  <span class="case-value">{c.product}</span>
+                </div>
+                <div class="case-specs">
+                  {c.specs.map((s) => (
+                    <span class="spec-tag">{s}</span>
+                  ))}
+                </div>
+                <p class="case-result">{c.result}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="cta-title">Need AI Server PCB Solutions?</h2>
+          <p class="cta-desc">Our technical team is ready to provide professional support</p>
+          <div class="cta-buttons">
+            <a href="/en/contact" class="btn btn-primary btn-lg">Contact Us</a>
+            <a href="/en/quote" class="btn btn-secondary btn-lg">Get Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+</Layout>
+
+<style>
+  .hero {
+    padding: 120px 0 80px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(5, 10, 18, 0.8) 0%, rgba(5, 10, 18, 0.4) 100%);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    border-radius: 20px;
+    color: #22d3ee;
+    font-size: var(--font-size-sm);
+    margin-bottom: 24px;
+  }
+
+  .hero-title {
+    font-size: var(--font-size-display);
+    font-weight: var(--font-weight-medium);
+    color: #fff;
+    margin-bottom: 1.5rem;
+    line-height: var(--line-height-tight);
+    letter-spacing: var(--letter-spacing-tight);
+  }
+
+  .hero-title-highlight {
+    background: linear-gradient(135deg, #06b6d4 0%, #00E5FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: var(--font-size-lg);
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.8;
+  }
+
+  .specs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 768px) {
+    .specs-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .spec-item {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+  }
+
+  .spec-label {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 8px;
+  }
+
+  .spec-value {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: #fff;
+  }
+
+  .applications-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 768px) {
+    .applications-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .application-card {
+    padding: 32px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+  }
+
+  .application-card:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  .application-title {
+    font-size: var(--font-size-card-title);
+    font-weight: var(--font-weight-card-title);
+    color: #fff;
+    margin: 0 0 12px;
+  }
+
+  .application-desc {
+    font-size: var(--font-size-body);
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0 0 16px;
+  }
+
+  .application-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .spec-tag {
+    display: inline-flex;
+    padding: 4px 10px;
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    border-radius: 4px;
+    font-size: var(--font-size-xs);
+    color: #22d3ee;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 768px) {
+    .features-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .feature-card {
+    padding: 32px 24px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    text-align: center;
+    transition: all 0.3s ease;
+  }
+
+  .feature-card:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-4px);
+  }
+
+  .feature-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    color: #06b6d4;
+  }
+
+  .feature-title {
+    font-size: var(--font-size-feature-title);
+    font-weight: var(--font-weight-feature-title);
+    color: #fff;
+    margin: 0 0 8px;
+  }
+
+  .feature-desc {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  @media (max-width: 768px) {
+    .cases-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .case-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .case-header {
+    padding: 24px;
+    background: rgba(6, 182, 212, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .case-title {
+    font-size: var(--font-size-card-title);
+    font-weight: var(--font-weight-card-title);
+    color: #fff;
+    margin: 0 0 8px;
+  }
+
+  .case-client {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .case-body {
+    padding: 24px;
+  }
+
+  .case-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .case-label {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .case-value {
+    font-size: var(--font-size-sm);
+    color: #fff;
+    font-weight: var(--font-weight-medium);
+  }
+
+  .case-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .case-result {
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .cta-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(0, 229, 255, 0.1) 100%);
+  }
+
+  .cta-content {
+    text-align: center;
+  }
+
+  .cta-title {
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-medium);
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .cta-desc {
+    font-size: var(--font-size-lg);
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 32px;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .btn-lg {
+    padding: 16px 36px;
+    font-size: var(--font-size-lg);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #06b6d4 0%, #00E5FF 100%);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(6, 182, 212, 0.3);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .section-title {
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-medium);
+    color: #fff;
+    margin: 0 0 12px;
+  }
+
+  .section-subtitle {
+    font-size: var(--font-size-body);
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+    text-align: center;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section {
+    padding: 80px 0;
+  }
+</style>

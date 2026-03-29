@@ -1,0 +1,119 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SuperNavbar from '../../components/SuperNavbar.tsx';
+import Footer from '../../components/Footer.tsx';
+import { getLangFromUrl, useTranslations, languages, defaultLang } from '../../i18n';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const currentPath = Astro.url.pathname;
+
+const positions = [
+  { title: 'Senior PCB Design Engineer', dept: 'R&D Department', location: 'Shenzhen', type: 'Full-time' },
+  { title: 'Process Engineer', dept: 'Production Department', location: 'Dongguan', type: 'Full-time' },
+  { title: 'Quality Engineer', dept: 'Quality Department', location: 'Shenzhen', type: 'Full-time' },
+  { title: 'Sales Representative', dept: 'Sales Department', location: 'Shenzhen', type: 'Full-time' },
+];
+
+const benefits = [
+  { title: 'Competitive Salary', desc: 'Industry-leading salary and year-end bonus' },
+  { title: 'Social Insurance', desc: 'Complete social insurance and housing fund' },
+  { title: 'Career Development', desc: 'Clear promotion path and training opportunities' },
+  { title: 'Work-Life Balance', desc: 'Weekend off and paid annual leave' },
+];
+
+const alternateLocales = Object.keys(languages).map(l => ({
+  lang: l,
+  href: l === defaultLang ? Astro.url.pathname : `/${l}${Astro.url.pathname}`,
+}));
+---
+
+<Layout title="Careers - High Density PCB Manufacturer | Join HDIPCB Team" description="HDIPCB careers. Join our professional high-density PCB manufacturing team. We offer competitive compensation, comprehensive benefits, and growth opportunities." lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">Join Us</h1>
+        <p class="hero-subtitle">Build the future of PCB manufacturing with us</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Open Positions</h2>
+          <p class="section-subtitle">Find your ideal position</p>
+        </div>
+        <div class="positions-grid">
+          {positions.map((pos) => (
+            <div class="position-card">
+              <h3 class="position-title">{pos.title}</h3>
+              <div class="position-meta">
+                <span>{pos.dept}</span>
+                <span>{pos.location}</span>
+                <span>{pos.type}</span>
+              </div>
+              <a href="/en/contact" class="btn btn-primary">Apply Now</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="background: rgba(5, 10, 18, 0.3);">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Benefits</h2>
+          <p class="section-subtitle">We care about every employee</p>
+        </div>
+        <div class="benefits-grid">
+          {benefits.map((benefit) => (
+            <div class="benefit-card">
+              <h3 class="benefit-title">{benefit.title}</h3>
+              <p class="benefit-desc">{benefit.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="cta-title">Ready to Join Us?</h2>
+          <p class="cta-desc">Send your resume to hr@hdipcb.com</p>
+          <div class="cta-buttons">
+            <a href="/en/contact" class="btn btn-primary btn-lg">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+</Layout>
+
+<style>
+  .hero { padding: 120px 0 80px; text-align: center; background: linear-gradient(180deg, rgba(5, 10, 18, 0.8) 0%, rgba(5, 10, 18, 0.4) 100%); }
+  .hero-title { font-size: var(--font-size-display); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 1.5rem; }
+  .hero-subtitle { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto; }
+  .positions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .positions-grid { grid-template-columns: 1fr; } }
+  .position-card { padding: 32px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; }
+  .position-title { font-size: var(--font-size-card-title); font-weight: var(--font-weight-card-title); color: #fff; margin: 0 0 16px; }
+  .position-meta { display: flex; gap: 16px; margin-bottom: 20px; color: rgba(255, 255, 255, 0.6); font-size: var(--font-size-sm); }
+  .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  @media (max-width: 768px) { .benefits-grid { grid-template-columns: repeat(2, 1fr); } }
+  .benefit-card { padding: 32px 24px; background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 16px; text-align: center; }
+  .benefit-title { font-size: var(--font-size-feature-title); font-weight: var(--font-weight-feature-title); color: #fff; margin: 0 0 8px; }
+  .benefit-desc { font-size: var(--font-size-sm); color: rgba(255, 255, 255, 0.6); margin: 0; }
+  .cta-section { background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 10, 18, 0.8) 100%); }
+  .cta-content { text-align: center; padding: 80px 0; }
+  .cta-title { font-size: var(--font-size-h2); font-weight: var(--font-weight-medium); color: #fff; margin-bottom: 16px; }
+  .cta-desc { font-size: var(--font-size-lg); color: rgba(255, 255, 255, 0.7); margin-bottom: 32px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 24px; border-radius: 8px; font-size: var(--font-size-body); font-weight: var(--font-weight-medium); transition: all 0.3s ease; cursor: pointer; text-decoration: none; }
+  .btn-primary { background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: #fff; }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3); }
+  .btn-lg { padding: 16px 32px; font-size: var(--font-size-lg); }
+</style>

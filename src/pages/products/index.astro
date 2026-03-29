@@ -1,0 +1,315 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SuperNavbar from '../../components/SuperNavbar.tsx';
+import Footer from '../../components/Footer.tsx';
+import { useTranslations, languages, defaultLang, getAlternateLocales } from '../../i18n';
+
+const lang = 'zh';
+const t = useTranslations(lang);
+const currentPath = '/products';
+const alternateLocales = getAlternateLocales(currentPath, lang);
+
+const products = [
+  {
+    id: 'hdi',
+    title: t('products.hdi.title'),
+    description: t('products.hdi.desc'),
+    href: '/products/hdi',
+    icon: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>`,
+    specs: ['1-6阶HDI', '微盲孔技术', '最小线宽3/3mil', '层数：4-20层'],
+  },
+  {
+    id: 'any-layer-hdi',
+    title: t('products.anyLayerHdi.title'),
+    description: t('products.anyLayerHdi.desc'),
+    href: '/products/any-layer-hdi',
+    icon: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8" cy="8" r="2"></circle><circle cx="16" cy="8" r="2"></circle><circle cx="8" cy="16" r="2"></circle><circle cx="16" cy="16" r="2"></circle></svg>`,
+    specs: ['任意层互连', '全叠孔设计', '最小线宽2/2mil', '层数：6-24层'],
+  },
+  {
+    id: 'slp',
+    title: t('products.slp.title'),
+    description: t('products.slp.desc'),
+    href: '/products/slp',
+    icon: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M7 8h10"></path><path d="M7 12h10"></path><path d="M7 16h6"></path></svg>`,
+    specs: ['mSAP/SAP工艺', '线宽线距20/20μm', '类载板技术', '层数：6-12层'],
+  },
+  {
+    id: 'ic-substrate',
+    title: t('products.icSubstrate.title'),
+    description: t('products.icSubstrate.desc'),
+    href: '/products/ic-substrate',
+    icon: `<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg>`,
+    specs: ['FC-BGA封装', 'CSP封装', '最小线宽10/10μm', '层数：4-16层'],
+  },
+  {
+    id: 'multilayer',
+    title: t('products.multilayerPcb.title'),
+    description: t('products.multilayerPcb.desc'),
+    href: '/products/multilayer',
+    icon: `<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="3" rx="1"></rect><rect x="3" y="10.5" width="18" height="3" rx="1"></rect><rect x="3" y="15" width="18" height="3" rx="1"></rect></svg>`,
+    specs: ['高可靠性设计', '阻抗控制', '最小线宽4/4mil', '层数：4-32层'],
+  },
+];
+---
+
+<Layout title={t('products.title')} description={t('products.description')} lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title" data-animate>
+          {t('products.heroTitle')} <span class="hero-title-highlight">{t('products.heroTitleHighlight')}</span>
+        </h1>
+        <p class="hero-subtitle" data-animate>{t('products.heroSubtitle')}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="products-grid">
+          {products.map((product) => (
+            <a href={product.href} class="product-card" data-animate>
+              <div class="product-icon" set:html={product.icon} />
+              <h3 class="product-title">{product.title}</h3>
+              <p class="product-description">{product.description}</p>
+              <ul class="product-specs">
+                {product.specs.map((spec) => (
+                  <li>{spec}</li>
+                ))}
+              </ul>
+              <span class="product-link">
+                {t('common.viewDetails')} →
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2 class="section-title">{t('home.whyChooseUs')}</h2>
+          <p class="section-subtitle">{t('home.whyChooseUsSubtitle')}</p>
+          <div class="cta-features">
+            <div class="cta-feature">
+              <div class="cta-feature-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <span>{t('home.advancedProcess')}</span>
+            </div>
+            <div class="cta-feature">
+              <div class="cta-feature-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <span>{t('home.qualityControl')}</span>
+            </div>
+            <div class="cta-feature">
+              <div class="cta-feature-icon">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </div>
+              <span>{t('home.fastDelivery')}</span>
+            </div>
+          </div>
+          <a href="/quote" class="btn btn-primary btn-large">
+            {t('products.getQuote')}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+  
+  {alternateLocales.map(({ lang: l, href }) => (
+    <link rel="alternate" hreflang={l} href={href} />
+  ))}
+</Layout>
+
+<style>
+  .hero {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 0 80px;
+    position: relative;
+  }
+
+  .hero-content {
+    text-align: center;
+    max-width: 900px;
+    padding: 0 var(--container-padding);
+  }
+
+  .hero-title {
+    font-size: var(--font-size-hero);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-tight);
+    color: var(--color-text-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-title-highlight {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-subtitle {
+    font-size: var(--font-size-hero-subtitle);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-wide);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+  }
+
+  .product-card {
+    background: rgba(13, 27, 42, 0.6);
+    border: 1px solid rgba(0, 184, 212, 0.15);
+    border-radius: var(--border-radius-xl);
+    padding: 2rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product-card:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 184, 212, 0.1);
+  }
+
+  .product-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: var(--border-radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .product-icon :global(svg) {
+    width: 32px;
+    height: 32px;
+    stroke: var(--color-primary);
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  .product-title {
+    font-size: var(--font-size-h3);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .product-description {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-wide);
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+  }
+
+  .product-specs {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .product-specs li {
+    font-size: var(--font-size-small);
+    color: var(--color-primary);
+    background: rgba(0, 184, 212, 0.1);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--border-radius-full);
+  }
+
+  .product-link {
+    color: var(--color-primary);
+    font-size: var(--font-size-content);
+    font-weight: var(--font-weight-medium);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .cta-section {
+    background: linear-gradient(135deg, rgba(0, 184, 212, 0.05) 0%, rgba(0, 229, 255, 0.02) 100%);
+    text-align: center;
+  }
+
+  .cta-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .cta-features {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+  }
+
+  .cta-feature {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--color-text-secondary);
+  }
+
+  .cta-feature-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .cta-feature-icon svg {
+    width: 100%;
+    height: 100%;
+    stroke: var(--color-primary);
+  }
+
+  .btn-large {
+    padding: 1rem 2.5rem;
+    font-size: var(--font-size-content);
+  }
+
+  @media (max-width: 768px) {
+    .products-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-title {
+      font-size: var(--font-size-h1);
+    }
+
+    .cta-features {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>

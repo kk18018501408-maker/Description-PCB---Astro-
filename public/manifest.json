@@ -1,0 +1,48 @@
+{
+  "name": "HDIPCB - 高密度PCB制造商",
+  "short_name": "HDIPCB",
+  "description": "专业高密度PCB制造商，提供HDI PCB、任意阶HDI、SLP类载板、IC载板等高端电路板解决方案",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#030712",
+  "theme_color": "#06b6d4",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["business", "industrial"],
+  "screenshots": [],
+  "shortcuts": [
+    {
+      "name": "在线报价",
+      "short_name": "报价",
+      "description": "获取PCB产品报价",
+      "url": "/quote",
+      "icons": [{ "src": "/favicon.svg", "sizes": "96x96" }]
+    },
+    {
+      "name": "联系我们",
+      "short_name": "联系",
+      "description": "联系HDIPCB团队",
+      "url": "/contact",
+      "icons": [{ "src": "/favicon.svg", "sizes": "96x96" }]
+    }
+  ]
+}

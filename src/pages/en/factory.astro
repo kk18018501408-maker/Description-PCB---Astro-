@@ -1,0 +1,376 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SuperNavbar from '../../components/SuperNavbar.tsx';
+import Footer from '../../components/Footer.tsx';
+import { useTranslations, languages, defaultLang, getAlternateLocales } from '../../i18n';
+
+const lang = 'en';
+const t = useTranslations(lang);
+const currentPath = '/factory';
+const alternateLocales = getAlternateLocales(currentPath, lang);
+
+const facilities = [
+  {
+    title: 'Production Workshop',
+    desc: 'Modern production workshop with advanced equipment',
+    stats: ['10000㎡', 'Clean Room', 'Temp & Humidity Control'],
+  },
+  {
+    title: 'Testing Center',
+    desc: 'Comprehensive testing equipment and quality control',
+    stats: ['AOI Inspection', 'X-Ray Testing', 'Electrical Testing'],
+  },
+  {
+    title: 'R&D Center',
+    desc: 'Professional R&D team and laboratory',
+    stats: ['50+ Engineers', 'Patents', 'Continuous Innovation'],
+  },
+  {
+    title: 'Warehouse & Logistics',
+    desc: 'Efficient warehousing and logistics system',
+    stats: ['Smart Warehouse', 'Fast Delivery', 'Global Shipping'],
+  },
+];
+
+const equipment = [
+  { name: 'Laser Drilling Machine', brand: 'Hitachi Japan', quantity: '20 units' },
+  { name: 'LDI Exposure System', brand: 'Orbotech Israel', quantity: '15 units' },
+  { name: 'Vacuum Laminator', brand: 'Bosch Germany', quantity: '10 units' },
+  { name: 'AOI Inspection', brand: 'Orbotech Israel', quantity: '30 units' },
+  { name: 'X-Ray Inspector', brand: 'Omron Japan', quantity: '8 units' },
+  { name: 'Flying Probe Tester', brand: 'Universal US', quantity: '12 units' },
+];
+
+const milestones = [
+  { year: '2010', event: 'Company founded, focusing on HDI production' },
+  { year: '2013', event: 'Introduced any-layer HDI production line' },
+  { year: '2016', event: 'Built SLP substrate production line' },
+  { year: '2019', event: 'IC substrate project launched' },
+  { year: '2022', event: 'Monthly capacity exceeded 100k㎡' },
+  { year: '2024', event: 'Recognized as National High-tech Enterprise' },
+];
+---
+
+<Layout title={`${t('nav.factory')} - ${t('home.title')}`} description="High-density PCB manufacturing factory showcase, modern production facilities, advanced equipment, professional team" lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title" data-animate>
+          {t('nav.factory')}
+        </h1>
+        <p class="hero-subtitle" data-animate>Modern production base with advanced equipment ensuring quality</p>
+      </div>
+    </section>
+
+    <section class="section facilities-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Production Facilities</h2>
+        </div>
+        <div class="facilities-grid">
+          {facilities.map((facility) => (
+            <div class="facility-card" data-animate>
+              <h3>{facility.title}</h3>
+              <p class="facility-desc">{facility.desc}</p>
+              <div class="facility-stats">
+                {facility.stats.map((stat) => (
+                  <span class="facility-stat">{stat}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section equipment-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Core Equipment</h2>
+        </div>
+        <div class="equipment-table">
+          <div class="equipment-header">
+            <span>Equipment</span>
+            <span>Brand</span>
+            <span>Quantity</span>
+          </div>
+          {equipment.map((item) => (
+            <div class="equipment-row" data-animate>
+              <span class="equipment-name">{item.name}</span>
+              <span class="equipment-brand">{item.brand}</span>
+              <span class="equipment-quantity">{item.quantity}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section timeline-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Development History</h2>
+        </div>
+        <div class="timeline">
+          {milestones.map((milestone, index) => (
+            <div class="timeline-item" data-animate>
+              <div class="timeline-marker">
+                <span class="timeline-year">{milestone.year}</span>
+              </div>
+              <div class="timeline-content">
+                <p>{milestone.event}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-content">
+          <h2>Welcome to Visit</h2>
+          <p>Schedule a factory tour to see our production capabilities firsthand</p>
+          <div class="cta-buttons">
+            <a href="/en/contact" class="btn btn-primary">Schedule Visit</a>
+            <a href="/en/quote" class="btn btn-secondary">Get Quote</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer client:load lang={lang} />
+  
+  {alternateLocales.map(({ lang: l, href }) => (
+    <link rel="alternate" hreflang={l} href={href} />
+  ))}
+</Layout>
+
+<style>
+  .hero {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 0 80px;
+    background: linear-gradient(135deg, rgba(13, 27, 42, 0.95) 0%, rgba(8, 13, 32, 0.98) 100%);
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba(0, 184, 212, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 30%, rgba(0, 229, 255, 0.08) 0%, transparent 40%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 var(--container-padding);
+  }
+
+  .hero-title {
+    font-size: var(--font-size-hero);
+    font-weight: var(--font-weight-normal);
+    color: var(--color-text-primary);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: var(--font-size-hero-subtitle);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-wide);
+  }
+
+  .facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .facility-card {
+    background: rgba(13, 27, 42, 0.6);
+    border: 1px solid rgba(0, 184, 212, 0.15);
+    border-radius: var(--border-radius-xl);
+    padding: 2rem;
+  }
+
+  .facility-card h3 {
+    font-size: var(--font-size-h3);
+    color: var(--color-text-primary);
+    margin-bottom: 0.75rem;
+  }
+
+  .facility-desc {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+  }
+
+  .facility-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .facility-stat {
+    padding: 0.5rem 1rem;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-small);
+    color: var(--color-primary);
+  }
+
+  .equipment-table {
+    background: rgba(13, 27, 42, 0.6);
+    border: 1px solid rgba(0, 184, 212, 0.15);
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
+  }
+
+  .equipment-header,
+  .equipment-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 120px;
+    padding: 1.25rem 2rem;
+  }
+
+  .equipment-header {
+    background: rgba(0, 184, 212, 0.05);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-content);
+  }
+
+  .equipment-row {
+    border-top: 1px solid rgba(0, 184, 212, 0.1);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-content);
+  }
+
+  .equipment-row:hover {
+    background: rgba(0, 184, 212, 0.03);
+  }
+
+  .equipment-name {
+    color: var(--color-text-primary);
+  }
+
+  .equipment-quantity {
+    color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 60px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: rgba(0, 184, 212, 0.2);
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 2rem;
+    padding: 1.5rem 0;
+  }
+
+  .timeline-marker {
+    flex-shrink: 0;
+    width: 120px;
+    text-align: right;
+  }
+
+  .timeline-year {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-content);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+  }
+
+  .timeline-content {
+    flex: 1;
+    padding-top: 0.5rem;
+  }
+
+  .timeline-content p {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+  }
+
+  .cta-section {
+    background: linear-gradient(135deg, rgba(0, 184, 212, 0.05) 0%, rgba(0, 229, 255, 0.02) 100%);
+  }
+
+  .cta-content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .cta-content h2 {
+    font-size: var(--font-size-section);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+  }
+
+  .cta-content p {
+    font-size: var(--font-size-content);
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    border: 1px solid var(--color-primary);
+    color: var(--color-primary);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(0, 184, 212, 0.1);
+  }
+
+  @media (max-width: 768px) {
+    .equipment-header,
+    .equipment-row {
+      grid-template-columns: 1fr 1fr 80px;
+      padding: 1rem;
+    }
+
+    .timeline::before {
+      left: 40px;
+    }
+
+    .timeline-marker {
+      width: 80px;
+    }
+  }
+</style>

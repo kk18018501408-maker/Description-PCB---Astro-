@@ -1,0 +1,796 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SuperNavbar from '../../components/SuperNavbar.tsx';
+import Footer from '../../components/Footer.tsx';
+import CustomerService from '../../components/CustomerService.tsx';
+import { useTranslations, languages, defaultLang, getAlternateLocales } from '../../i18n';
+
+const lang = 'en';
+const t = useTranslations(lang);
+const currentPath = '/downloads';
+const alternateLocales = getAlternateLocales(currentPath, lang);
+
+const downloadCategories = [
+  { name: 'All', count: 24 },
+  { name: 'Product Brochures', count: 8 },
+  { name: 'Technical Documents', count: 6 },
+  { name: 'Certifications', count: 5 },
+  { name: 'Design Guides', count: 3 },
+  { name: 'Other Resources', count: 2 }
+];
+
+const downloads = [
+  {
+    title: 'HDIPCB Product Brochure 2024',
+    category: 'Product Brochures',
+    type: 'PDF',
+    size: '12.5 MB',
+    date: '2024-12-01',
+    description: 'Comprehensive introduction to product lines, technical capabilities, and services with latest product specifications'
+  },
+  {
+    title: 'HDI PCB Design Guide',
+    category: 'Design Guides',
+    type: 'PDF',
+    size: '8.2 MB',
+    date: '2024-11-15',
+    description: 'HDI PCB design specifications and best practices with design examples and FAQs'
+  },
+  {
+    title: 'ISO9001 Quality Management Certification',
+    category: 'Certifications',
+    type: 'PDF',
+    size: '2.1 MB',
+    date: '2024-10-20',
+    description: 'ISO9001:2015 Quality Management System Certification'
+  },
+  {
+    title: 'ISO14001 Environmental Management Certification',
+    category: 'Certifications',
+    type: 'PDF',
+    size: '1.8 MB',
+    date: '2024-10-20',
+    description: 'ISO14001:2015 Environmental Management System Certification'
+  },
+  {
+    title: 'IATF16949 Automotive Industry Certification',
+    category: 'Certifications',
+    type: 'PDF',
+    size: '2.3 MB',
+    date: '2024-10-20',
+    description: 'IATF16949:2016 Automotive Industry Quality Management System Certification'
+  },
+  {
+    title: 'UL Certification',
+    category: 'Certifications',
+    type: 'PDF',
+    size: '1.5 MB',
+    date: '2024-10-20',
+    description: 'UL Product Safety Certification'
+  },
+  {
+    title: 'IPC-A-610G Standard Interpretation',
+    category: 'Technical Documents',
+    type: 'PDF',
+    size: '5.6 MB',
+    date: '2024-09-10',
+    description: 'Detailed interpretation of IPC-A-610G acceptability of electronic assemblies standard'
+  },
+  {
+    title: 'Impedance Control Design Guide',
+    category: 'Design Guides',
+    type: 'PDF',
+    size: '3.8 MB',
+    date: '2024-08-25',
+    description: 'High-speed PCB impedance control design methods and considerations'
+  },
+  {
+    title: 'PCB Manufacturing Process Introduction',
+    category: 'Technical Documents',
+    type: 'PDF',
+    size: '6.4 MB',
+    date: '2024-07-15',
+    description: 'Detailed introduction of complete PCB manufacturing process from design to finished product'
+  },
+  {
+    title: 'Material Specifications',
+    category: 'Technical Documents',
+    type: 'PDF',
+    size: '4.2 MB',
+    date: '2024-06-20',
+    description: 'Common PCB substrate material specifications and performance parameters'
+  },
+  {
+    title: 'DFM Design Checklist',
+    category: 'Design Guides',
+    type: 'PDF',
+    size: '1.2 MB',
+    date: '2024-05-10',
+    description: 'Design for manufacturability checklist to help designers avoid common issues'
+  },
+  {
+    title: 'CQC Certification',
+    category: 'Certifications',
+    type: 'PDF',
+    size: '1.3 MB',
+    date: '2024-04-15',
+    description: 'China Quality Certification Center CQC Certification'
+  }
+];
+
+const softwareTools = [
+  { name: 'Gerber Viewer', desc: 'Free Gerber file viewing tool', platform: 'Windows' },
+  { name: 'DFM Check Tool', desc: 'Online DFM analysis', platform: 'Web' },
+  { name: 'Impedance Calculator', desc: 'Transmission line impedance calculation', platform: 'Web' },
+  { name: 'PCB Design Templates', desc: 'Common footprint libraries and templates', platform: 'All' }
+];
+
+const faqs = [
+  { q: 'How to download product brochures?', a: 'Click the download button for the corresponding document. Some documents require registration and login to download.' },
+  { q: 'What format are the downloaded files?', a: 'Most documents are in PDF format. Some design resources may be ZIP archives.' },
+  { q: 'Can I get more detailed technical materials?', a: 'For more detailed technical materials, please contact our technical support team.' }
+];
+---
+
+<Layout title="Download Center - High Density PCB Manufacturer | Product Brochures & Technical Documents" description="HDIPCB Download Center. Access product brochures, technical documents, certifications, and design guides. Get the latest PCB technical resources." lang={lang}>
+  <SuperNavbar client:load lang={lang} currentPath={currentPath} />
+  
+  <main>
+    <section class="hero downloads-hero">
+      <div class="container">
+        <div class="downloads-hero-content">
+          <h1 data-animate>Download <span>Center</span></h1>
+          <p class="downloads-hero-subtitle" data-animate>
+            Product brochures, technical documents, certifications, and design guides - all in one place
+          </p>
+          <div class="downloads-search" data-animate>
+            <input type="text" placeholder="Search documents..." class="search-input" />
+            <button class="search-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section downloads-section">
+      <div class="container">
+        <div class="downloads-layout">
+          <aside class="downloads-sidebar" data-animate>
+            <h3>Categories</h3>
+            <div class="category-list">
+              {downloadCategories.map(cat => (
+                <button class={`category-item ${cat.name === 'All' ? 'active' : ''}`}>
+                  <span class="category-name">{cat.name}</span>
+                  <span class="category-count">{cat.count}</span>
+                </button>
+              ))}
+            </div>
+          </aside>
+          
+          <div class="downloads-main">
+            <div class="downloads-header" data-animate>
+              <span class="downloads-count">{downloads.length} documents</span>
+              <div class="downloads-sort">
+                <select>
+                  <option>Latest First</option>
+                  <option>Most Downloaded</option>
+                  <option>File Size</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="downloads-grid" data-animate>
+              {downloads.map(doc => (
+                <div class="download-card">
+                  <div class="download-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                      <polyline points="14 2 14 8 20 8"/>
+                      <line x1="16" y1="13" x2="8" y2="13"/>
+                      <line x1="16" y1="17" x2="8" y2="17"/>
+                      <polyline points="10 9 9 9 8 9"/>
+                    </svg>
+                  </div>
+                  <div class="download-content">
+                    <div class="download-meta">
+                      <span class="download-category">{doc.category}</span>
+                      <span class="download-type">{doc.type}</span>
+                    </div>
+                    <h4 class="download-title">{doc.title}</h4>
+                    <p class="download-desc">{doc.description}</p>
+                    <div class="download-info">
+                      <span class="download-size">{doc.size}</span>
+                      <span class="download-date">{doc.date}</span>
+                    </div>
+                  </div>
+                  <button class="download-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                      <polyline points="7 10 12 15 17 10"/>
+                      <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    Download
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tools-section">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Useful <span class="highlight">Tools</span></h2>
+          <p class="section-subtitle">Free online tools to support PCB design</p>
+        </div>
+        <div class="tools-grid" data-animate>
+          {softwareTools.map(tool => (
+            <div class="tool-card">
+              <div class="tool-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <path d="M8 21h8M12 17v4"/>
+                </svg>
+              </div>
+              <div class="tool-content">
+                <h4 class="tool-name">{tool.name}</h4>
+                <p class="tool-desc">{tool.desc}</p>
+                <div class="tool-platform">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <path d="M8 21h8M12 17v4"/>
+                  </svg>
+                  {tool.platform}
+                </div>
+              </div>
+              <a href="#" class="tool-link">
+                Use Tool
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq-section">
+      <div class="container">
+        <div class="section-header" data-animate>
+          <h2 class="section-title" style="text-align: center !important; width: 100%; display: block;">Frequently Asked <span class="highlight">Questions</span></h2>
+        </div>
+        <div class="faq-grid" data-animate>
+          {faqs.map(faq => (
+            <div class="faq-card">
+              <div class="faq-question">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+                <h4>{faq.q}</h4>
+              </div>
+              <p class="faq-answer">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-box" data-animate>
+          <h2 class="cta-title">Can't Find What You Need?</h2>
+          <p class="cta-desc">Contact our technical support team for more assistance</p>
+          <div class="cta-buttons">
+            <a href="/contact" class="btn btn-primary btn-lg">Contact Us</a>
+            <a href="mailto:support@hdi-pcb.com" class="btn btn-secondary btn-lg">Send Email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer lang={lang} />
+  <CustomerService lang={lang} />
+</Layout>
+
+<style>
+  .downloads-hero {
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 0 60px;
+  }
+  
+  .downloads-hero-content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .downloads-hero-content h1 {
+    font-size: var(--font-size-display);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-tight);
+    color: var(--color-text-primary);
+    margin-bottom: 1.5rem;
+  }
+  
+  .downloads-hero-content h1 span {
+    color: var(--color-primary);
+  }
+  
+  .downloads-hero-subtitle {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: 2rem;
+  }
+  
+  .downloads-search {
+    display: flex;
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-full);
+    overflow: hidden;
+  }
+  
+  .search-input {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    background: transparent;
+    border: none;
+    color: var(--color-text-primary);
+    font-size: var(--font-size-base);
+  }
+  
+  .search-input:focus {
+    outline: none;
+  }
+  
+  .search-btn {
+    padding: 1rem 1.5rem;
+    background: var(--gradient-primary);
+    border: none;
+    cursor: pointer;
+  }
+  
+  .search-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--color-bg-primary);
+  }
+  
+  .downloads-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 3rem;
+  }
+  
+  .downloads-sidebar {
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    padding: 1.5rem;
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+  }
+  
+  .downloads-sidebar h3 {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+  }
+  
+  .category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .category-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    background: transparent;
+    border: none;
+    border-radius: var(--border-radius-medium);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast) var(--ease-smooth);
+    text-align: left;
+    width: 100%;
+  }
+  
+  .category-item:hover {
+    background: rgba(0, 184, 212, 0.1);
+    color: var(--color-text-primary);
+  }
+  
+  .category-item.active {
+    background: var(--gradient-primary-subtle);
+    color: var(--color-primary-400);
+  }
+  
+  .category-count {
+    padding: 0.125rem 0.5rem;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-xs);
+  }
+  
+  .downloads-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  
+  .downloads-count {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+  }
+  
+  .downloads-sort select {
+    padding: 0.5rem 1rem;
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-medium);
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    cursor: pointer;
+  }
+  
+  .downloads-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .download-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .download-card:hover {
+    border-color: var(--border-color-hover);
+  }
+  
+  .download-icon {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: var(--border-radius-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .download-icon svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--color-primary);
+  }
+  
+  .download-content {
+    flex: 1;
+  }
+  
+  .download-meta {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  
+  .download-category,
+  .download-type {
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--border-radius-full);
+    font-size: var(--font-size-xs);
+  }
+  
+  .download-category {
+    background: rgba(0, 184, 212, 0.1);
+    color: var(--color-primary);
+  }
+  
+  .download-type {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-text-secondary);
+  }
+  
+  .download-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.25rem;
+  }
+  
+  .download-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin-bottom: 0.5rem;
+  }
+  
+  .download-info {
+    display: flex;
+    gap: 1rem;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+  }
+  
+  .download-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--border-radius-medium);
+    color: var(--color-bg-primary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: all var(--transition-fast) var(--ease-smooth);
+    white-space: nowrap;
+  }
+  
+  .download-btn:hover {
+    transform: translateY(-2px);
+  }
+  
+  .download-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  .tools-section {
+    background: rgba(5, 10, 18, 0.3);
+  }
+  
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  
+  .tool-card {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem;
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .tool-card:hover {
+    border-color: var(--border-color-hover);
+  }
+  
+  .tool-icon {
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    background: rgba(0, 184, 212, 0.1);
+    border-radius: var(--border-radius-medium);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .tool-icon svg {
+    width: 28px;
+    height: 28px;
+    stroke: var(--color-primary);
+  }
+  
+  .tool-content {
+    flex: 1;
+  }
+  
+  .tool-name {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    margin-bottom: 0.25rem;
+  }
+  
+  .tool-desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    margin-bottom: 0.5rem;
+  }
+  
+  .tool-platform {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+  }
+  
+  .tool-platform svg {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .tool-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+    transition: all var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .tool-link:hover {
+    color: var(--color-text-primary);
+  }
+  
+  .tool-link svg {
+    width: 16px;
+    height: 16px;
+    transition: transform var(--transition-fast) var(--ease-smooth);
+  }
+  
+  .tool-link:hover svg {
+    transform: translateX(4px);
+  }
+  
+  .faq-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  
+  .faq-card {
+    background: var(--gradient-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-large);
+    padding: 2rem;
+    transition: all var(--transition-normal) var(--ease-smooth);
+  }
+  
+  .faq-card:hover {
+    border-color: var(--border-color-hover);
+  }
+  
+  .faq-question {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .faq-question svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--color-primary);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  
+  .faq-question h4 {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-primary);
+    line-height: var(--line-height-tight);
+  }
+  
+  .faq-answer {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+    padding-left: 2rem;
+  }
+  
+  .cta-section {
+    text-align: center;
+  }
+  
+  .cta-box {
+    background: linear-gradient(135deg, rgba(0, 184, 212, 0.1) 0%, rgba(0, 112, 243, 0.05) 100%);
+    border: 1px solid rgba(0, 184, 212, 0.2);
+    border-radius: var(--border-radius-large);
+    padding: 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  .cta-title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-normal);
+    color: var(--color-text-primary);
+    margin-bottom: 1rem;
+  }
+  
+  .cta-desc {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-secondary);
+    margin-bottom: 2rem;
+  }
+  
+  .cta-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+  }
+  
+  @media (max-width: 1024px) {
+    .downloads-layout {
+      grid-template-columns: 1fr;
+    }
+    
+    .downloads-sidebar {
+      position: static;
+    }
+    
+    .category-list {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+    
+    .tools-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .faq-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .download-card {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .download-content {
+      text-align: left;
+    }
+    
+    .tool-card {
+      flex-direction: column;
+      text-align: center;
+    }
+    
+    .tool-content {
+      text-align: center;
+    }
+    
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
